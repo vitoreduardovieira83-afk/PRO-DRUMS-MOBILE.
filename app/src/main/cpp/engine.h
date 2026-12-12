@@ -58,6 +58,7 @@ public:
     std::atomic<bool> metronome{false}, recording{false}, playing{false};
     std::atomic<int64_t> frame{0};
     std::atomic<int> activeVoices{0}, latencyFrames{0};
+    std::atomic<float> peak{0};  // nível de saída desde a última leitura
 
     void setSampleRate(int sr) { rate_ = sr; }
     int sampleRate() const { return rate_; }
@@ -293,6 +294,7 @@ private:
         float gl = std::pow(10.f, bass.load() / 20) - 1, gh = std::pow(10.f, treble.load() / 20) - 1;
         float al = 1 - std::exp(-2 * kPi * 180 / rate_), ah = 1 - std::exp(-2 * kPi * 4500 / rate_);
         float m = master.load(), dr = drive.load();
+        float level = peak.load();
         for (int i = 0; i < 2 * n; ++i) {
             int c = i & 1;
             float x = out[i];
@@ -304,7 +306,9 @@ private:
             float a = std::fabs(x);
             if (a > .8f) x = std::copysign(.8f + .2f * std::tanh((a - .8f) / .2f), x);
             out[i] = x;
+            if (std::fabs(x) > level) level = std::fabs(x);
         }
+        peak = level;
     }
 
     int rate_ = 48000;

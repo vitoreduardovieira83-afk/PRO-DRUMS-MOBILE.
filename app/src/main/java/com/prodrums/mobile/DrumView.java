@@ -86,6 +86,8 @@ public final class DrumView extends View {
         postInvalidateOnAnimation();
     }
 
+    float[] center(int pad) { return new float[]{pos[pad][0], pos[pad][1], pos[pad][2]}; }
+
     // ---------------------------------------------------------------- toque
     private int padAt(float x, float y) {
         int best = -1;

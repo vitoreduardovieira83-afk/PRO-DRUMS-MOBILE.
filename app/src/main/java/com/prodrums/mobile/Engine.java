@@ -21,5 +21,7 @@ final class Engine {
     static native void record(boolean on);
     static native long recordedLength();
     static native long[] recorded();
+    static native float takePeak();
+    static native int activeVoices();
     static native float latencyMs();
 }

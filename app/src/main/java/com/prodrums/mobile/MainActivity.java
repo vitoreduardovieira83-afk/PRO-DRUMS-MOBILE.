@@ -115,6 +115,9 @@ public final class MainActivity extends Activity {
         return b;
     }
 
+    boolean isLoading() { return loading; }
+    DrumView drumView() { return drums; }
+
     private void status() {
         String s = loading ? "CARREGANDO…" : Kits.ALL[kit].name.toUpperCase();
         lcd.setText("PRO DRUMS  |  " + s + "  |  " + Math.round(cfg.get("bpm", 100)) + " BPM  |  "

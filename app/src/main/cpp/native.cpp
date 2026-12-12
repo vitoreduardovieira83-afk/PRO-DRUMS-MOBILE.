@@ -163,4 +163,6 @@ JNI(jlongArray, recorded)(JNIEnv* env, jclass) {
     env->SetLongArrayRegion(a, 0, jsize(out.size()), out.data());
     return a;
 }
+JNI(jfloat, takePeak)(JNIEnv*, jclass) { return engine.peak.exchange(0); }
+JNI(jint, activeVoices)(JNIEnv*, jclass) { return engine.activeVoices.load(); }
 JNI(jfloat, latencyMs)(JNIEnv*, jclass) { return latencyFrames() * 1000.f / engine.sampleRate(); }

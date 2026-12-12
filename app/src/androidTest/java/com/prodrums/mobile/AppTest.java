@@ -1,0 +1,206 @@
+package com.prodrums.mobile;
+
+import static org.junit.Assert.*;
+
+import android.content.Context;
+import android.net.Uri;
+import android.os.SystemClock;
+import android.util.Log;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.Button;
+import androidx.test.core.app.ActivityScenario;
+import androidx.test.ext.junit.runners.AndroidJUnit4;
+import androidx.test.platform.app.InstrumentationRegistry;
+import java.io.ByteArrayOutputStream;
+import java.io.File;
+import org.junit.After;
+import org.junit.Before;
+import org.junit.Test;
+import org.junit.runner.RunWith;
+
+/** Testa o app de verdade num Android: motor nativo, kits, toque, gravação e arquivos. */
+@RunWith(AndroidJUnit4.class)
+public class AppTest {
+    private ActivityScenario<MainActivity> app;
+    private Context ctx;
+
+    @Before public void open() {
+        ctx = InstrumentationRegistry.getInstrumentation().getTargetContext();
+        app = ActivityScenario.launch(MainActivity.class);
+        boolean[] loading = {true};
+        for (int i = 0; i < 600 && loading[0]; i++) {
+            SystemClock.sleep(100);
+            app.onActivity(a -> loading[0] = a.isLoading());
+        }
+        assertFalse("o kit não terminou de carregar", loading[0]);
+        SystemClock.sleep(500);
+    }
+
+    @After public void close() {
+        Engine.stop();
+        app.close();
+    }
+
+    private static void silence() {
+        for (int s = 0; s < 15; s++) Engine.choke(s);
+        SystemClock.sleep(300);
+        Engine.takePeak();
+    }
+
+    private static float peakAfter(int ms) {
+        SystemClock.sleep(ms);
+        return Engine.takePeak();
+    }
+
+    @Test public void todosOsKitsSoamEmTodasAsPecas() throws Exception {
+        Config cfg = new Config(ctx);
+        for (int k = 0; k < Kits.ALL.length; k++) {
+            long t0 = SystemClock.elapsedRealtime();
+            Kits.load(ctx, k, cfg);
+            cfg.applyPads(k);
+            Log.i("PDTEST", Kits.ALL[k].name + ": carregado em " + (SystemClock.elapsedRealtime() - t0) + " ms");
+            SystemClock.sleep(200);
+            for (int slot = 0; slot < Pads.SLOTS.length; slot++) {
+                silence();
+                Engine.trigger(slot, .9f);
+                assertTrue(Kits.ALL[k].name + " sem som em " + Pads.SLOTS[slot], peakAfter(200) > .01f);
+            }
+        }
+    }
+
+    @Test public void intensidadeMudaOVolume() {
+        silence();
+        Engine.trigger(Pads.S_SNARE, .1f);
+        float soft = peakAfter(300);
+        silence();
+        Engine.trigger(Pads.S_SNARE, 1f);
+        float hard = peakAfter(300);
+        assertTrue("fraco=" + soft + " forte=" + hard, soft > 0 && hard > soft * 1.5f);
+    }
+
+    @Test public void multitouchTocaQuatroPecasJuntas() {
+        silence();
+        app.onActivity(a -> {
+            DrumView v = a.drumView();
+            int[] pads = {Pads.KICK, Pads.SNARE, Pads.CRASH1, Pads.RIDE};
+            MotionEvent.PointerProperties[] props = new MotionEvent.PointerProperties[4];
+            MotionEvent.PointerCoords[] coords = new MotionEvent.PointerCoords[4];
+            long down = SystemClock.uptimeMillis();
+            for (int i = 0; i < 4; i++) {
+                props[i] = new MotionEvent.PointerProperties();
+                props[i].id = i;
+                coords[i] = new MotionEvent.PointerCoords();
+                coords[i].x = v.center(pads[i])[0];
+                coords[i].y = v.center(pads[i])[1];
+                int action = i == 0 ? MotionEvent.ACTION_DOWN
+                        : MotionEvent.ACTION_POINTER_DOWN | (i << MotionEvent.ACTION_POINTER_INDEX_SHIFT);
+                MotionEvent e = MotionEvent.obtain(down, down, action, i + 1, props, coords,
+                        0, 0, 1, 1, 0, 0, 0, 0);
+                v.dispatchTouchEvent(e);
+                e.recycle();
+            }
+        });
+        SystemClock.sleep(150);
+        assertTrue("vozes=" + Engine.activeVoices(), Engine.activeVoices() >= 4);
+    }
+
+    @Test public void rajadaDeBatidasNaoDerruba() {
+        silence();
+        for (int i = 0; i < 400; i++) {
+            Engine.trigger(i % 15, .8f);
+            if (i % 4 == 0) SystemClock.sleep(8);
+        }
+        float peak = peakAfter(100);
+        assertTrue(peak > 0 && peak <= 1f);
+        assertTrue(Engine.activeVoices() > 0);
+    }
+
+    @Test public void gravaEReproduz() {
+        silence();
+        Engine.record(true);
+        for (int i = 0; i < 3; i++) {
+            SystemClock.sleep(250);
+            Engine.trigger(Pads.S_KICK, .9f);
+        }
+        SystemClock.sleep(250);
+        Engine.record(false);
+        SystemClock.sleep(200);
+        long[] ev = Engine.recorded();
+        long length = Engine.recordedLength();
+        assertEquals(9, ev.length);
+        assertTrue(length > 24000);
+        silence();
+        Engine.setSequence(new long[]{ev[0], ev[3], ev[6]}, new int[]{0, 0, 0},
+                new float[]{.9f, .9f, .9f}, length, false);
+        Engine.play();
+        assertTrue(peakAfter((int) (length / 48) + 100) > .01f);
+        assertFalse(Engine.isPlaying());
+    }
+
+    @Test public void metronomoSoa() {
+        silence();
+        Engine.setMetronome(true, 180, 4, 1, .8f);
+        float peak = peakAfter(800);
+        Engine.setMetronome(false, 180, 4, 1, .8f);
+        assertTrue(peak > .05f);
+    }
+
+    @Test public void importaSampleProprio() throws Exception {
+        short[] tone = new short[48000];
+        for (int i = 0; i < tone.length; i++) tone[i] = (short) (12000 * Math.sin(i / 2 * .1));
+        File f = new File(ctx.getCacheDir(), "teste.wav");
+        Wav.write(f, tone);
+        short[] decoded = AudioImport.decode(ctx, Uri.fromFile(f), 15);
+        assertTrue("quadros=" + decoded.length / 2, Math.abs(decoded.length - tone.length) < 200);
+        File dir = Kits.customDir(ctx, 0, Pads.S_KICK);
+        dir.mkdirs();
+        File own = new File(dir, "000.wav");
+        Wav.write(own, decoded);
+        try {
+            Config cfg = new Config(ctx);
+            Kits.load(ctx, 0, cfg);
+            SystemClock.sleep(200);
+            silence();
+            Engine.trigger(Pads.S_KICK, 1);
+            assertTrue(peakAfter(150) > .05f);
+        } finally {
+            own.delete();
+        }
+    }
+
+    @Test public void exportaMidi() throws Exception {
+        Tracks t = new Tracks(ctx);
+        t.clear();
+        t.add(new long[]{0, Pads.S_KICK, 900, 24000, Pads.S_SNARE, 700}, 48000, 0);
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+        t.writeMidi(out, 120);
+        assertEquals("MThd", new String(out.toByteArray(), 0, 4));
+        assertEquals(1, new Tracks(ctx).list.size());  // foi salvo
+        t.clear();
+    }
+
+    private static Button find(View v, String text) {
+        if (v instanceof Button && ((Button) v).getText().toString().equals(text)) return (Button) v;
+        if (v instanceof ViewGroup)
+            for (int i = 0; i < ((ViewGroup) v).getChildCount(); i++) {
+                Button b = find(((ViewGroup) v).getChildAt(i), text);
+                if (b != null) return b;
+            }
+        return null;
+    }
+
+    @Test public void botoesAbremSemErro() {
+        for (String label : new String[]{"KIT", "METRÔNOMO", "PISTAS", "MIXER", "AJUSTES", "▶ TOCAR",
+                "● GRAVAR", "■ PARAR GRAVAÇÃO"}) {
+            app.onActivity(a -> {
+                Button b = find(a.getWindow().getDecorView(), label);
+                assertNotNull("botão " + label, b);
+                b.performClick();
+            });
+            SystemClock.sleep(400);
+        }
+        new Tracks(ctx).clear();
+    }
+}
