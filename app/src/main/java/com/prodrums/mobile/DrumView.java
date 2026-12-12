@@ -50,6 +50,10 @@ public final class DrumView extends View {
             pos[i][0] = cfg.get(k + ".x", def[i][0]) * getWidth();
             pos[i][1] = cfg.get(k + ".y", def[i][1]) * getHeight();
             pos[i][2] = cfg.get(k + ".r", def[i][2]) * unit();
+            // Nenhuma peça fica cortada pela borda.
+            float r = pos[i][2];
+            pos[i][0] = Math.max(r, Math.min(getWidth() - r, pos[i][0]));
+            pos[i][1] = Math.max(r, Math.min(getHeight() - r, pos[i][1]));
             shaders[i] = shader(i);
         }
         invalidate();

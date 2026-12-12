@@ -2,20 +2,13 @@
 
 Bateria virtual para Android 8.0+ (interface em Java, motor de áudio em C++ sobre AAudio).
 
-## Como gerar o APK (sem instalar nada)
+## Instalar no celular
 
-1. Crie uma conta em github.com e um repositório novo (botão **New**).
-2. No repositório, use **uploading an existing file** e arraste **o conteúdo** desta pasta
-   (não a pasta em si). Confirme em **Commit changes**.
-3. Confira se a pasta `.github` foi enviada. Se não foi (no Mac ela fica oculta: Cmd+Shift+.),
-   use **Add file > Create new file**, nome `.github/workflows/build.yml`, e cole o conteúdo do arquivo.
-4. Abra a aba **Actions**, clique em **Gerar APK** e aguarde (se não iniciar sozinho: **Run workflow**).
-5. Na execução concluída, baixe **ProDrumsMobile-apk**, extraia e instale o `app-debug.apk`
-   no celular (permita "instalar apps desconhecidos").
+Abra **Releases** neste repositório, baixe `ProDrumsMobile.apk` no celular e instale
+(permita "instalar apps desconhecidos"). Android 8.0 ou mais recente.
 
-Se a compilação falhar, copie a mensagem de erro em vermelho e peça a correção.
-
-No Android Studio: rode `python3 tools/build_kits.py` (precisa de git, ffmpeg e numpy) e abra o projeto.
+Cada envio para o branch `main` compila, testa num Android emulado e publica um novo APK.
+Capturas de tela e relatórios ficam no branch `ci-results`.
 
 ## Como tocar
 

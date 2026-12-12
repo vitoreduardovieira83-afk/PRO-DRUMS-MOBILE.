@@ -3,6 +3,7 @@ package com.prodrums.mobile;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.Intent;
+import android.content.res.Configuration;
 import android.media.AudioManager;
 import android.net.Uri;
 import android.os.Bundle;
@@ -28,7 +29,7 @@ public final class MainActivity extends Activity {
     private MidiInput midi;
     private TextView lcd;
     private Button recButton, playButton, metroButton;
-    private LinearLayout editBar;
+    private LinearLayout editBar, toolbar;
     private boolean recording, loading;
     private long recordStarted;
     private int kit, importSlot;
@@ -52,20 +53,23 @@ public final class MainActivity extends Activity {
         lcd.setTextColor(0xFFFF7A5C);
         lcd.setBackgroundColor(0xFF15181E);
         lcd.setPadding(24, 12, 24, 12);
-        lcd.setTextSize(15);
+        lcd.setTextSize(13);
         root.addView(lcd);
 
-        LinearLayout bar = new LinearLayout(this);
-        button(bar, "KIT", v -> chooseKit());
-        metroButton = button(bar, "METRÔNOMO", v -> metronomeDialog());
-        recButton = button(bar, "● GRAVAR", v -> toggleRecord());
-        playButton = button(bar, "▶ TOCAR", v -> togglePlay());
-        button(bar, "PISTAS", v -> tracksDialog());
-        button(bar, "MIXER", v -> mixerDialog());
-        button(bar, "AJUSTES", v -> settingsDialog());
-        HorizontalScrollView scroll = new HorizontalScrollView(this);
-        scroll.addView(bar);
-        root.addView(scroll);
+        // Duas fileiras na vertical, uma na horizontal: todos os botões ficam visíveis.
+        toolbar = new LinearLayout(this);
+        LinearLayout first = new LinearLayout(this), second = new LinearLayout(this);
+        button(first, "KIT", v -> chooseKit());
+        metroButton = button(first, "METRÔNOMO", v -> metronomeDialog());
+        recButton = button(first, "● GRAVAR", v -> toggleRecord());
+        playButton = button(first, "▶ TOCAR", v -> togglePlay());
+        button(second, "PISTAS", v -> tracksDialog());
+        button(second, "MIXER", v -> mixerDialog());
+        button(second, "AJUSTES", v -> settingsDialog());
+        toolbar.addView(first);
+        toolbar.addView(second);
+        arrangeToolbar(getResources().getConfiguration());
+        root.addView(toolbar);
 
         editBar = new LinearLayout(this);
         button(editBar, "MENOR", v -> drums.resize(.92f));
@@ -104,6 +108,33 @@ public final class MainActivity extends Activity {
     @Override protected void onDestroy() {
         loader.shutdown();
         super.onDestroy();
+    }
+
+    private void arrangeToolbar(Configuration c) {
+        boolean wide = c.orientation == Configuration.ORIENTATION_LANDSCAPE;
+        toolbar.setOrientation(wide ? LinearLayout.HORIZONTAL : LinearLayout.VERTICAL);
+        for (int r = 0; r < toolbar.getChildCount(); r++) {
+            LinearLayout row = (LinearLayout) toolbar.getChildAt(r);
+            row.setLayoutParams(new LinearLayout.LayoutParams(
+                    wide ? 0 : LinearLayout.LayoutParams.MATCH_PARENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT, wide ? row.getChildCount() : 0));
+            for (int i = 0; i < row.getChildCount(); i++) {
+                Button b = (Button) row.getChildAt(i);
+                // Largura proporcional ao texto, para nenhum rótulo ser cortado.
+                b.setLayoutParams(new LinearLayout.LayoutParams(
+                        0, LinearLayout.LayoutParams.WRAP_CONTENT, b.getText().length() + 4));
+                b.setMinWidth(0);
+                b.setMinimumWidth(0);
+                b.setPadding(4, 0, 4, 0);
+                b.setTextSize(13);
+                b.setSingleLine(true);
+            }
+        }
+    }
+
+    @Override public void onConfigurationChanged(Configuration c) {
+        super.onConfigurationChanged(c);
+        arrangeToolbar(c);
     }
 
     private Button button(LinearLayout parent, String text, View.OnClickListener l) {

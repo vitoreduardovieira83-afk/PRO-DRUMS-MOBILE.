@@ -3,6 +3,8 @@ package com.prodrums.mobile;
 import static org.junit.Assert.*;
 
 import android.content.Context;
+import android.content.pm.ActivityInfo;
+import android.graphics.Rect;
 import android.net.Uri;
 import android.os.SystemClock;
 import android.util.Log;
@@ -189,6 +191,30 @@ public class AppTest {
                 if (b != null) return b;
             }
         return null;
+    }
+
+    @Test public void botoesVisiveisEPecasInteirasNasDuasOrientacoes() {
+        int[] orientations = {ActivityInfo.SCREEN_ORIENTATION_PORTRAIT, ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE};
+        for (int o : orientations) {
+            app.onActivity(a -> a.setRequestedOrientation(o));
+            SystemClock.sleep(2500);
+            app.onActivity(a -> {
+                for (String label : new String[]{"KIT", "METRÔNOMO", "● GRAVAR", "▶ TOCAR", "PISTAS",
+                        "MIXER", "AJUSTES"}) {
+                    Button b = find(a.getWindow().getDecorView(), label);
+                    Rect r = new Rect();
+                    assertTrue(label + " fora da tela", b.getGlobalVisibleRect(r) && r.width() == b.getWidth());
+                    assertEquals(label + " cortado", 0, b.getLayout().getEllipsisCount(0));
+                    assertTrue(label + " não cabe", b.getLayout().getLineWidth(0) <= b.getWidth());
+                }
+                DrumView v = a.drumView();
+                for (int p = 0; p < Pads.COUNT; p++) {
+                    float[] c = v.center(p);
+                    assertTrue(Pads.NAMES[p] + " cortado", c[0] >= c[2] - 1 && c[1] >= c[2] - 1
+                            && c[0] + c[2] <= v.getWidth() + 1 && c[1] + c[2] <= v.getHeight() + 1);
+                }
+            });
+        }
     }
 
     @Test public void botoesAbremSemErro() {
