@@ -4,6 +4,8 @@ import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.Intent;
 import android.content.res.Configuration;
+import android.graphics.Typeface;
+import android.graphics.drawable.GradientDrawable;
 import android.media.AudioManager;
 import android.net.Uri;
 import android.os.Bundle;
@@ -27,9 +29,11 @@ public final class MainActivity extends Activity {
     private DrumView drums;
     private Tracks tracks;
     private MidiInput midi;
-    private TextView lcd;
+    private TextView lcd, lcdSub;
+    private LinearLayout header, display;
     private Button recButton, playButton, metroButton;
     private LinearLayout editBar, toolbar;
+    private Button kitButton, tracksButton, mixerButton, settingsButton;
     private boolean recording, loading;
     private long recordStarted;
     private int kit, importSlot;
@@ -46,30 +50,38 @@ public final class MainActivity extends Activity {
 
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
-        root.setBackgroundColor(0xFF0B0C0F);
-        root.setFitsSystemWindows(true);
+        root.setBackgroundColor(0xFF0B0C10);
 
+        header = new LinearLayout(this);
+        header.setPadding(dp(6), dp(4), dp(6), dp(4));
+        display = new LinearLayout(this);
+        display.setOrientation(LinearLayout.VERTICAL);
+        display.setPadding(dp(14), dp(5), dp(14), dp(5));
+        display.setOnClickListener(v -> chooseKit());
         lcd = new TextView(this);
-        lcd.setTextColor(0xFFFF7A5C);
-        lcd.setBackgroundColor(0xFF15181E);
-        lcd.setPadding(24, 12, 24, 12);
-        lcd.setTextSize(13);
-        root.addView(lcd);
+        lcd.setTextSize(16);
+        lcd.setTypeface(Typeface.DEFAULT_BOLD);
+        lcd.setLetterSpacing(.08f);
+        lcd.setSingleLine(true);
+        lcdSub = new TextView(this);
+        lcdSub.setTextSize(11);
+        lcdSub.setTextColor(0xFF9AA0AD);
+        lcdSub.setSingleLine(true);
+        display.addView(lcd);
+        display.addView(lcdSub);
+        header.addView(display);
 
-        // Duas fileiras na vertical, uma na horizontal: todos os botões ficam visíveis.
         toolbar = new LinearLayout(this);
-        LinearLayout first = new LinearLayout(this), second = new LinearLayout(this);
-        button(first, "KIT", v -> chooseKit());
-        metroButton = button(first, "METRÔNOMO", v -> metronomeDialog());
-        recButton = button(first, "● GRAVAR", v -> toggleRecord());
-        playButton = button(first, "▶ TOCAR", v -> togglePlay());
-        button(second, "PISTAS", v -> tracksDialog());
-        button(second, "MIXER", v -> mixerDialog());
-        button(second, "AJUSTES", v -> settingsDialog());
-        toolbar.addView(first);
-        toolbar.addView(second);
-        arrangeToolbar(getResources().getConfiguration());
-        root.addView(toolbar);
+        kitButton = tool("KIT", Icon.KIT, v -> chooseKit());
+        metroButton = tool("TEMPO", Icon.TEMPO, v -> metronomeDialog());
+        recButton = tool("GRAVAR", Icon.REC, v -> toggleRecord());
+        playButton = tool("TOCAR", Icon.PLAY, v -> togglePlay());
+        tracksButton = tool("PISTAS", Icon.TRACKS, v -> tracksDialog());
+        mixerButton = tool("MIXER", Icon.MIXER, v -> mixerDialog());
+        settingsButton = tool("AJUSTES", Icon.SETTINGS, v -> settingsDialog());
+        header.addView(toolbar);
+        root.addView(header);
+        arrangeHeader(getResources().getConfiguration());
 
         editBar = new LinearLayout(this);
         button(editBar, "MENOR", v -> drums.resize(.92f));
@@ -110,31 +122,67 @@ public final class MainActivity extends Activity {
         super.onDestroy();
     }
 
-    private void arrangeToolbar(Configuration c) {
+    private int dp(float v) { return Math.round(v * getResources().getDisplayMetrics().density); }
+
+    private static GradientDrawable box(int top, int bottom, int stroke, float radius) {
+        GradientDrawable g = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{top, bottom});
+        g.setCornerRadius(radius);
+        g.setStroke(2, stroke);
+        return g;
+    }
+
+    private Button tool(String text, int icon, View.OnClickListener l) {
+        Button b = new Button(this, null, android.R.attr.borderlessButtonStyle);
+        b.setText(text);
+        b.setTextSize(9);
+        b.setTextColor(0xFFD8DBE2);
+        b.setSingleLine(true);
+        b.setMinWidth(0);
+        b.setMinimumWidth(0);
+        b.setMinHeight(0);
+        b.setMinimumHeight(0);
+        b.setStateListAnimator(null);
+        b.setBackground(box(0xFF262A34, 0xFF15171E, 0x22FFFFFF, dp(12)));
+        b.setPadding(0, dp(7), 0, dp(5));
+        b.setCompoundDrawablePadding(dp(2));
+        setIcon(b, icon, 0xFFD8DBE2);
+        b.setOnClickListener(l);
+        LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(0, dp(52), 1);
+        p.setMargins(dp(2), 0, dp(2), 0);
+        toolbar.addView(b, p);
+        return b;
+    }
+
+    private void setIcon(Button b, int icon, int color) {
+        b.setCompoundDrawables(null, new Icon(icon, color, dp(21)), null, null);
+    }
+
+    /** Vertical: painel em cima da barra. Horizontal: lado a lado, para sobrar tela. */
+    private void arrangeHeader(Configuration c) {
         boolean wide = c.orientation == Configuration.ORIENTATION_LANDSCAPE;
-        toolbar.setOrientation(wide ? LinearLayout.HORIZONTAL : LinearLayout.VERTICAL);
-        for (int r = 0; r < toolbar.getChildCount(); r++) {
-            LinearLayout row = (LinearLayout) toolbar.getChildAt(r);
-            row.setLayoutParams(new LinearLayout.LayoutParams(
-                    wide ? 0 : LinearLayout.LayoutParams.MATCH_PARENT,
-                    LinearLayout.LayoutParams.WRAP_CONTENT, wide ? row.getChildCount() : 0));
-            for (int i = 0; i < row.getChildCount(); i++) {
-                Button b = (Button) row.getChildAt(i);
-                // Largura proporcional ao texto, para nenhum rótulo ser cortado.
-                b.setLayoutParams(new LinearLayout.LayoutParams(
-                        0, LinearLayout.LayoutParams.WRAP_CONTENT, b.getText().length() + 4));
-                b.setMinWidth(0);
-                b.setMinimumWidth(0);
-                b.setPadding(4, 0, 4, 0);
-                b.setTextSize(13);
-                b.setSingleLine(true);
-            }
-        }
+        header.setOrientation(wide ? LinearLayout.HORIZONTAL : LinearLayout.VERTICAL);
+        LinearLayout.LayoutParams d = new LinearLayout.LayoutParams(
+                wide ? 0 : LinearLayout.LayoutParams.MATCH_PARENT, wide ? dp(52) : LinearLayout.LayoutParams.WRAP_CONTENT,
+                wide ? 1 : 0);
+        d.setMargins(dp(2), 0, dp(2), wide ? 0 : dp(4));
+        display.setLayoutParams(d);
+        toolbar.setLayoutParams(new LinearLayout.LayoutParams(
+                wide ? 0 : LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT,
+                wide ? 2.4f : 0));
     }
 
     @Override public void onConfigurationChanged(Configuration c) {
         super.onConfigurationChanged(c);
-        arrangeToolbar(c);
+        arrangeHeader(c);
+    }
+
+    /** Tela cheia: sobra mais espaço para as peças e evita toques na barra do sistema. */
+    @SuppressWarnings("deprecation")
+    @Override public void onWindowFocusChanged(boolean focused) {
+        super.onWindowFocusChanged(focused);
+        if (focused)
+            getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_FULLSCREEN
+                    | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY);
     }
 
     private Button button(LinearLayout parent, String text, View.OnClickListener l) {
@@ -150,9 +198,12 @@ public final class MainActivity extends Activity {
     DrumView drumView() { return drums; }
 
     private void status() {
-        String s = loading ? "CARREGANDO…" : Kits.ALL[kit].name.toUpperCase();
-        lcd.setText("PRO DRUMS  |  " + s + "  |  " + Math.round(cfg.get("bpm", 100)) + " BPM  |  "
-                + tracks.list.size() + " pista(s)");
+        Look look = Look.ALL[kit];
+        lcd.setText(Kits.ALL[kit].name.toUpperCase());
+        lcd.setTextColor(look.accent);
+        lcdSub.setText((loading ? "Carregando…" : Math.round(cfg.get("bpm", 100)) + " BPM  •  "
+                + tracks.list.size() + (tracks.list.size() == 1 ? " pista" : " pistas")));
+        display.setBackground(box(0xFF1C1F28, 0xFF101218, (look.accent & 0x00FFFFFF) | 0x66000000, dp(12)));
     }
 
     private void toast(String s) { Toast.makeText(this, s, Toast.LENGTH_LONG).show(); }
@@ -176,22 +227,63 @@ public final class MainActivity extends Activity {
     }
 
     private void chooseKit() {
-        String[] names = new String[Kits.ALL.length];
-        for (int i = 0; i < names.length; i++) names[i] = Kits.ALL[i].name;
-        new AlertDialog.Builder(this).setTitle("Kit de bateria")
-                .setSingleChoiceItems(names, kit, (d, i) -> {
-                    kit = i;
-                    cfg.put("kit", i);
-                    loadKit();
-                    d.dismiss();
-                }).show();
+        LinearLayout l = panel();
+        final AlertDialog[] dialog = new AlertDialog[1];
+        for (int i = 0; i < Kits.ALL.length; i++) {
+            final int n = i;
+            Look look = Look.ALL[i];
+            LinearLayout card = new LinearLayout(this);
+            card.setOrientation(LinearLayout.VERTICAL);
+            card.setPadding(dp(16), dp(10), dp(16), dp(10));
+            card.setBackground(box(look.bgTop, look.bgBottom, i == kit ? look.accent : 0x33FFFFFF, dp(14)));
+            TextView name = new TextView(this);
+            name.setText(Kits.ALL[i].name);
+            name.setTextSize(17);
+            name.setTypeface(Typeface.DEFAULT_BOLD);
+            name.setTextColor(look.accent);
+            TextView info = new TextView(this);
+            info.setText(look.tagline);
+            info.setTextSize(12);
+            info.setTextColor(0xFFD8DBE2);
+            LinearLayout swatches = new LinearLayout(this);
+            swatches.setPadding(0, dp(6), 0, 0);
+            for (int color : new int[]{look.shellLight, look.shellDark, look.head, look.cymMid, look.hoop}) {
+                View dot = new View(this);
+                dot.setBackground(box(color, color, 0x55FFFFFF, dp(9)));
+                LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(dp(18), dp(18), 0);
+                p.setMargins(0, 0, dp(6), 0);
+                swatches.addView(dot, p);
+            }
+            card.addView(name);
+            card.addView(info);
+            card.addView(swatches);
+            card.setOnClickListener(v -> {
+                selectKit(n);
+                dialog[0].dismiss();
+            });
+            LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT, 0);
+            p.setMargins(0, dp(4), 0, dp(4));
+            l.addView(card, p);
+        }
+        dialog[0] = show("Kit de bateria", l);
+    }
+
+    void selectKit(int k) {
+        kit = k;
+        cfg.put("kit", k);
+        drums.setKit(k);
+        applyMetronome();
+        loadKit();
     }
 
     // ---------------------------------------------------------------- metrônomo e gravação
     private void applyMetronome() {
         Engine.setMetronome(cfg.getBool("metro", false), cfg.get("bpm", 100), cfg.getInt("beats", 4),
                 cfg.getInt("sub", 1), cfg.get("clickVol", .5f));
-        metroButton.setTextColor(cfg.getBool("metro", false) ? 0xFFFF7A5C : 0xFFE6E8EC);
+        int color = cfg.getBool("metro", false) ? Look.ALL[kit].accent : 0xFFD8DBE2;
+        metroButton.setTextColor(color);
+        setIcon(metroButton, Icon.TEMPO, color);
         status();
     }
 
@@ -238,9 +330,11 @@ public final class MainActivity extends Activity {
 
     private void updatePlayLabels() {
         boolean playing = Engine.isPlaying();
-        playButton.setText(playing ? "■ PARAR" : "▶ TOCAR");
-        recButton.setText(recording ? "■ PARAR GRAVAÇÃO" : "● GRAVAR");
-        recButton.setTextColor(recording ? 0xFFFF3B30 : 0xFFE6E8EC);
+        playButton.setText(playing ? "PARAR" : "TOCAR");
+        setIcon(playButton, playing ? Icon.STOP : Icon.PLAY, 0xFFD8DBE2);
+        recButton.setText(recording ? "FIM" : "GRAVAR");
+        recButton.setTextColor(recording ? 0xFFFF3B30 : 0xFFD8DBE2);
+        setIcon(recButton, recording ? Icon.STOP : Icon.REC, 0xFFFF4A40);
         main.removeCallbacks(watchPlayback);
         if (playing) main.postDelayed(watchPlayback, 250);
     }

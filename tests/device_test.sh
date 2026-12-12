@@ -2,11 +2,13 @@
 # Roda dentro do emulador do GitHub Actions. Resultados em ci-out/.
 set -x
 mkdir -p ci-out
+adb shell settings put secure immersive_mode_confirmations confirmed
 adb logcat -c
 gradle :app:connectedDebugAndroidTest --console=plain > ci-out/testes.log 2>&1
 status=$?
 adb logcat -d -s PDTEST AndroidRuntime DEBUG TestRunner > ci-out/logcat-testes.txt
-mkdir -p ci-out/relatorio
+mkdir -p ci-out/relatorio ci-out/kits
+for f in $(adb shell 'ls /data/local/tmp/kit-*.png'); do adb pull "$(echo "$f" | tr -d '\r')" ci-out/kits/; done
 cp -r app/build/outputs/androidTest-results/connected/. ci-out/relatorio/ 2>/dev/null
 
 # Instala o APK final (o mesmo que vai para o celular), abre e fotografa.

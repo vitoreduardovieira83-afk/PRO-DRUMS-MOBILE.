@@ -199,7 +199,7 @@ public class AppTest {
             app.onActivity(a -> a.setRequestedOrientation(o));
             SystemClock.sleep(2500);
             app.onActivity(a -> {
-                for (String label : new String[]{"KIT", "METRÔNOMO", "● GRAVAR", "▶ TOCAR", "PISTAS",
+                for (String label : new String[]{"KIT", "TEMPO", "GRAVAR", "TOCAR", "PISTAS",
                         "MIXER", "AJUSTES"}) {
                     Button b = find(a.getWindow().getDecorView(), label);
                     Rect r = new Rect();
@@ -217,9 +217,60 @@ public class AppTest {
         }
     }
 
+    /** Toda peça precisa continuar grande e tocável, mesmo com sobreposição. */
+    @Test public void cadaPecaTemAreaDeToqueNasDuasOrientacoes() {
+        int[] orientations = {ActivityInfo.SCREEN_ORIENTATION_PORTRAIT, ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE};
+        for (int o : orientations) {
+            app.onActivity(a -> a.setRequestedOrientation(o));
+            SystemClock.sleep(2500);
+            app.onActivity(a -> {
+                DrumView v = a.drumView();
+                for (int p = 0; p < Pads.COUNT; p++) {
+                    float[] c = v.center(p);
+                    int inside = 0, own = 0;
+                    for (int ix = -12; ix <= 12; ix++)
+                        for (int iy = -12; iy <= 12; iy++) {
+                            if (ix * ix + iy * iy > 144) continue;
+                            inside++;
+                            if (v.padUnder(c[0] + c[2] * ix / 12f, c[1] + c[2] * iy / 12f) == p) own++;
+                        }
+                    assertTrue(Pads.NAMES[p] + " coberta: " + own + "/" + inside, own >= inside * .72f);
+                    assertEquals(Pads.NAMES[p], p, v.padUnder(c[0], c[1]));
+                }
+            });
+        }
+    }
+
+    /** Fotografa o visual de cada kit (os arquivos saem em ci-out). */
+    @Test public void fotografaCadaKit() throws Exception {
+        for (int o : new int[]{ActivityInfo.SCREEN_ORIENTATION_PORTRAIT, ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE}) {
+            app.onActivity(a -> a.setRequestedOrientation(o));
+            SystemClock.sleep(2500);
+            String side = o == ActivityInfo.SCREEN_ORIENTATION_PORTRAIT ? "v" : "h";
+            for (int k = 0; k < Kits.ALL.length; k++) {
+                final int n = k;
+                app.onActivity(a -> a.selectKit(n));
+                SystemClock.sleep(1500);
+                shot(side + k);
+            }
+        }
+        app.onActivity(a -> a.selectKit(0));
+        app.onActivity(a -> find(a.getWindow().getDecorView(), "KIT").performClick());
+        SystemClock.sleep(1500);
+        shot("kits");
+    }
+
+    private static void shot(String name) throws Exception {
+        android.os.ParcelFileDescriptor out = InstrumentationRegistry.getInstrumentation().getUiAutomation()
+                .executeShellCommand("screencap -p /data/local/tmp/kit-" + name + ".png");
+        try (java.io.InputStream in = new android.os.ParcelFileDescriptor.AutoCloseInputStream(out)) {
+            while (in.read() >= 0) { }
+        }
+    }
+
     @Test public void botoesAbremSemErro() {
-        for (String label : new String[]{"KIT", "METRÔNOMO", "PISTAS", "MIXER", "AJUSTES", "▶ TOCAR",
-                "● GRAVAR", "■ PARAR GRAVAÇÃO"}) {
+        for (String label : new String[]{"KIT", "TEMPO", "PISTAS", "MIXER", "AJUSTES", "TOCAR",
+                "GRAVAR", "FIM"}) {
             app.onActivity(a -> {
                 Button b = find(a.getWindow().getDecorView(), label);
                 assertNotNull("botão " + label, b);

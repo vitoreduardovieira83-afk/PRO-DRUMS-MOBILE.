@@ -11,19 +11,25 @@ import android.view.View;
 public final class DrumView extends View {
     // x, y (fração da tela) e raio (fração da unidade) de cada peça, na ordem de Pads.
     private static final float[][] PORTRAIT = {
-        {.53f, .855f, .22f}, {.50f, .515f, .19f}, {.34f, .303f, .16f}, {.67f, .303f, .16f}, {.81f, .686f, .18f},
-        {.16f, .490f, .155f}, {.16f, .680f, .155f}, {.16f, .875f, .14f}, {.19f, .100f, .18f},
-        {.81f, .100f, .18f}, {.845f, .478f, .160f}, {.50f, .080f, .11f}};
+        {.590f, .844f, .273f}, {.465f, .554f, .249f}, {.355f, .313f, .205f}, {.761f, .306f, .229f}, {.783f, .681f, .215f},
+        {.181f, .465f, .180f}, {.218f, .682f, .214f}, {.170f, .882f, .155f}, {.227f, .131f, .224f},
+        {.802f, .118f, .198f}, {.781f, .496f, .205f}, {.505f, .100f, .135f}};
     private static final float[][] LANDSCAPE = {
-        {.57f, .72f, .25f}, {.34f, .58f, .21f}, {.39f, .21f, .18f}, {.58f, .21f, .18f}, {.895f, .78f, .19f},
-        {.085f, .50f, .165f}, {.09f, .84f, .16f}, {.26f, .88f, .12f}, {.175f, .20f, .19f},
-        {.905f, .17f, .17f}, {.775f, .45f, .19f}, {.745f, .12f, .11f}};
+        {.551f, .711f, .289f}, {.356f, .731f, .265f}, {.421f, .262f, .258f}, {.636f, .262f, .257f}, {.758f, .721f, .276f},
+        {.108f, .428f, .250f}, {.112f, .770f, .230f}, {.218f, .814f, .170f}, {.252f, .290f, .286f},
+        {.877f, .292f, .288f}, {.902f, .705f, .228f}, {.737f, .167f, .160f}};
+    /** Ordem de desenho, de baixo para cima. O toque vale para a peça de cima. */
+    private static final int[] ORDER = {Pads.KICK, Pads.TOM1, Pads.TOM2, Pads.FLOOR, Pads.CRASH1, Pads.CRASH2,
+            Pads.RIDE, Pads.HH_OPEN, Pads.HH_CLOSED, Pads.HH_PEDAL, Pads.SNARE, Pads.BELL};
 
     private final Config cfg;
     private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final float[][] pos = new float[Pads.COUNT][3];  // pixels
     private final long[] hitAt = new long[Pads.COUNT];
-    private final Shader[] shaders = new Shader[Pads.COUNT];
+    private final Bitmap[] art = new Bitmap[Pads.COUNT];
+    private final RectF rect = new RectF();
+    private Bitmap scenery;
+    private int kit;
     private int pedalPointer = -1, dragPointer = -1;
     boolean editing;
     int selected = -1;
@@ -31,15 +37,16 @@ public final class DrumView extends View {
     DrumView(Context c, Config cfg) {
         super(c);
         this.cfg = cfg;
+        kit = cfg.getInt("kit", 0);
         setHapticFeedbackEnabled(false);
         setSoundEffectsEnabled(false);
     }
 
-    private String key() { return getWidth() > getHeight() ? "land." : "port."; }
+    private String key() { return getWidth() > getHeight() ? "land2." : "port2."; }
 
     private float unit() {
         float w = getWidth(), h = getHeight();
-        return w > h ? Math.min(h, w / 2f) : Math.min(w, h / 1.75f);
+        return w > h ? Math.min(h, w / 2.35f) : Math.min(w, h / 1.75f);
     }
 
     void relayout() {
@@ -54,8 +61,8 @@ public final class DrumView extends View {
             float r = pos[i][2];
             pos[i][0] = Math.max(r, Math.min(getWidth() - r, pos[i][0]));
             pos[i][1] = Math.max(r, Math.min(getHeight() - r, pos[i][1]));
-            shaders[i] = shader(i);
         }
+        rebuildArt();
         invalidate();
     }
 
@@ -74,15 +81,16 @@ public final class DrumView extends View {
 
     @Override protected void onSizeChanged(int w, int h, int ow, int oh) { relayout(); }
 
-    private static boolean isCymbal(int p) { return p >= Pads.HH_OPEN && p != Pads.HH_PEDAL; }
+    private void rebuildArt() {
+        Look look = Look.ALL[kit];
+        scenery = PadArt.background(look, getWidth(), getHeight());
+        for (int i = 0; i < Pads.COUNT; i++) art[i] = PadArt.pad(i, look, pos[i][2], Kits.ALL[kit].name);
+    }
 
-    private Shader shader(int i) {
-        float x = pos[i][0], y = pos[i][1], r = Math.max(1, pos[i][2]);
-        if (isCymbal(i))
-            return new RadialGradient(x - r * .3f, y - r * .35f, r * 1.5f,
-                    new int[]{0xFFF1D58A, 0xFFB8893A, 0xFF5E431B}, new float[]{0, .5f, 1}, Shader.TileMode.CLAMP);
-        return new RadialGradient(x - r * .25f, y - r * .3f, r * 1.4f,
-                new int[]{0xFF50555F, 0xFF2A2E36, 0xFF15171C}, new float[]{0, .55f, 1}, Shader.TileMode.CLAMP);
+    /** Troca a aparência para a do kit escolhido. */
+    void setKit(int k) {
+        kit = k;
+        relayout();
     }
 
     void flash(int slot) {
@@ -94,6 +102,11 @@ public final class DrumView extends View {
 
     // ---------------------------------------------------------------- toque
     private int padAt(float x, float y) {
+        // Primeiro a peça visível sob o dedo; fora de todas, a mais próxima.
+        for (int k = ORDER.length - 1; k >= 0; k--) {
+            int i = ORDER[k];
+            if (Math.hypot(x - pos[i][0], y - pos[i][1]) <= pos[i][2]) return i;
+        }
         int best = -1;
         float bestD = 1.15f;
         for (int i = 0; i < Pads.COUNT; i++) {
@@ -102,6 +115,8 @@ public final class DrumView extends View {
         }
         return best;
     }
+
+    int padUnder(float x, float y) { return padAt(x, y); }
 
     private void hit(MotionEvent e, int index) {
         float x = e.getX(index), y = e.getY(index);
@@ -164,7 +179,6 @@ public final class DrumView extends View {
             if (at >= 0) {
                 pos[selected][0] = Math.max(0, Math.min(getWidth(), e.getX(at)));
                 pos[selected][1] = Math.max(0, Math.min(getHeight(), e.getY(at)));
-                shaders[selected] = shader(selected);
             }
         } else if (action == MotionEvent.ACTION_UP && selected >= 0) {
             cfg.put(key() + selected + ".x", pos[selected][0] / getWidth());
@@ -176,62 +190,42 @@ public final class DrumView extends View {
 
     // ---------------------------------------------------------------- desenho
     @Override protected void onDraw(Canvas c) {
-        c.drawColor(0xFF0B0C0F);
+        if (scenery == null) return;
+        Look look = Look.ALL[kit];
+        c.drawBitmap(scenery, 0, 0, null);
         long now = SystemClock.uptimeMillis();
         boolean animating = false;
-        for (int i = 0; i < Pads.COUNT; i++) {
+        paint.setFilterBitmap(true);
+        for (int i : ORDER) {
             float x = pos[i][0], y = pos[i][1], r = pos[i][2];
-            float glow = Math.max(0, 1 - (now - hitAt[i]) / 160f);
+            float t = (now - hitAt[i]) / 220f;
+            float glow = t < 1 ? 1 - Math.max(0, t) : 0;
             animating |= glow > 0;
-            paint.setStyle(Paint.Style.FILL);
-            if (!isCymbal(i)) {  // aro cromado
-                paint.setColor(0xFF9AA0AA);
-                c.drawCircle(x, y, r, paint);
-                paint.setColor(0xFF23262D);
-                c.drawCircle(x, y, r * .95f, paint);
+            boolean cymbal = i >= Pads.HH_OPEN && i != Pads.HH_PEDAL;
+            c.save();
+            if (cymbal && glow > 0) {  // o prato balança; o tambor afunda
+                float s = (float) Math.sin(t * Math.PI * 3) * glow;
+                c.scale(1 + .02f * s, 1 - .045f * s, x, y);
+                c.rotate(3 * s, x, y);
+            } else if (glow > 0) {
+                c.scale(1 - .03f * glow * glow, 1 - .03f * glow * glow, x, y);
             }
-            paint.setShader(shaders[i]);
-            c.drawCircle(x, y, isCymbal(i) ? r : r * .88f, paint);
-            paint.setShader(null);
-
-            paint.setStyle(Paint.Style.STROKE);
-            if (isCymbal(i)) {
-                paint.setStrokeWidth(1);
-                paint.setColor(0x40000000);
-                for (float k = .35f; k < .98f; k += .09f) c.drawCircle(x, y, r * k, paint);
-                paint.setStyle(Paint.Style.FILL);
-                paint.setColor(i == Pads.BELL ? 0xFFE8CB7D : 0xFF9C7430);
-                c.drawCircle(x, y, r * (i == Pads.BELL ? .5f : .2f), paint);
-                paint.setColor(0xFF15171C);
-                c.drawCircle(x, y, r * .05f, paint);
-            } else {
-                paint.setStrokeWidth(r * .05f);
-                paint.setColor(0xFF6E747F);
-                for (int k = 0; k < 8; k++) {
-                    double a = Math.PI * (2 * k + 1) / 8;
-                    float cos = (float) Math.cos(a), sin = (float) Math.sin(a);
-                    c.drawLine(x + cos * r * .9f, y + sin * r * .9f, x + cos * r, y + sin * r, paint);
-                }
-                if (i == Pads.SNARE) {  // limite da zona de aro
-                    paint.setStrokeWidth(2);
-                    paint.setColor(0x55FF5A36);
-                    c.drawCircle(x, y, r * .80f, paint);
-                }
-            }
+            float half = r * PadArt.MARGIN;
+            rect.set(x - half, y - half, x + half, y + half);
+            c.drawBitmap(art[i], null, rect, paint);
+            c.restore();
             if (glow > 0 || (editing && selected == i)) {
+                float a = editing ? 1 : glow;
                 paint.setStyle(Paint.Style.STROKE);
-                paint.setStrokeWidth(r * .08f);
-                paint.setColor(0xFFFF5A36);
-                if (!editing) paint.setAlpha((int) (255 * glow));
-                c.drawCircle(x, y, r, paint);
-                paint.setAlpha(255);
+                for (int k = 0; k < 3; k++) {
+                    paint.setStrokeWidth(r * (.025f + .05f * k));
+                    paint.setColor(look.accent);
+                    paint.setAlpha((int) (a * (k == 0 ? 255 : 90 / k)));
+                    c.drawCircle(x, y, r * .99f, paint);
+                }
+                paint.setStyle(Paint.Style.FILL);
+                paint.setColor(0xFFFFFFFF);
             }
-            paint.setStyle(Paint.Style.FILL);
-            paint.setTextAlign(Paint.Align.CENTER);
-            paint.setTypeface(Typeface.DEFAULT_BOLD);
-            paint.setTextSize(Math.max(18, r * .17f));
-            paint.setColor(isCymbal(i) ? 0xFF1A1205 : 0xFFE6E8EC);
-            c.drawText(Pads.NAMES[i], x, y + r * (i == Pads.BELL ? .1f : .55f), paint);
         }
         if (animating) postInvalidateOnAnimation();
     }

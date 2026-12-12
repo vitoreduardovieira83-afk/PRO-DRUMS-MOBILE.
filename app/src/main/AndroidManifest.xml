@@ -5,10 +5,10 @@
     <uses-feature android:name="android.hardware.touchscreen.multitouch.jazzhand" android:required="false" />
     <application
         android:label="PRO DRUMS MOBILE"
-        android:icon="@android:drawable/ic_media_play"
+        android:icon="@drawable/icon"
         android:appCategory="audio"
         android:largeHeap="true"
-        android:theme="@android:style/Theme.Material.NoActionBar">
+        android:theme="@style/App">
         <activity
             android:name=".MainActivity"
             android:exported="true"
