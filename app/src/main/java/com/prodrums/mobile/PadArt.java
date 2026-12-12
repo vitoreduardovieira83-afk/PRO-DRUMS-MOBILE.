@@ -58,7 +58,9 @@ final class PadArt {
         if (cymbal) cymbal(c, p, x, y, r, pad, look);
         else if (pad == Pads.HH_PEDAL) pedal(c, p, x, y, r, look);
         else drum(c, p, x, y, r, pad, look);
-        label(c, p, x, y + r * (pad == Pads.BELL ? .66f : pad == Pads.KICK ? .60f : .50f), r, pad, look, cymbal);
+        // O HH Aberto fica parcialmente sob o Fechado: seu nome vai na parte de cima.
+        label(c, p, x, y + r * (pad == Pads.HH_OPEN ? -.50f : pad == Pads.BELL ? .66f
+                : pad == Pads.KICK ? .60f : .50f), r, pad, look, cymbal);
         if (pad == Pads.KICK) {
             p.setTextAlign(Paint.Align.CENTER);
             p.setTypeface(Typeface.create(Typeface.SERIF, Typeface.BOLD_ITALIC));

@@ -291,6 +291,14 @@ public class AppTest {
         assertEquals("com.prodrums.mobile", ctx.getPackageName());
     }
 
+    @Test public void mostraATelaDeAbertura() throws Exception {
+        app.close();
+        app = ActivityScenario.launch(MainActivity.class);
+        assertTrue("abertura ausente", splashVisible());
+        SystemClock.sleep(500);
+        shot("abertura");
+    }
+
     @Test public void posicaoEAjustesSaoSalvos() {
         app.onActivity(a -> {
             DrumView v = a.drumView();
