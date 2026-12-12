@@ -64,7 +64,7 @@ final class PadArt {
             p.setTypeface(Typeface.create(Typeface.SERIF, Typeface.BOLD_ITALIC));
             p.setColor(look.label);
             p.setTextSize(r * .17f);
-            c.drawText("PRO DRUMS", x, y - r * .05f, p);
+            c.drawText("V-DRUMS", x, y - r * .05f, p);
             p.setTypeface(Typeface.DEFAULT_BOLD);
             p.setTextSize(r * .08f);
             p.setColor(alpha(look.label, 0xAA));

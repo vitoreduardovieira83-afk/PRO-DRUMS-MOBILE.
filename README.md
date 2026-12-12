@@ -1,10 +1,10 @@
-# PRO DRUMS MOBILE
+# V-DRUMS
 
 Bateria virtual para Android 8.0+ (interface em Java, motor de áudio em C++ sobre AAudio).
 
 ## Instalar no celular
 
-Abra **Releases** neste repositório, baixe `ProDrumsMobile.apk` no celular e instale
+Abra **Releases** neste repositório, baixe `V-DRUMS.apk` no celular e instale
 (permita "instalar apps desconhecidos"). Android 8.0 ou mais recente.
 
 Cada envio para o branch `main` compila, testa num Android emulado e publica um novo APK.
@@ -44,3 +44,5 @@ Abafar pratos com o dedo (choke), saída MIDI, faixas de acompanhamento prontas 
 ## Testes
 
     g++ -std=c++17 -O2 -pthread -I app/src/main/cpp tests/engine_test.cpp -o /tmp/t && /tmp/t
+
+O ícone e a tela de abertura vêm de `art/v-drums.png` (`python3 tools/make_icons.py` regenera). O app abre sempre em paisagem.

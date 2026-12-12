@@ -29,7 +29,7 @@ public final class DrumView extends View {
     private final Bitmap[] art = new Bitmap[Pads.COUNT];
     private final RectF rect = new RectF();
     private Bitmap scenery;
-    private int kit;
+    private int kit, safeLeft, safeRight;
     private int pedalPointer = -1, dragPointer = -1;
     boolean editing;
     int selected = -1;
@@ -44,8 +44,18 @@ public final class DrumView extends View {
 
     private String key() { return getWidth() > getHeight() ? "land2." : "port2."; }
 
+    /** Faixas laterais ocupadas pela câmera: o cenário cobre tudo, as peças não. */
+    void setSafeArea(int left, int right) {
+        if (left == safeLeft && right == safeRight) return;
+        safeLeft = left;
+        safeRight = right;
+        relayout();
+    }
+
+    private float usable() { return Math.max(1, getWidth() - safeLeft - safeRight); }
+
     private float unit() {
-        float w = getWidth(), h = getHeight();
+        float w = usable(), h = getHeight();
         return w > h ? Math.min(h, w / 2.35f) : Math.min(w, h / 1.75f);
     }
 
@@ -54,12 +64,12 @@ public final class DrumView extends View {
         float[][] def = getWidth() > getHeight() ? LANDSCAPE : PORTRAIT;
         for (int i = 0; i < Pads.COUNT; i++) {
             String k = key() + i;
-            pos[i][0] = cfg.get(k + ".x", def[i][0]) * getWidth();
+            pos[i][0] = safeLeft + cfg.get(k + ".x", def[i][0]) * usable();
             pos[i][1] = cfg.get(k + ".y", def[i][1]) * getHeight();
             pos[i][2] = cfg.get(k + ".r", def[i][2]) * unit();
             // Nenhuma peça fica cortada pela borda.
             float r = pos[i][2];
-            pos[i][0] = Math.max(r, Math.min(getWidth() - r, pos[i][0]));
+            pos[i][0] = Math.max(safeLeft + r, Math.min(safeLeft + usable() - r, pos[i][0]));
             pos[i][1] = Math.max(r, Math.min(getHeight() - r, pos[i][1]));
         }
         rebuildArt();
@@ -181,7 +191,7 @@ public final class DrumView extends View {
                 pos[selected][1] = Math.max(0, Math.min(getHeight(), e.getY(at)));
             }
         } else if (action == MotionEvent.ACTION_UP && selected >= 0) {
-            cfg.put(key() + selected + ".x", pos[selected][0] / getWidth());
+            cfg.put(key() + selected + ".x", (pos[selected][0] - safeLeft) / usable());
             cfg.put(key() + selected + ".y", pos[selected][1] / getHeight());
         }
         invalidate();

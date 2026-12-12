@@ -16,13 +16,15 @@ adb uninstall com.prodrums.mobile
 adb install app/build/outputs/apk/release/app-release.apk || status=1
 adb logcat -c
 adb shell settings put secure immersive_mode_confirmations confirmed
-adb shell am start -W -n com.prodrums.mobile/.MainActivity > ci-out/abertura.txt
-sleep 25
-adb exec-out screencap -p > ci-out/vertical.png
+# Deixa o aparelho em retrato: o app precisa virar sozinho.
 adb shell settings put system accelerometer_rotation 0
-adb shell settings put system user_rotation 1
-sleep 8
-adb exec-out screencap -p > ci-out/horizontal.png
+adb shell settings put system user_rotation 0
+sleep 3
+adb shell am start -W -n com.prodrums.mobile/.MainActivity > ci-out/abertura.txt
+sleep 0.3
+adb exec-out screencap -p > ci-out/abertura.png
+sleep 20
+adb exec-out screencap -p > ci-out/paisagem.png
 adb logcat -d -s AndroidRuntime DEBUG > ci-out/logcat-release.txt
 adb shell pidof com.prodrums.mobile || status=1
 exit $status

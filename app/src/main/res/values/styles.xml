@@ -1,12 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="App" parent="@android:style/Theme.Material.NoActionBar">
-        <item name="android:colorAccent">#FFFFB347</item>
-        <item name="android:windowBackground">@android:color/black</item>
+    <style name="AppBase" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:colorAccent">#FFFF3B45</item>
+        <item name="android:windowBackground">@drawable/launch</item>
         <item name="android:alertDialogTheme">@style/Dialog</item>
     </style>
+    <style name="App" parent="AppBase" />
     <style name="Dialog" parent="@android:style/Theme.Material.Dialog.Alert">
-        <item name="android:colorAccent">#FFFFB347</item>
+        <item name="android:colorAccent">#FFFF3B45</item>
         <item name="android:windowBackground">@drawable/dialog</item>
     </style>
 </resources>

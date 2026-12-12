@@ -52,8 +52,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          cp app/build/outputs/apk/release/app-release.apk ProDrumsMobile.apk
-          ls -l ProDrumsMobile.apk
-          gh release create "build-${GITHUB_RUN_NUMBER}" ProDrumsMobile.apk --latest \
-            --title "PRO DRUMS MOBILE (build ${GITHUB_RUN_NUMBER})" \
-            --notes "Baixe ProDrumsMobile.apk no celular e instale. Passou nos testes em emulador."
+          cp app/build/outputs/apk/release/app-release.apk V-DRUMS.apk
+          ls -l V-DRUMS.apk
+          gh release create "build-${GITHUB_RUN_NUMBER}" V-DRUMS.apk --latest \
+            --title "V-DRUMS (build ${GITHUB_RUN_NUMBER})" \
+            --notes "Baixe V-DRUMS.apk no celular e instale. Passou nos testes em emulador."

@@ -2,8 +2,10 @@ package com.prodrums.mobile;
 
 import static org.junit.Assert.*;
 
+import android.content.ComponentName;
 import android.content.Context;
 import android.content.pm.ActivityInfo;
+import android.content.res.Configuration;
 import android.graphics.Rect;
 import android.net.Uri;
 import android.os.SystemClock;
@@ -37,7 +39,14 @@ public class AppTest {
             app.onActivity(a -> loading[0] = a.isLoading());
         }
         assertFalse("o kit não terminou de carregar", loading[0]);
+        for (int i = 0; i < 50 && splashVisible(); i++) SystemClock.sleep(100);
         SystemClock.sleep(500);
+    }
+
+    private boolean splashVisible() {
+        boolean[] v = {false};
+        app.onActivity(a -> v[0] = a.isSplashVisible());
+        return v[0];
     }
 
     @After public void close() {
@@ -193,8 +202,8 @@ public class AppTest {
         return null;
     }
 
-    @Test public void botoesVisiveisEPecasInteirasNasDuasOrientacoes() {
-        int[] orientations = {ActivityInfo.SCREEN_ORIENTATION_PORTRAIT, ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE};
+    @Test public void botoesVisiveisEPecasInteirasNaPaisagem() {
+        int[] orientations = {ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE};
         for (int o : orientations) {
             app.onActivity(a -> a.setRequestedOrientation(o));
             SystemClock.sleep(2500);
@@ -218,8 +227,8 @@ public class AppTest {
     }
 
     /** Toda peça precisa continuar grande e tocável, mesmo com sobreposição. */
-    @Test public void cadaPecaTemAreaDeToqueNasDuasOrientacoes() {
-        int[] orientations = {ActivityInfo.SCREEN_ORIENTATION_PORTRAIT, ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE};
+    @Test public void cadaPecaTemAreaDeToqueNaPaisagem() {
+        int[] orientations = {ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE};
         for (int o : orientations) {
             app.onActivity(a -> a.setRequestedOrientation(o));
             SystemClock.sleep(2500);
@@ -243,10 +252,10 @@ public class AppTest {
 
     /** Fotografa o visual de cada kit (os arquivos saem em ci-out). */
     @Test public void fotografaCadaKit() throws Exception {
-        for (int o : new int[]{ActivityInfo.SCREEN_ORIENTATION_PORTRAIT, ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE}) {
+        for (int o : new int[]{ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE}) {
             app.onActivity(a -> a.setRequestedOrientation(o));
             SystemClock.sleep(2500);
-            String side = o == ActivityInfo.SCREEN_ORIENTATION_PORTRAIT ? "v" : "h";
+            String side = "h";
             for (int k = 0; k < Kits.ALL.length; k++) {
                 final int n = k;
                 app.onActivity(a -> a.selectKit(n));
@@ -266,6 +275,52 @@ public class AppTest {
         try (java.io.InputStream in = new android.os.ParcelFileDescriptor.AutoCloseInputStream(out)) {
             while (in.read() >= 0) { }
         }
+    }
+
+    @Test public void abreEmPaisagemOcupandoALargura() throws Exception {
+        assertFalse("a abertura não sumiu", splashVisible());
+        assertEquals(ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE, ctx.getPackageManager()
+                .getActivityInfo(new ComponentName(ctx, MainActivity.class), 0).screenOrientation);
+        app.onActivity(a -> {
+            assertEquals(Configuration.ORIENTATION_LANDSCAPE, a.getResources().getConfiguration().orientation);
+            DrumView v = a.drumView();
+            assertTrue(v.getWidth() > v.getHeight());
+            assertEquals(a.getWindow().getDecorView().getWidth(), v.getWidth());
+        });
+        assertEquals("V-DRUMS", ctx.getApplicationInfo().loadLabel(ctx.getPackageManager()).toString());
+        assertEquals("com.prodrums.mobile", ctx.getPackageName());
+    }
+
+    @Test public void posicaoEAjustesSaoSalvos() {
+        app.onActivity(a -> {
+            DrumView v = a.drumView();
+            v.resetLayout();
+            float[] before = v.center(Pads.SNARE).clone();
+            v.editing = true;
+            long t = SystemClock.uptimeMillis();
+            float x = before[0] + 60, y = before[1] - 40;
+            float[][] path = {{before[0], before[1]}, {x, y}, {x, y}};
+            int[] actions = {MotionEvent.ACTION_DOWN, MotionEvent.ACTION_MOVE, MotionEvent.ACTION_UP};
+            for (int i = 0; i < 3; i++) {
+                MotionEvent e = MotionEvent.obtain(t, t + i * 10, actions[i], path[i][0], path[i][1], 0);
+                v.dispatchTouchEvent(e);
+                e.recycle();
+            }
+            v.editing = false;
+            v.relayout();  // relê o que foi salvo
+            assertEquals(x, v.center(Pads.SNARE)[0], 2);
+            v.resetLayout();
+            assertEquals(before[0], v.center(Pads.SNARE)[0], 2);
+        });
+        Config c = new Config(ctx);
+        c.put("teste", 1.25f);
+        assertEquals(1.25f, new Config(ctx).get("teste", 0), 0);
+        c.remove("teste");
+    }
+
+    @Test public void notasMidiVaoParaAsPecasCertas() {
+        for (int slot = 0; slot < Pads.SLOTS.length; slot++)
+            assertEquals(Pads.SLOTS[slot], slot, MidiMap.slotOf(MidiMap.NOTE_OF_SLOT[slot]));
     }
 
     @Test public void botoesAbremSemErro() {

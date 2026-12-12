@@ -8,10 +8,12 @@ import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.media.AudioManager;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.os.SystemClock;
+import android.view.Gravity;
 import android.view.View;
 import android.view.WindowManager;
 import android.widget.*;
@@ -31,6 +33,8 @@ public final class MainActivity extends Activity {
     private MidiInput midi;
     private TextView lcd, lcdSub;
     private LinearLayout header, display;
+    private ImageView splash;
+    private long splashSince;
     private Button recButton, playButton, metroButton;
     private LinearLayout editBar, toolbar;
     private Button kitButton, tracksButton, mixerButton, settingsButton;
@@ -55,8 +59,9 @@ public final class MainActivity extends Activity {
         header = new LinearLayout(this);
         header.setPadding(dp(6), dp(4), dp(6), dp(4));
         display = new LinearLayout(this);
-        display.setOrientation(LinearLayout.VERTICAL);
-        display.setPadding(dp(14), dp(5), dp(14), dp(5));
+        display.setOrientation(LinearLayout.HORIZONTAL);
+        display.setGravity(Gravity.CENTER_VERTICAL);
+        display.setPadding(dp(8), dp(4), dp(10), dp(4));
         display.setOnClickListener(v -> chooseKit());
         lcd = new TextView(this);
         lcd.setTextSize(16);
@@ -67,8 +72,16 @@ public final class MainActivity extends Activity {
         lcdSub.setTextSize(11);
         lcdSub.setTextColor(0xFF9AA0AD);
         lcdSub.setSingleLine(true);
-        display.addView(lcd);
-        display.addView(lcdSub);
+        ImageView logo = new ImageView(this);
+        logo.setImageResource(R.drawable.splash);
+        LinearLayout.LayoutParams logoSize = new LinearLayout.LayoutParams(dp(42), dp(42), 0);
+        logoSize.setMargins(0, 0, dp(10), 0);
+        display.addView(logo, logoSize);
+        LinearLayout texts = new LinearLayout(this);
+        texts.setOrientation(LinearLayout.VERTICAL);
+        texts.addView(lcd);
+        texts.addView(lcdSub);
+        display.addView(texts);
         header.addView(display);
 
         toolbar = new LinearLayout(this);
@@ -92,7 +105,29 @@ public final class MainActivity extends Activity {
         root.addView(editBar);
 
         root.addView(drums, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1));
-        setContentView(root);
+        // Abertura com a identidade visual enquanto o primeiro kit carrega.
+        splash = new ImageView(this);
+        splash.setImageResource(R.drawable.splash);
+        splash.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        splash.setBackgroundColor(0xFF000000);
+        splash.setClickable(true);
+        splashSince = SystemClock.uptimeMillis();
+        FrameLayout frame = new FrameLayout(this);
+        frame.addView(root);
+        frame.addView(splash);
+        // Usa a tela inteira; só os controles e as peças desviam da câmera.
+        frame.setOnApplyWindowInsetsListener((v, insets) -> {
+            int left = 0, right = 0;
+            if (Build.VERSION.SDK_INT >= 28 && insets.getDisplayCutout() != null) {
+                left = insets.getDisplayCutout().getSafeInsetLeft();
+                right = insets.getDisplayCutout().getSafeInsetRight();
+            }
+            header.setPadding(dp(6) + left, dp(4), dp(6) + right, dp(4));
+            editBar.setPadding(left, 0, right, 0);
+            drums.setSafeArea(left, right);
+            return insets;
+        });
+        setContentView(frame);
         applyMetronome();
         loadKit();
     }
@@ -206,6 +241,19 @@ public final class MainActivity extends Activity {
         display.setBackground(box(0xFF1C1F28, 0xFF101218, (look.accent & 0x00FFFFFF) | 0x66000000, dp(12)));
     }
 
+    boolean isSplashVisible() { return splash != null; }
+
+    private void hideSplash() {
+        if (splash == null) return;
+        long left = 1500 - (SystemClock.uptimeMillis() - splashSince);
+        main.postDelayed(() -> {
+            if (splash == null) return;
+            final View old = splash;
+            splash = null;
+            old.animate().alpha(0).setDuration(250).withEndAction(() -> old.setVisibility(View.GONE));
+        }, Math.max(0, left));
+    }
+
     private void toast(String s) { Toast.makeText(this, s, Toast.LENGTH_LONG).show(); }
 
     private void loadKit() {
@@ -221,6 +269,7 @@ public final class MainActivity extends Activity {
             main.post(() -> {
                 loading = false;
                 status();
+                hideSplash();
                 if (err != null) toast("Falha ao carregar o kit: " + err);
             });
         });
@@ -432,7 +481,7 @@ public final class MainActivity extends Activity {
         });
         button(l, "Exportar MIDI", v -> {
             Intent i = new Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE)
-                    .setType("audio/midi").putExtra(Intent.EXTRA_TITLE, "prodrums.mid");
+                    .setType("audio/midi").putExtra(Intent.EXTRA_TITLE, "vdrums.mid");
             startActivityForResult(i, SAVE_MIDI);
         });
         button(l, "Apagar todas as pistas", v -> {
