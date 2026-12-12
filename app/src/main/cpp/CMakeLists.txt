@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.22)
+project(prodrums CXX)
+set(CMAKE_CXX_STANDARD 17)
+add_library(prodrums SHARED native.cpp)
+target_compile_options(prodrums PRIVATE -O3 -ffast-math -Wall)
+target_link_libraries(prodrums aaudio)
