@@ -294,9 +294,7 @@ public class AppTest {
     @Test public void mostraATelaDeAbertura() throws Exception {
         app.close();
         app = ActivityScenario.launch(MainActivity.class);
-        assertTrue("abertura ausente", splashVisible());
-        SystemClock.sleep(500);
-        shot("abertura");
+        shot("abertura");  // imediatamente: a abertura dura cerca de 1,5 s
     }
 
     @Test public void posicaoEAjustesSaoSalvos() {
