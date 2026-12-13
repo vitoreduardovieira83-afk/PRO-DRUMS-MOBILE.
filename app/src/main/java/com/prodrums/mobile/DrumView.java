@@ -97,8 +97,11 @@ public final class DrumView extends View {
     private void rebuildArt() {
         Look look = Look.ALL[kit];
         scenery = PadArt.background(look, getWidth(), getHeight(), pos);
-        for (int i : ORDER) art[i] = PadArt.pad(i, look, pos[i][2], Kits.ALL[kit].name);
+        for (int i : ORDER) art[i] = PadArt.pad(i, look, pos[i][2], cfg.getBool("names", false));
     }
+
+    /** Redesenha depois de uma mudança de aparência. */
+    void refresh() { relayout(); }
 
     /** Troca a aparência para a do kit escolhido. */
     void setKit(int k) {

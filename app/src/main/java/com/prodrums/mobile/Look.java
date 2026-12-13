@@ -1,38 +1,40 @@
 package com.prodrums.mobile;
 
-/** Identidade visual de cada kit, na mesma ordem de Kits.ALL. */
+/** A bateria de cada kit, na mesma ordem de Kits.ALL. Marcas e linhas são próprias do V-DRUMS. */
 final class Look {
-    static final int PLANKS = 0, SPOTS = 1, RUG = 2, PLATE = 3, CLUB = 4, RETRO = 5, GRID = 6, OLD_WOOD = 7;
-    static final int PLAIN = 0, LACQUER = 1, SPARKLE = 2, PEARL = 3, NEON = 4;
+    static final int LACQUER = 0, FADE = 1, SPARKLE = 2, PEARL = 3;  // acabamento do casco
+    static final int COATED = 0, CLEAR = 1, EBONY = 2, CALF = 3;     // pele
+    static final int TRADITIONAL = 0, BRILLIANT = 1, RAW = 2, BLACK = 3;  // prato
 
-    final String tagline;
-    final int floor, finish;
-    final int bgTop, bgBottom, shellLight, shellDark, hoop, head, label, cymLight, cymMid, cymDark, accent;
+    final String series, tagline;
+    final int finish, skin, cymbal, rideCymbal;
+    final int shellLight, shellDark, hoop, accent;
 
-    private Look(String tagline, int floor, int finish, int bgTop, int bgBottom, int shellLight, int shellDark,
-                 int hoop, int head, int label, int cymLight, int cymMid, int cymDark, int accent) {
-        this.tagline = tagline; this.floor = floor; this.finish = finish;
-        this.bgTop = bgTop; this.bgBottom = bgBottom; this.shellLight = shellLight; this.shellDark = shellDark;
-        this.hoop = hoop; this.head = head; this.label = label;
-        this.cymLight = cymLight; this.cymMid = cymMid; this.cymDark = cymDark; this.accent = accent;
+    private Look(String series, String tagline, int finish, int shellLight, int shellDark, int hoop, int skin,
+                 int cymbal, int rideCymbal, int accent) {
+        this.series = series; this.tagline = tagline; this.finish = finish;
+        this.shellLight = shellLight; this.shellDark = shellDark; this.hoop = hoop; this.skin = skin;
+        this.cymbal = cymbal; this.rideCymbal = rideCymbal; this.accent = accent;
     }
 
+    private static final int CHROME = 0xFFC9CFD8, GOLD = 0xFFD2AD62, BLACK_HOOP = 0xFF3A3D44;
+
     static final Look[] ALL = {
-        new Look("Maple natural e bronze", PLANKS, LACQUER, 0xFF2B1D12, 0xFF120C08,
-                0xFFD8974A, 0xFF6A3812, 0xFFD9DEE4, 0xFFF1EEE6, 0xFF2A2621, 0xFFF6DA92, 0xFFC0903F, 0xFF66481A, 0xFFFFB347),
-        new Look("Palco gospel, laca violeta", SPOTS, SPARKLE, 0xFF24123F, 0xFF0A0614,
-                0xFF8A3FBF, 0xFF2A0B45, 0xFFD9DEE4, 0xFFF4F2F6, 0xFF2B1A48, 0xFFFFE7A0, 0xFFD1A544, 0xFF76581B, 0xFFFFD45E),
-        new Look("Laca cereja sobre tapete", RUG, LACQUER, 0xFF3A0E10, 0xFF140506,
-                0xFFC22A2C, 0xFF4F070B, 0xFFD5DAE0, 0xFFEFECE5, 0xFF33100F, 0xFFF3D58C, 0xFFBA8A36, 0xFF624516, 0xFFFF4D4D),
-        new Look("Madeira preta, bronze escuro", PLATE, LACQUER, 0xFF17181B, 0xFF050506,
-                0xFF3B332F, 0xFF0B0807, 0xFFC3C9D2, 0xFFE9E7E2, 0xFF17181B, 0xFFCFAE74, 0xFF8C6C3C, 0xFF3F2E16, 0xFFFF2E3F),
-        new Look("Champanhe e bronze envelhecido", CLUB, SPARKLE, 0xFF0F2233, 0xFF060B12,
-                0xFFCDAE6E, 0xFF6B5128, 0xFFDCE1E6, 0xFFF1E9D6, 0xFF3A3020, 0xFFDFBB7E, 0xFF9C7338, 0xFF4C3819, 0xFF5FD4C4),
-        new Look("Âmbar anos 70", RETRO, LACQUER, 0xFF3B1F0C, 0xFF1A0C06,
-                0xFFE07F22, 0xFF5A2203, 0xFFE3E0D6, 0xFFF4EBD6, 0xFF4A2405, 0xFFF8CF8C, 0xFFC08434, 0xFF673F14, 0xFFFF8A1F),
-        new Look("Madeira azul noite, som processado", SPOTS, SPARKLE, 0xFF07101F, 0xFF020309,
-                0xFF2F5A99, 0xFF081630, 0xFFD6DCE6, 0xFFEEF1F5, 0xFF10203A, 0xFFEFD79A, 0xFFB38C45, 0xFF5A431C, 0xFF22E6FF),
-        new Look("Mogno e pátina", OLD_WOOD, LACQUER, 0xFF2E2418, 0xFF15100A,
-                0xFF9C5732, 0xFF35170A, 0xFFC9C6BC, 0xFFE6DABD, 0xFF3D2F1B, 0xFFD6BC80, 0xFF92713A, 0xFF46331A, 0xFFD9A55B),
+        new Look("STUDIO CUSTOM", "Maple natural, peles porosas", LACQUER, 0xFFE0A45A, 0xFF6E3A12,
+                CHROME, COATED, TRADITIONAL, TRADITIONAL, 0xFFFFB347),
+        new Look("GOSPEL SIGNATURE", "Degradê roxo, aros dourados, peles transparentes", FADE, 0xFF7A45D0,
+                0xFF150A38, GOLD, CLEAR, BRILLIANT, RAW, 0xFFFFD45E),
+        new Look("ROCK LEGACY", "Glitter vermelho e pratos brilhantes", SPARKLE, 0xFFD0252E, 0xFF45050A,
+                CHROME, CLEAR, BRILLIANT, TRADITIONAL, 0xFFFF4D4D),
+        new Look("METAL OBSIDIAN", "Preto total, pratos escuros", LACQUER, 0xFF34363D, 0xFF030304,
+                BLACK_HOOP, EBONY, BLACK, BLACK, 0xFFFF2E3F),
+        new Look("JAZZ CLASSIC", "Champanhe e bronze envelhecido", SPARKLE, 0xFFE3CB96, 0xFF6F5830,
+                CHROME, COATED, RAW, RAW, 0xFF5FD4C4),
+        new Look("FUNK AMBER", "Degradê âmbar anos 70", FADE, 0xFFFFA22E, 0xFF4A1702,
+                CHROME, CLEAR, TRADITIONAL, BRILLIANT, 0xFFFF8A1F),
+        new Look("MIDNIGHT", "Degradê azul noite, som processado", FADE, 0xFF2F7FD8, 0xFF020A22,
+                BLACK_HOOP, CLEAR, BRILLIANT, BLACK, 0xFF22E6FF),
+        new Look("HERITAGE 1968", "Madrepérola e pele de couro", PEARL, 0xFFF3EEDF, 0xFF8E8370,
+                CHROME, CALF, RAW, TRADITIONAL, 0xFFD9A55B),
     };
 }

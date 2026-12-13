@@ -1,9 +1,11 @@
 package com.prodrums.mobile;
 
 import android.graphics.*;
+import java.util.LinkedHashMap;
+import java.util.Map;
 import java.util.Random;
 
-/** Desenha a bateria acústica em bitmaps uma única vez; tocar não custa redesenho. */
+/** Desenha a bateria em bitmaps uma única vez, com textura ponto a ponto; tocar não custa redesenho. */
 final class PadArt {
     /** Folga ao redor da peça para a sombra, em múltiplos do raio. */
     static final float MARGIN = 1.16f;
@@ -22,6 +24,7 @@ final class PadArt {
         return new float[]{-.12f, .95f, .83f};
     }
 
+    // ---------------------------------------------------------------- utilidades
     private static Paint paint() {
         Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
         p.setFilterBitmap(true);
@@ -34,63 +37,23 @@ final class PadArt {
                 (int) (Color.blue(a) + (Color.blue(b) - Color.blue(a)) * t));
     }
 
+    private static int lighten(int c, float t) { return mix(c, 0xFFFFFFFF, t); }
+    private static int darken(int c, float t) { return mix(c, 0xFF000000, t); }
     private static int alpha(int color, int a) { return (color & 0x00FFFFFF) | (a << 24); }
 
-    private static void disc(Canvas c, Paint p, float x, float y, float r, int color) {
-        p.setShader(null);
-        p.setStyle(Paint.Style.FILL);
-        p.setColor(color);
-        c.drawCircle(x, y, r, p);
-    }
-
-    private static void ring(Canvas c, Paint p, float x, float y, float r, float width, int color) {
-        p.setShader(null);
-        p.setStyle(Paint.Style.STROKE);
-        p.setStrokeWidth(width);
-        p.setColor(color);
-        c.drawCircle(x, y, r, p);
-    }
-
-    private static void shade(Canvas c, Paint p, float x, float y, float r, Shader s) {
-        p.setStyle(Paint.Style.FILL);
-        p.setColor(0xFF000000);
-        p.setShader(s);
-        c.drawCircle(x, y, r, p);
-        p.setShader(null);
-    }
-
-    static Bitmap pad(int pad, Look look, float r, String kitName) {
-        int size = Math.max(2, (int) Math.ceil(2 * r * MARGIN));
-        Bitmap bmp = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888);
-        Canvas c = new Canvas(bmp);
-        Paint p = paint();
-        float x = size / 2f, y = size / 2f;
-        if (isCymbal(pad)) cymbal(c, p, x, y, r, pad, look);
-        else if (pad == Pads.KICK) kick(c, p, x, y, r, look, kitName);
-        else drum(c, p, x, y, r, pad, look);
-        float ly = pad == Pads.KICK ? .58f : pad == Pads.HH_OPEN ? -.52f : pad == Pads.HH_CLOSED ? .55f
-                : isCymbal(pad) ? .56f : .30f;
-        label(c, p, x, y + r * ly, r, pad);
-        return bmp;
-    }
-
-    private static void label(Canvas c, Paint p, float x, float y, float r, int pad) {
-        String text = Pads.NAMES[pad];
-        p.setShader(null);
-        p.setStyle(Paint.Style.FILL);
-        p.setTypeface(Typeface.DEFAULT_BOLD);
-        p.setTextAlign(Paint.Align.CENTER);
-        p.setTextSize(Math.max(16, r * .11f));
-        float w = p.measureText(text) / 2 + p.getTextSize() * .6f, h = p.getTextSize() * .72f;
-        p.setColor(0x8A0C0C10);
-        c.drawRoundRect(new RectF(x - w, y - h, x + w, y + h), h, h, p);
-        p.setColor(0xE6FFFFFF);
-        c.drawText(text, x, y + p.getTextSize() * .35f, p);
-    }
-
-    // ---------------------------------------------------------------- materiais
     private static RectF oval(float x, float y, float rx, float ry) {
         return new RectF(x - rx, y - ry, x + rx, y + ry);
+    }
+
+    private static void solid(Canvas c, Paint p, RectF where, int color) {
+        p.setShader(null);
+        p.setStyle(Paint.Style.FILL);
+        p.setColor(color);
+        c.drawOval(where, p);
+    }
+
+    private static void disc(Canvas c, Paint p, float x, float y, float r, int color) {
+        solid(c, p, oval(x, y, r, r), color);
     }
 
     private static void fill(Canvas c, Paint p, RectF where, Shader s) {
@@ -101,9 +64,26 @@ final class PadArt {
         p.setShader(null);
     }
 
-    private static void solid(Canvas c, Paint p, RectF where, int color) {
-        p.setShader(null);
+    private static void fill(Canvas c, Paint p, Path path, Shader s) {
         p.setStyle(Paint.Style.FILL);
+        p.setColor(0xFF000000);
+        p.setShader(s);
+        c.drawPath(path, p);
+        p.setShader(null);
+    }
+
+    private static void box(Canvas c, Paint p, RectF where, float round, Shader s, int color) {
+        p.setStyle(Paint.Style.FILL);
+        p.setColor(s == null ? color : 0xFF000000);
+        p.setShader(s);
+        c.drawRoundRect(where, round, round, p);
+        p.setShader(null);
+    }
+
+    private static void rim(Canvas c, Paint p, RectF where, float width, int color) {
+        p.setShader(null);
+        p.setStyle(Paint.Style.STROKE);
+        p.setStrokeWidth(width);
         p.setColor(color);
         c.drawOval(where, p);
     }
@@ -119,86 +99,185 @@ final class PadArt {
 
     /** Tubo cromado: contorno escuro, corpo prateado e um filete de reflexo. */
     private static void tube(Canvas c, Paint p, float x1, float y1, float x2, float y2, float w) {
-        line(c, p, x1, y1, x2, y2, w, 0xFF2A2D33);
-        line(c, p, x1, y1, x2, y2, w * .68f, 0xFF9DA3AD);
+        line(c, p, x1, y1, x2, y2, w, 0xFF1E2126);
+        line(c, p, x1, y1, x2, y2, w * .68f, 0xFF868C97);
         line(c, p, x1 - w * .12f, y1, x2 - w * .12f, y2, w * .22f, 0xFFF4F6F9);
     }
 
-    private static final int[] CHROME = {0xFF5B616B, 0xFFF7F9FC, 0xFF8B929D, 0xFF2E3238, 0xFFDDE1E8, 0xFF6C727D};
-    private static final float[] CHROME_AT = {0, .22f, .42f, .58f, .80f, 1};
-
-    private static Shader chrome(float x1, float y1, float x2, float y2) {
-        return new LinearGradient(x1, y1, x2, y2, CHROME, CHROME_AT, Shader.TileMode.CLAMP);
+    /** Metal polido na cor pedida, com faixas fortes de reflexo. */
+    private static Shader metal(int tone, float x1, float y1, float x2, float y2) {
+        return new LinearGradient(x1, y1, x2, y2, new int[]{darken(tone, .55f), lighten(tone, .85f),
+                darken(tone, .25f), darken(tone, .70f), lighten(tone, .60f), darken(tone, .45f)},
+                new float[]{0, .22f, .42f, .58f, .80f, 1}, Shader.TileMode.CLAMP);
     }
 
-    /** Aro cromado em perspectiva. */
-    private static void hoop(Canvas c, Paint p, float x, float y, float rx, float ry, float w) {
-        p.setStyle(Paint.Style.STROKE);
-        p.setStrokeWidth(w * 1.25f);
-        p.setColor(0xFF1C1F24);
-        c.drawOval(oval(x, y, rx, ry), p);
-        p.setStrokeWidth(w);
-        p.setColor(0xFF000000);
-        p.setShader(chrome(x - rx, y - ry, x + rx, y + ry));
-        c.drawOval(oval(x, y, rx, ry), p);
+    private static void text(Canvas c, Paint p, String s, float x, float y, float size, int color, int style,
+                             boolean serif) {
         p.setShader(null);
-        p.setStrokeWidth(w * .14f);
-        p.setColor(0xB0FFFFFF);
-        c.drawOval(oval(x, y - w * .22f, rx, ry), p);
-        p.setColor(0x80000000);
-        c.drawOval(oval(x, y + w * .12f, rx, ry), p);
-    }
-
-    private static void lug(Canvas c, Paint p, float x, float top, float bottom, float w) {
-        tube(c, p, x, top, x, bottom, w * .34f);
-        RectF block = new RectF(x - w / 2, top + (bottom - top) * .36f, x + w / 2, top + (bottom - top) * .70f);
         p.setStyle(Paint.Style.FILL);
-        p.setColor(0x70000000);
-        c.drawRoundRect(new RectF(block.left + w * .14f, block.top + w * .14f, block.right + w * .14f,
-                block.bottom + w * .14f), w * .4f, w * .4f, p);
-        p.setColor(0xFF000000);
-        p.setShader(chrome(block.left, block.top, block.right, block.top));
-        c.drawRoundRect(block, w * .4f, w * .4f, p);
-        p.setShader(null);
+        p.setTextAlign(Paint.Align.CENTER);
+        p.setTypeface(serif ? Typeface.create(Typeface.SERIF, style) : Typeface.create(Typeface.DEFAULT_BOLD, style));
+        p.setTextSize(size);
+        p.setColor(color);
+        c.drawText(s, x, y, p);
     }
 
-    /** Veios de madeira dentro da área já recortada. */
-    private static void grain(Canvas c, Paint p, Random rnd, float left, float top, float right, float bottom) {
-        float w = right - left, h = bottom - top;
-        for (int i = 0; i < 260; i++) {
-            float gx = left + rnd.nextFloat() * w, gy = top + rnd.nextFloat() * h;
-            boolean dark = rnd.nextInt(3) > 0;
-            line(c, p, gx, gy, gx + (rnd.nextFloat() - .5f) * w * .02f, gy + h * (.15f + rnd.nextFloat() * .5f),
-                    Math.max(1, w * (.001f + rnd.nextFloat() * .006f)),
-                    dark ? alpha(0xFF1A0A02, 30 + rnd.nextInt(60)) : alpha(0xFFFFE3B8, 14 + rnd.nextInt(36)));
+    // ---------------------------------------------------------------- peça
+    static Bitmap pad(int pad, Look look, float r, boolean showName) {
+        int size = Math.max(2, (int) Math.ceil(2 * r * MARGIN));
+        Bitmap bmp = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888);
+        Canvas c = new Canvas(bmp);
+        Paint p = paint();
+        float x = size / 2f, y = size / 2f;
+        if (isCymbal(pad)) cymbal(c, p, x, y, r, pad, look);
+        else if (pad == Pads.KICK) kick(c, p, x, y, r, look);
+        else drum(c, p, x, y, r, pad, look);
+        if (showName) {
+            float ly = pad == Pads.KICK ? .20f : pad == Pads.HH_OPEN ? -.52f : isCymbal(pad) ? .58f : .22f;
+            p.setTypeface(Typeface.DEFAULT_BOLD);
+            p.setTextSize(Math.max(16, r * .11f));
+            float w = p.measureText(Pads.NAMES[pad]) / 2 + p.getTextSize() * .6f, h = p.getTextSize() * .72f;
+            box(c, p, new RectF(x - w, y + r * ly - h, x + w, y + r * ly + h), h, null, 0x99000000);
+            text(c, p, Pads.NAMES[pad], x, y + r * ly + p.getTextSize() * .35f, p.getTextSize(), 0xFFFFFFFF,
+                    Typeface.BOLD, false);
         }
+        return bmp;
     }
 
-    /** Pele branca porosa, com a sombra do aro e a marca das baquetas. */
-    private static void skin(Canvas c, Paint p, Random rnd, float x, float y, float rx, float ry, Look look,
-                             boolean played) {
-        fill(c, p, oval(x, y, rx, ry), new RadialGradient(x - rx * .3f, y - ry * .45f, rx * 1.5f,
-                new int[]{mix(look.head, 0xFFFFFFFF, .6f), look.head, mix(look.head, 0xFF6F6A62, .45f)},
-                new float[]{0, .55f, 1}, Shader.TileMode.CLAMP));
-        for (int i = 0; i < 1400; i++) {
-            double a = rnd.nextDouble() * Math.PI * 2;
-            float d = (float) Math.sqrt(rnd.nextDouble()) * .97f;
-            disc(c, p, x + (float) Math.cos(a) * d * rx, y + (float) Math.sin(a) * d * ry, rx * .0035f,
-                    alpha(rnd.nextBoolean() ? 0xFFFFFFFF : 0xFF5A544A, 40));
+    // ---------------------------------------------------------------- casco
+    /** Acabamento e verniz dentro da área já recortada do casco. */
+    private static void finish(Canvas c, Paint p, Random rnd, Look look, Path shell, float left, float top,
+                               float right, float bottom) {
+        float w = right - left, h = bottom - top, unit = w / 200f;
+        if (look.finish == Look.FADE) {
+            fill(c, p, shell, new LinearGradient(0, top, 0, bottom, new int[]{darken(look.shellDark, .2f),
+                    look.shellDark, look.shellLight}, new float[]{0, .35f, 1}, Shader.TileMode.CLAMP));
+        } else {
+            fill(c, p, shell, new LinearGradient(0, top, 0, bottom, new int[]{look.shellDark, look.shellLight,
+                    look.shellLight}, new float[]{0, .55f, 1}, Shader.TileMode.CLAMP));
         }
         c.save();
-        c.scale(1, ry / rx, x, y);
-        if (played) {
-            shade(c, p, x, y, rx * .42f, new RadialGradient(x, y, rx * .42f, 0x387A7064, 0x007A7064,
+        c.clipPath(shell);
+        if (look.finish == Look.LACQUER || look.finish == Look.FADE)
+            for (int i = 0; i < 200; i++) {
+                float gx = left + rnd.nextFloat() * w, gy = top + rnd.nextFloat() * h;
+                line(c, p, gx, gy, gx + (rnd.nextFloat() - .5f) * unit * 4, gy + h * (.2f + rnd.nextFloat() * .5f),
+                        Math.max(1, unit * (.2f + rnd.nextFloat())),
+                        rnd.nextInt(3) > 0 ? alpha(0xFF100500, 24 + rnd.nextInt(50))
+                                : alpha(0xFFFFE3B8, 10 + rnd.nextInt(30)));
+            }
+        if (look.finish == Look.SPARKLE)
+            for (int i = 0; i < 1800; i++)
+                disc(c, p, left + rnd.nextFloat() * w, top + rnd.nextFloat() * h, unit * (.35f + rnd.nextFloat() * .6f),
+                        alpha(rnd.nextInt(5) == 0 ? 0xFFFFFFFF : lighten(look.shellLight, rnd.nextFloat() * .7f),
+                                70 + rnd.nextInt(170)));
+        if (look.finish == Look.PEARL)
+            for (int i = 0; i < 420; i++)
+                disc(c, p, left + rnd.nextFloat() * w, top + rnd.nextFloat() * h, unit * (1.2f + rnd.nextFloat() * 4),
+                        alpha(rnd.nextBoolean() ? 0xFFFFFFFF : 0xFF5E5038, 30 + rnd.nextInt(70)));
+        // Cilindro: bordas escuras e faixas de reflexo de estúdio.
+        fill(c, p, shell, new LinearGradient(left, 0, right, 0, new int[]{0xE0000000, 0x30000000, 0x00000000,
+                0x8CFFFFFF, 0x10FFFFFF, 0x00000000, 0x50FFFFFF, 0x20000000, 0xE8000000},
+                new float[]{0, .10f, .20f, .26f, .31f, .60f, .70f, .84f, 1}, Shader.TileMode.CLAMP));
+        c.restore();
+    }
+
+    /** Canoa de metal fundido com parafuso de afinação. */
+    private static void lug(Canvas c, Paint p, Look look, float x, float top, float bottom, float w) {
+        int tone = look.hoop;
+        tube(c, p, x, top, x, top + (bottom - top) * .5f, w * .30f);
+        RectF block = new RectF(x - w / 2, top + (bottom - top) * .40f, x + w / 2, top + (bottom - top) * .80f);
+        box(c, p, new RectF(block.left + w * .2f, block.top + w * .2f, block.right + w * .2f,
+                block.bottom + w * .2f), w * .45f, null, 0x80000000);
+        box(c, p, block, w * .45f, metal(tone, block.left, block.top, block.right, block.top + w * .4f), 0);
+        disc(c, p, x, block.top + w * .42f, w * .17f, darken(tone, .6f));
+    }
+
+    /** Aro fundido em perspectiva. */
+    private static void hoop(Canvas c, Paint p, Look look, float x, float y, float rx, float ry, float w) {
+        rim(c, p, oval(x, y, rx, ry), w * 1.3f, 0xFF131519);
+        p.setStrokeWidth(w);
+        p.setColor(0xFF000000);
+        p.setShader(metal(look.hoop, x - rx, y - ry, x + rx, y + ry));
+        c.drawOval(oval(x, y, rx, ry), p);
+        p.setShader(null);
+        rim(c, p, oval(x, y - w * .28f, rx, ry), w * .12f, 0xC0FFFFFF);
+        rim(c, p, oval(x, y + w * .10f, rx, ry), w * .14f, 0x90000000);
+    }
+
+    // ---------------------------------------------------------------- peles
+    private static void skin(Canvas c, Paint p, Random rnd, Look look, float x, float y, float rx, float ry) {
+        RectF area = oval(x, y, rx, ry);
+        if (look.skin == Look.CLEAR) {
+            // Vê-se o interior do tambor através do filme.
+            fill(c, p, area, new LinearGradient(x, y - ry, x, y + ry, new int[]{darken(look.shellDark, .3f),
+                    mix(look.shellLight, 0xFF707078, .55f), mix(look.shellLight, 0xFFB8BCC4, .60f)}, new float[]{0, .55f, 1},
                     Shader.TileMode.CLAMP));
-            for (int i = 0; i < 90; i++) {
-                float mx = x + (float) rnd.nextGaussian() * rx * .15f, my = y + (float) rnd.nextGaussian() * rx * .15f;
-                line(c, p, mx, my, mx + rx * .02f, my - rx * .012f, rx * .007f, 0x22605648);
+            rim(c, p, oval(x, y + ry * .16f, rx * .90f, ry * .82f), ry * .05f, 0x50FFFFFF);
+            rim(c, p, oval(x, y + ry * .22f, rx * .84f, ry * .74f), ry * .02f, 0x60000000);
+            fill(c, p, area, new RadialGradient(x + rx * .1f, y + ry * .3f, rx * 1.3f, new int[]{0xB4F4F6FA,
+                    0x78D9DCE6, 0x58606576}, new float[]{0, .55f, 1}, Shader.TileMode.CLAMP));
+        } else {
+            int base = look.skin == Look.EBONY ? 0xFF17181C : look.skin == Look.CALF ? 0xFFE3D2A8 : 0xFFEDEEF0;
+            fill(c, p, area, new RadialGradient(x - rx * .25f, y - ry * .4f, rx * 1.5f,
+                    new int[]{lighten(base, look.skin == Look.EBONY ? .14f : .6f), base,
+                            darken(base, look.skin == Look.EBONY ? .5f : .28f)},
+                    new float[]{0, .55f, 1}, Shader.TileMode.CLAMP));
+            int grains = (int) (rx * ry / 14);
+            for (int i = 0; i < grains; i++) {
+                double a = rnd.nextDouble() * Math.PI * 2;
+                float d = (float) Math.sqrt(rnd.nextDouble()) * .97f;
+                float gx = x + (float) Math.cos(a) * d * rx, gy = y + (float) Math.sin(a) * d * ry;
+                line(c, p, gx, gy, gx + 1, gy, look.skin == Look.CALF ? 2.6f : 1.5f,
+                        alpha(rnd.nextBoolean() ? 0xFFFFFFFF : look.skin == Look.CALF ? 0xFF8A6A38 : 0xFF555A62,
+                                24 + rnd.nextInt(36)));
+            }
+            if (look.skin == Look.CALF)
+                for (int i = 0; i < 26; i++) {
+                    float gx = x + (rnd.nextFloat() - .5f) * rx * 1.3f, gy = y + (rnd.nextFloat() - .5f) * ry * 1.3f;
+                    disc(c, p, gx, gy, rx * (.04f + rnd.nextFloat() * .1f), 0x0E8A5A20);
+                }
+            // Marca das baquetas.
+            for (int i = 0; i < 110; i++) {
+                float mx = x + (float) rnd.nextGaussian() * rx * .14f, my = y + (float) rnd.nextGaussian() * ry * .14f;
+                line(c, p, mx, my, mx + rx * .03f, my - rx * .016f, rx * .006f,
+                        look.skin == Look.EBONY ? 0x20FFFFFF : 0x1C4A4238);
             }
         }
-        shade(c, p, x, y, rx, new RadialGradient(x, y, rx, new int[]{0, 0, 0x66000000},
-                new float[]{0, .86f, 1}, Shader.TileMode.CLAMP));
+        // Reflexo das luzes sobre o filme.
+        c.save();
+        Path clip = new Path();
+        clip.moveTo(x - rx, y);
+        clip.arcTo(area, 180, 180);
+        clip.arcTo(area, 0, 180);
+        clip.close();
+        c.clipPath(clip);
+        boolean glossy = look.skin == Look.CLEAR || look.skin == Look.EBONY;
+        Path glare = new Path();
+        glare.moveTo(x - rx * .62f, y - ry);
+        glare.lineTo(x - rx * .12f, y - ry);
+        glare.lineTo(x - rx * .72f, y + ry * .75f);
+        glare.lineTo(x - rx, y + ry * .30f);
+        glare.close();
+        fill(c, p, glare, new LinearGradient(x - rx * .2f, y - ry, x - rx * .8f, y + ry * .6f,
+                alpha(0xFFFFFFFF, glossy ? 120 : 40), 0x00FFFFFF, Shader.TileMode.CLAMP));
+        fill(c, p, oval(x + rx * .38f, y - ry * .42f, rx * .30f, ry * .20f),
+                new RadialGradient(x + rx * .38f, y - ry * .42f, rx * .30f, alpha(0xFFFFFFFF, glossy ? 150 : 60),
+                        0x00FFFFFF, Shader.TileMode.CLAMP));
         c.restore();
+        // Sombra que o aro projeta na pele.
+        c.save();
+        c.scale(1, ry / rx, x, y);
+        fill(c, p, oval(x, y, rx, rx), new RadialGradient(x, y + rx * .04f, rx * 1.02f, new int[]{0, 0, 0x8C000000},
+                new float[]{0, .85f, 1}, Shader.TileMode.CLAMP));
+        c.restore();
+    }
+
+    /** Impressão na pele: marca do kit em cima e nome da pele embaixo. */
+    private static void print(Canvas c, Paint p, Look look, float x, float y, float rx, float ry) {
+        int ink = look.skin == Look.EBONY ? 0xD0E8E8EC : 0xD01A1B20;
+        text(c, p, "V-DRUMS", x - rx * .28f, y - ry * .58f, rx * .15f, ink, Typeface.BOLD_ITALIC, true);
+        text(c, p, "V·SKIN", x + rx * .04f, y + ry * .72f, rx * .14f, ink, Typeface.BOLD_ITALIC, false);
     }
 
     // ---------------------------------------------------------------- tambores
@@ -206,169 +285,268 @@ final class PadArt {
         Random rnd = new Random(pad * 31L + 7);
         float[] g = head(pad);
         float cy = y + g[0] * r, rx = g[1] * r, ry = g[2] * r, depth = .27f * r;
-        // Sombra projetada.
         c.save();
         c.scale(1, .92f, x, cy + depth);
-        shade(c, p, x + r * .05f, cy + depth, r * 1.12f, new RadialGradient(x + r * .05f, cy + depth, r * 1.12f,
-                new int[]{0xD0000000, 0xA0000000, 0}, new float[]{0, .82f, 1}, Shader.TileMode.CLAMP));
+        fill(c, p, oval(x + r * .05f, cy + depth, r * 1.12f, r * 1.12f), new RadialGradient(x + r * .05f, cy + depth,
+                r * 1.12f, new int[]{0xE0000000, 0xB0000000, 0}, new float[]{0, .82f, 1}, Shader.TileMode.CLAMP));
         c.restore();
-        // Casco de madeira: cilindro com luz vinda da esquerda.
         Path shell = new Path();
         shell.moveTo(x - rx, cy);
         shell.lineTo(x - rx, cy + depth);
         shell.arcTo(oval(x, cy + depth, rx, ry), 180, -180);
         shell.lineTo(x + rx, cy);
         shell.close();
-        p.setStyle(Paint.Style.FILL);
-        p.setColor(0xFF000000);
-        p.setShader(new LinearGradient(x - rx, 0, x + rx, 0, new int[]{mix(look.shellDark, 0xFF000000, .4f),
-                look.shellLight, mix(look.shellLight, 0xFFFFFFFF, .35f), look.shellLight, look.shellDark,
-                mix(look.shellDark, 0xFF000000, .55f)}, new float[]{0, .18f, .28f, .42f, .80f, 1},
-                Shader.TileMode.CLAMP));
-        c.drawPath(shell, p);
-        p.setShader(null);
-        c.save();
-        c.clipPath(shell);
-        grain(c, p, rnd, x - rx, cy, x + rx, cy + depth + ry);
-        if (look.finish == Look.SPARKLE)
-            for (int i = 0; i < 900; i++)
-                disc(c, p, x - rx + rnd.nextFloat() * 2 * rx, cy + rnd.nextFloat() * (ry + depth), r * .005f,
-                        alpha(mix(look.shellLight, 0xFFFFFFFF, rnd.nextFloat()), 60 + rnd.nextInt(150)));
-        c.restore();
-        // Aro inferior e ferragens na frente do casco.
+        finish(c, p, rnd, look, shell, x - rx, cy, x + rx, cy + depth + ry);
+        // Aro de baixo e ferragens na frente.
         p.setStyle(Paint.Style.STROKE);
-        p.setStrokeWidth(r * .06f);
+        p.setStrokeWidth(r * .065f);
         p.setColor(0xFF000000);
-        p.setShader(chrome(x - rx, cy, x + rx, cy));
+        p.setShader(metal(look.hoop, x - rx, cy, x + rx, cy));
         c.drawArc(oval(x, cy + depth, rx, ry), 0, 180, false, p);
         p.setShader(null);
         int[] angles = pad == Pads.SNARE || pad == Pads.FLOOR ? new int[]{18, 46, 73, 107, 134, 162}
                 : new int[]{24, 60, 90, 120, 156};
         for (int a : angles) {
             float px = x + rx * (float) Math.cos(Math.toRadians(a)), py = cy + ry * (float) Math.sin(Math.toRadians(a));
-            lug(c, p, px, py, py + depth, r * (pad == Pads.SNARE ? .075f : .065f));
+            lug(c, p, look, px, py, py + depth, r * (pad == Pads.SNARE ? .085f : .075f));
         }
-        // Pele, borda e aro superior.
-        solid(c, p, oval(x, cy, rx, ry), 0xFF15171B);
-        skin(c, p, rnd, x, cy, rx * .91f, ry * .91f, look, true);
-        hoop(c, p, x, cy, rx * .945f, ry * .945f, r * .072f);
+        solid(c, p, oval(x, cy, rx, ry), 0xFF0D0E11);
+        skin(c, p, rnd, look, x, cy, rx * .91f, ry * .91f);
+        print(c, p, look, x, cy, rx * .91f, ry * .91f);
+        hoop(c, p, look, x, cy, rx * .945f, ry * .945f, r * .075f);
+        // Garras e parafusos sobre o aro.
         for (int i = 0; i < 10; i++) {
             double a = Math.PI * 2 * i / 10 + .31;
-            float px = x + rx * .945f * (float) Math.cos(a), py = cy + ry * .945f * (float) Math.sin(a);
-            disc(c, p, px, py, r * .034f, 0xFF23262C);
-            disc(c, p, px - r * .004f, py - r * .006f, r * .025f, 0xFFD5DAE2);
-            disc(c, p, px - r * .008f, py - r * .011f, r * .009f, 0xFFFFFFFF);
+            float px = x + rx * .95f * (float) Math.cos(a), py = cy + ry * .95f * (float) Math.sin(a);
+            disc(c, p, px, py + r * .01f, r * .045f, 0x90000000);
+            fill(c, p, oval(px, py, r * .042f, r * .042f),
+                    metal(look.hoop, px - r * .042f, py - r * .042f, px + r * .042f, py + r * .042f));
+            disc(c, p, px, py, r * .016f, 0xFF2A2D33);
+            disc(c, p, px - r * .006f, py - r * .008f, r * .007f, 0xFFFFFFFF);
         }
     }
 
-    private static void kick(Canvas c, Paint p, float x, float y, float r, Look look, String kitName) {
+    /** Bumbo visto por quem toca: casco deitado, aro de madeira e o pedal à frente. */
+    private static void kick(Canvas c, Paint p, float x, float y, float r, Look look) {
         Random rnd = new Random(99);
-        shade(c, p, x + r * .04f, y + r * .08f, r * 1.12f, new RadialGradient(x + r * .04f, y + r * .08f, r * 1.12f,
-                new int[]{0xD8000000, 0xB0000000, 0}, new float[]{0, .84f, 1}, Shader.TileMode.CLAMP));
-        // Profundidade do casco, aparecendo atrás do aro.
-        shade(c, p, x, y - r * .02f, r * .99f, new LinearGradient(x - r, 0, x + r, 0,
-                new int[]{look.shellDark, look.shellLight, mix(look.shellDark, 0xFF000000, .5f)}, null,
-                Shader.TileMode.CLAMP));
-        // Aro de madeira do bumbo.
-        float cy = y + r * .025f;
-        shade(c, p, x, cy, r * .95f, new SweepGradient(x, cy, new int[]{look.shellLight, look.shellDark,
-                look.shellLight, mix(look.shellDark, 0xFF000000, .35f), mix(look.shellLight, 0xFFFFFFFF, .3f),
-                look.shellDark, look.shellLight}, null));
-        for (float k = .855f; k < .945f; k += .006f)
-            ring(c, p, x, cy, r * k, Math.max(1, r * .0025f), rnd.nextBoolean()
-                    ? alpha(0xFF1A0A02, 30 + rnd.nextInt(70)) : alpha(0xFFFFE3B8, 10 + rnd.nextInt(45)));
-        ring(c, p, x, cy, r * .945f, r * .012f, 0xA0FFFFFF & mix(look.shellLight, 0xFFFFFFFF, .5f));
-        ring(c, p, x, cy, r * .848f, r * .028f, 0xFF17110C);
-        skin(c, p, rnd, x, cy, r * .835f, r * .835f, look, false);
-        ring(c, p, x, cy, r * .70f, r * .006f, 0x30000000);
-        // Logotipo na pele e furo de microfone.
-        p.setShader(null);
-        p.setStyle(Paint.Style.FILL);
-        p.setTextAlign(Paint.Align.CENTER);
-        p.setTypeface(Typeface.create(Typeface.SERIF, Typeface.BOLD_ITALIC));
-        p.setColor(look.label);
-        p.setTextSize(r * .19f);
-        c.drawText("V-DRUMS", x, cy + r * .02f, p);
-        line(c, p, x - r * .30f, cy + r * .09f, x + r * .30f, cy + r * .09f, r * .008f, look.label);
-        p.setStyle(Paint.Style.FILL);
-        p.setTypeface(Typeface.DEFAULT_BOLD);
-        p.setColor(alpha(look.label, 0xB0));
-        p.setTextSize(r * .068f);
-        c.drawText(kitName.toUpperCase(), x, cy + r * .18f, p);
-        float hx = x + r * .34f, hy = cy + r * .42f;
-        disc(c, p, hx, hy, r * .15f, 0xFF0A0A0C);
-        ring(c, p, hx, hy, r * .15f, r * .022f, 0xFFB9BFC8);
-        ring(c, p, hx - r * .006f, hy - r * .008f, r * .15f, r * .006f, 0xFFFFFFFF);
-        // Canoas cromadas ao redor.
-        for (int i = 0; i < 10; i++) {
-            c.save();
-            c.rotate(36 * i + 18, x, cy);
-            lug(c, p, x, cy - r * .985f, cy - r * .815f, r * .075f);
-            c.restore();
+        fill(c, p, oval(x, y - r * .2f, r * 1.1f, r * .95f), new RadialGradient(x, y - r * .2f, r * 1.1f,
+                new int[]{0xE0000000, 0xA0000000, 0}, new float[]{0, .7f, 1}, Shader.TileMode.CLAMP));
+        float rx = r * .90f, far = y - r * .56f, near = y + r * .02f, ry = r * .36f;
+        Path shell = new Path();
+        shell.moveTo(x - rx, far);
+        shell.arcTo(oval(x, far, rx, ry), 180, 180);
+        shell.lineTo(x + rx, near);
+        shell.arcTo(oval(x, near, rx, ry), 0, 180);
+        shell.close();
+        finish(c, p, rnd, look, shell, x - rx, far - ry, x + rx, near + ry);
+        // Aros de madeira/metal nas duas bordas do casco.
+        for (int end = 0; end < 2; end++) {
+            float cy = end == 0 ? far : near;
+            p.setStyle(Paint.Style.STROKE);
+            p.setStrokeWidth(r * .11f);
+            p.setColor(0xFF000000);
+            p.setShader(new LinearGradient(x - rx, 0, x + rx, 0, new int[]{darken(look.shellDark, .5f),
+                    lighten(look.shellLight, .25f), look.shellLight, darken(look.shellDark, .4f)},
+                    new float[]{0, .25f, .6f, 1}, Shader.TileMode.CLAMP));
+            c.drawArc(oval(x, cy, rx, ry), end == 0 ? 180 : 0, 180, false, p);
+            p.setStrokeWidth(r * .016f);
+            p.setColor(0xFF000000);
+            p.setShader(metal(look.hoop, x - rx, cy, x + rx, cy));
+            c.drawArc(oval(x, cy + r * .055f, rx, ry), end == 0 ? 180 : 0, 180, false, p);
+            p.setShader(null);
         }
-        // Pés do bumbo.
-        for (int side = -1; side <= 1; side += 2) {
-            tube(c, p, x + side * r * .70f, y + r * .52f, x + side * r * 1.02f, y + r * .92f, r * .055f);
-            disc(c, p, x + side * r * 1.02f, y + r * .92f, r * .045f, 0xFF15161A);
+        for (int a = 25; a <= 155; a += 26) {
+            float px = x + rx * (float) Math.cos(Math.toRadians(a));
+            float py = near + ry * (float) Math.sin(Math.toRadians(a));
+            lug(c, p, look, px, py - r * .24f, py + r * .03f, r * .065f);
         }
+        text(c, p, "V-DRUMS", x, y - r * .50f, r * .17f, look.finish == Look.PEARL ? 0xF01A1B20 : 0xF0FFFFFF,
+                Typeface.BOLD_ITALIC, true);
+        pedal(c, p, look, x, y, r);
+    }
+
+    private static void pedal(Canvas c, Paint p, Look look, float x, float y, float r) {
+        // Base e postes.
+        box(c, p, new RectF(x - r * .23f, y + r * .40f, x + r * .23f, y + r * .49f), r * .03f,
+                metal(look.hoop, x - r * .23f, 0, x + r * .23f, 0), 0);
+        for (int s = -1; s <= 1; s += 2) {
+            tube(c, p, x + s * r * .19f, y + r * .45f, x + s * r * .17f, y + r * .24f, r * .055f);
+            disc(c, p, x + s * r * .17f, y + r * .24f, r * .042f, 0xFF2B2E34);
+            disc(c, p, x + s * r * .17f, y + r * .23f, r * .022f, 0xFFD8DDE4);
+        }
+        tube(c, p, x - r * .17f, y + r * .25f, x + r * .17f, y + r * .25f, r * .035f);
+        // Sapata.
+        Path board = new Path();
+        board.moveTo(x - r * .095f, y + r * .42f);
+        board.lineTo(x + r * .095f, y + r * .42f);
+        board.lineTo(x + r * .15f, y + r * .95f);
+        board.lineTo(x - r * .15f, y + r * .95f);
+        board.close();
+        fill(c, p, board, new LinearGradient(x - r * .15f, 0, x + r * .15f, 0, new int[]{darken(look.accent, .6f),
+                darken(look.accent, .15f), darken(look.accent, .65f)}, null, Shader.TileMode.CLAMP));
+        box(c, p, new RectF(x - r * .065f, y + r * .47f, x + r * .065f, y + r * .86f), r * .05f,
+                metal(look.hoop, x - r * .07f, y + r * .47f, x + r * .07f, y + r * .60f), 0);
+        for (int i = 0; i < 4; i++) disc(c, p, x, y + r * (.53f + .085f * i), r * .027f, 0xFF17181C);
+        box(c, p, new RectF(x - r * .14f, y + r * .87f, x + r * .14f, y + r * .96f), r * .03f, null, 0xFF17181C);
+        // Corrente e batedor.
+        for (int i = 0; i < 6; i++) disc(c, p, x, y + r * (.26f + .03f * i), r * .020f, i % 2 == 0 ? 0xFFB8BEC7 : 0xFF50555E);
+        tube(c, p, x, y + r * .24f, x, y + r * .02f, r * .03f);
+        fill(c, p, oval(x, y - r * .02f, r * .085f, r * .07f), new RadialGradient(x - r * .03f, y - r * .05f, r * .12f,
+                0xFFF4F1E8, 0xFF8E897D, Shader.TileMode.CLAMP));
     }
 
     // ---------------------------------------------------------------- pratos
-    private static void cymbal(Canvas c, Paint p, float x, float y, float r, int pad, Look look) {
-        Random rnd = new Random(pad * 17L + 3);
-        boolean hat = pad == Pads.HH_OPEN || pad == Pads.HH_CLOSED;
-        c.save();
-        c.scale(1, TILT, x, y);
-        float drop = r * (pad == Pads.HH_OPEN ? .12f : .075f);
-        shade(c, p, x + r * .06f, y + r * .12f, r * 1.08f, new RadialGradient(x + r * .06f, y + r * .12f, r * 1.08f,
-                new int[]{0xB8000000, 0x80000000, 0}, new float[]{0, .85f, 1}, Shader.TileMode.CLAMP));
-        if (hat) {  // prato de baixo do chimbal
-            disc(c, p, x, y + drop, r * .985f, mix(look.cymDark, 0xFF000000, .25f));
-            disc(c, p, x, y + drop - r * .018f, r * .975f, look.cymMid);
-            disc(c, p, x, y + drop * .55f, r * .93f, 0xC0140E06);
-        }
-        disc(c, p, x, y + r * .028f, r * .99f, look.cymDark);  // espessura
-        // Bronze: reflexos radiais típicos de prato torneado.
-        shade(c, p, x, y, r * .99f, new SweepGradient(x, y, new int[]{look.cymMid, mix(look.cymLight, 0xFFFFFFFF, .25f),
-                look.cymMid, look.cymDark, look.cymMid, look.cymLight, look.cymMid, look.cymDark, look.cymMid}, null));
-        shade(c, p, x, y, r * .99f, new RadialGradient(x - r * .2f, y - r * .3f, r * 1.35f,
-                new int[]{0x30FFF4D0, 0, alpha(look.cymDark, 170)}, new float[]{0, .5f, 1}, Shader.TileMode.CLAMP));
-        // Martelado: depressões com sombra de um lado e brilho do outro.
-        for (int i = 0; i < 900; i++) {
-            double a = rnd.nextDouble() * Math.PI * 2;
-            float d = r * (.27f + (float) Math.sqrt(rnd.nextDouble()) * .68f), px = x + (float) Math.cos(a) * d,
-                    py = y + (float) Math.sin(a) * d, dot = r * (.012f + rnd.nextFloat() * .016f);
-            disc(c, p, px + dot * .2f, py + dot * .25f, dot, alpha(0xFF3A2406, 14 + rnd.nextInt(22)));
-            disc(c, p, px - dot * .15f, py - dot * .2f, dot * .72f, alpha(0xFFFFEDB8, 10 + rnd.nextInt(24)));
-        }
-        for (float k = .25f; k < .97f; k += .017f)
-            ring(c, p, x, y, r * k, Math.max(1, r * .0028f),
-                    rnd.nextBoolean() ? alpha(0xFF2A1803, 26 + rnd.nextInt(48)) : alpha(0xFFFFF2C8, 10 + rnd.nextInt(34)));
-        ring(c, p, x, y, r * .978f, r * .012f, alpha(mix(look.cymLight, 0xFFFFFFFF, .35f), 0xE0));
-        // Cúpula.
-        float dome = r * .26f;
-        disc(c, p, x + dome * .08f, y + dome * .14f, dome * 1.1f, 0x60201000);
-        shade(c, p, x, y, dome, new RadialGradient(x - dome * .38f, y - dome * .45f, dome * 1.65f,
-                new int[]{mix(look.cymLight, 0xFFFFFFFF, .6f), look.cymMid, look.cymDark},
-                new float[]{0, .48f, 1}, Shader.TileMode.CLAMP));
-        for (float k = .3f; k < 1; k += .14f) ring(c, p, x, y, dome * k, Math.max(1, r * .0025f), 0x28301800);
-        ring(c, p, x, y, dome * 1.04f, r * .008f, 0x50FFF0C0);
-        // Marca impressa, feltro e borboleta.
-        p.setShader(null);
-        p.setStyle(Paint.Style.FILL);
-        p.setTextAlign(Paint.Align.CENTER);
-        p.setTypeface(Typeface.create(Typeface.SERIF, Typeface.BOLD_ITALIC));
-        p.setTextSize(r * .105f);
-        p.setColor(0x902A1803);
-        c.drawText("V-DRUMS", x, y - r * (pad == Pads.HH_OPEN ? .72f : .40f), p);
-        c.restore();
-        disc(c, p, x, y, r * .066f, 0xFF4A4238);
-        disc(c, p, x, y, r * .050f, 0xFF6B6255);
-        tube(c, p, x, y, x, y - r * .085f, r * .045f);
-        tube(c, p, x - r * .07f, y - r * .06f, x + r * .07f, y - r * .06f, r * .032f);
+    private static float hash(int a, int b) {
+        int h = a * 374761393 + b * 668265263;
+        h = (h ^ (h >>> 13)) * 1274126177;
+        return ((h ^ (h >>> 16)) & 0xFFFF) / 65535f;
     }
 
-    // ---------------------------------------------------------------- estantes
+    private static float noise(float x, float y) {
+        int ix = (int) Math.floor(x), iy = (int) Math.floor(y);
+        float fx = x - ix, fy = y - iy;
+        fx = fx * fx * (3 - 2 * fx);
+        fy = fy * fy * (3 - 2 * fy);
+        float a = hash(ix, iy) + (hash(ix + 1, iy) - hash(ix, iy)) * fx;
+        float b = hash(ix, iy + 1) + (hash(ix + 1, iy + 1) - hash(ix, iy + 1)) * fx;
+        return a + (b - a) * fy;
+    }
+
+    /** Disco de bronze calculado ponto a ponto: torneado, martelado, reflexos e pátina. */
+    private static Bitmap bronze(int size, int style, int seed) {
+        int[] px = new int[size * size];
+        float half = size / 2f;
+        float br = style == Look.BRILLIANT ? 206 : style == Look.RAW ? 160 : style == Look.BLACK ? 46 : 182;
+        float bg = style == Look.BRILLIANT ? 170 : style == Look.RAW ? 136 : style == Look.BLACK ? 44 : 144;
+        float bb = style == Look.BRILLIANT ? 100 : style == Look.RAW ? 98 : style == Look.BLACK ? 48 : 80;
+        float lathe = style == Look.BRILLIANT ? .07f : .17f;
+        float hammer = style == Look.BRILLIANT ? .16f : style == Look.RAW ? .30f : .22f;
+        float shine = style == Look.BRILLIANT ? .85f : style == Look.RAW ? .45f : style == Look.BLACK ? .60f : .65f;
+        final float cells = 15;
+        for (int iy = 0; iy < size; iy++) {
+            float dy = (iy + .5f - half) / half;
+            for (int ix = 0; ix < size; ix++) {
+                float dx = (ix + .5f - half) / half;
+                float rr = (float) Math.sqrt(dx * dx + dy * dy);
+                float cover = Math.min(1, (1 - rr) * half);
+                if (cover <= 0) continue;
+                float th = (float) Math.atan2(dy, dx);
+                float light = .88f - .24f * (dx * .5f + dy * .8f);
+                // Sulcos do torno.
+                light += lathe * (noise(rr * 85, seed) - .5f) + lathe * .7f * (noise(rr * 260, seed + 9) - .5f);
+                // Martelado: cada célula é uma pequena cavidade iluminada de lado.
+                float gx = dx * cells, gy = dy * cells;
+                int cx = (int) Math.floor(gx), cy = (int) Math.floor(gy);
+                float best = 9, bx = 0, by = 0;
+                for (int j = -1; j <= 1; j++)
+                    for (int i = -1; i <= 1; i++) {
+                        float ox = gx - (cx + i + hash(cx + i + seed, cy + j)),
+                                oy = gy - (cy + j + hash(cx + i, cy + j + seed));
+                        float d = ox * ox + oy * oy;
+                        if (d < best) { best = d; bx = ox; by = oy; }
+                    }
+                if (rr > .28f && best < .42f) light -= hammer * (bx * .6f + by * .8f) * (1 - best / .42f) * 1.6f;
+                // Reflexo em leque, típico de prato torneado.
+                double a1 = Math.cos(th - (-2.2 + seed * .13)), a2 = Math.cos(2 * (th + .5 - seed * .07));
+                float spark = (float) Math.pow(Math.abs(a1), 22) * .75f + (float) Math.pow(Math.max(0, a2), 8) * .35f;
+                spark *= shine * Math.min(1, rr * 2.2f) * (.75f + .5f * noise(rr * 140, th * 3));
+                float cr = br * light, cg = bg * light, cb = bb * light;
+                if (style == Look.RAW) {  // manchas de bronze cru
+                    float m = noise(dx * 5 + seed, dy * 5) * .6f + noise(dx * 17, dy * 17 + seed) * .4f;
+                    float t = Math.max(0, Math.min(1, (m - .42f) * 3.2f)) * (rr > .3f ? .55f : .2f);
+                    cr += (74 * light - cr) * t;
+                    cg += (70 * light - cg) * t;
+                    cb += (68 * light - cb) * t;
+                    if (noise(dx * 60, dy * 60 + seed) > .74f) { cr *= .72f; cg *= .72f; cb *= .74f; }
+                }
+                cr += spark * 160;
+                cg += spark * 144;
+                cb += spark * (style == Look.BLACK ? 150 : 124);
+                if (rr < .27f) {  // cúpula em relevo
+                    float nx = dx / .27f, ny = dy / .27f, nz = (float) Math.sqrt(Math.max(0, 1 - nx * nx - ny * ny));
+                    float diff = Math.max(0, -.35f * nx - .55f * ny + .76f * nz);
+                    float gloss = (float) Math.pow(diff, 14) * shine;
+                    float k = .55f + .60f * diff + .06f * (noise(rr * 260, seed) - .5f);
+                    cr = br * k + 170 * gloss;
+                    cg = bg * k + 160 * gloss;
+                    cb = bb * k + 130 * gloss;
+                } else if (rr < .29f) {
+                    cr *= .70f; cg *= .70f; cb *= .70f;
+                }
+                if (rr > .975f) { cr = cr * .6f + 110; cg = cg * .6f + 96; cb = cb * .6f + 66; }
+                px[iy * size + ix] = (int) (cover * 255) << 24
+                        | Math.max(0, Math.min(255, (int) cr)) << 16
+                        | Math.max(0, Math.min(255, (int) cg)) << 8
+                        | Math.max(0, Math.min(255, (int) cb));
+            }
+        }
+        Bitmap out = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888);
+        out.setPixels(px, 0, size, 0, 0, size, size);
+        return out;
+    }
+
+    /** Texturas já calculadas: redesenhar (trocar de kit, reposicionar) não as refaz. */
+    private static final LinkedHashMap<String, Bitmap> textures = new LinkedHashMap<String, Bitmap>(16, .75f, true) {
+        @Override protected boolean removeEldestEntry(Map.Entry<String, Bitmap> e) { return size() > 10; }
+    };
+
+    private static Bitmap texture(int size, int style, int seed) {
+        String key = size + "/" + style + "/" + seed;
+        Bitmap b = textures.get(key);
+        if (b == null) textures.put(key, b = bronze(size, style, seed));
+        return b;
+    }
+
+    private static void cymbal(Canvas c, Paint p, float x, float y, float r, int pad, Look look) {
+        boolean hat = pad == Pads.HH_OPEN || pad == Pads.HH_CLOSED;
+        int style = pad == Pads.RIDE ? look.rideCymbal : look.cymbal;
+        c.save();
+        c.scale(1, TILT, x, y);
+        fill(c, p, oval(x + r * .06f, y + r * .12f, r * 1.08f, r * 1.08f), new RadialGradient(x + r * .06f,
+                y + r * .12f, r * 1.08f, new int[]{0xC0000000, 0x90000000, 0}, new float[]{0, .85f, 1},
+                Shader.TileMode.CLAMP));
+        Bitmap face = texture(Math.max(64, Math.min(448, (int) (2 * r))), style, pad);
+        float drop = r * (pad == Pads.HH_OPEN ? .12f : .065f);
+        if (hat) {  // prato de baixo do chimbal
+            c.drawBitmap(face, null, oval(x, y + drop, r * .99f, r * .99f), p);
+            disc(c, p, x, y + drop, r * .99f, 0x80000000);
+            disc(c, p, x, y + drop * .5f, r * .95f, 0xA0080502);
+        }
+        disc(c, p, x, y + r * .022f, r * .995f, style == Look.BLACK ? 0xFF15141A : 0xFF4E3612);  // espessura
+        c.drawBitmap(face, null, oval(x, y, r, r), p);
+        int ink = style == Look.BLACK ? 0xD0E6E1D2 : 0xE0141210;
+        float tilt = pad == Pads.CRASH1 ? -14 : pad == Pads.CRASH2 ? 16 : pad == Pads.RIDE ? -8 : 0;
+        c.save();
+        c.rotate(tilt, x, y);
+        float top = pad == Pads.HH_OPEN ? -.66f : -.50f;
+        text(c, p, "V-DRUMS", x, y + r * top, r * .22f, ink, Typeface.BOLD_ITALIC, true);
+        if (pad != Pads.HH_OPEN) {
+            text(c, p, look.series, x, y + r * (top + .11f), r * .068f, ink, Typeface.BOLD, false);
+            if (pad == Pads.CRASH2 || pad == Pads.RIDE) {  // faixa da linha
+                box(c, p, new RectF(x - r * .46f, y + r * .48f, x + r * .46f, y + r * .66f), r * .015f, null,
+                        0xD8101216);
+                text(c, p, pad == Pads.RIDE ? (style == Look.RAW || style == Look.BLACK ? "DARK RIDE" : "RIDE") : "PERFORMANCE", x, y + r * .61f, r * .11f, 0xFFE9E4D6,
+                        Typeface.BOLD, false);
+            } else {
+                text(c, p, "HAND HAMMERED", x, y + r * .62f, r * .065f, ink, Typeface.BOLD, false);
+            }
+        }
+        c.restore();
+        c.restore();
+        // Feltro, porca e haste.
+        disc(c, p, x, y, r * .070f, 0xFF3A342C);
+        disc(c, p, x, y, r * .052f, 0xFF5C5346);
+        float up = r * (hat ? .34f : .09f);
+        tube(c, p, x, y, x - (hat ? r * .07f : 0), y - up, r * .045f);
+        if (hat) {
+            box(c, p, new RectF(x - r * .085f, y - r * .14f, x + r * .045f, y - r * .045f), r * .025f,
+                    metal(0xFFC9CFD8, x - r * .085f, 0, x + r * .045f, 0), 0);
+        } else {
+            tube(c, p, x - r * .075f, y - r * .065f, x + r * .075f, y - r * .065f, r * .032f);
+        }
+    }
+
+    // ---------------------------------------------------------------- cenário
     private static void stands(Canvas c, Paint p, float[][] pos, int w, int h) {
         float[] kick = pos[Pads.KICK];
         for (int pad = 0; pad < pos.length; pad++) {
@@ -383,7 +561,7 @@ final class PadArt {
                 for (int leg = -1; leg <= 1; leg += 2)
                     tube(c, p, x + leg * r * .93f, y, x + leg * r * 1.04f, Math.min(h - 4, y + r * 1.12f), r * .05f);
             } else if (pad == Pads.TOM1 || pad == Pads.TOM2) {
-                tube(c, p, x, y + r * .4f, kick[0] + (x - kick[0]) * .25f, kick[1] - kick[2] * .7f, r * .10f);
+                tube(c, p, x, y + r * .4f, kick[0] + (x - kick[0]) * .25f, kick[1] - kick[2] * .5f, r * .10f);
             } else if (pad == Pads.SNARE) {
                 for (int leg = -1; leg <= 1; leg += 2)
                     tube(c, p, x, y + r * .7f, x + leg * r * .8f, Math.min(h - 4, y + r * 1.4f), r * .045f);
@@ -391,129 +569,18 @@ final class PadArt {
         }
     }
 
-    /** Luz de palco vinda de cima. */
-    private static void stageLights(Canvas c, Paint p, Look look, int w, int h) {
-        int[] tint = {0xFFFFF0D0, look.accent, 0xFFFFF0D0};
-        for (int i = 0; i < 3; i++) {
-            float sx = w * (.18f + .32f * i);
-            Path beam = new Path();
-            beam.moveTo(sx - w * .015f, 0);
-            beam.lineTo(sx + w * .015f, 0);
-            beam.lineTo(sx + w * .17f, h);
-            beam.lineTo(sx - w * .17f, h);
-            beam.close();
-            p.setStyle(Paint.Style.FILL);
-            p.setColor(0xFF000000);
-            p.setShader(new LinearGradient(0, 0, 0, h, alpha(tint[i], 62), alpha(tint[i], 8), Shader.TileMode.CLAMP));
-            c.drawPath(beam, p);
-            p.setShader(null);
-            shade(c, p, sx, 0, h * .22f, new RadialGradient(sx, 0, h * .22f, alpha(tint[i], 150), alpha(tint[i], 0),
-                    Shader.TileMode.CLAMP));
-        }
-    }
-
-    // ---------------------------------------------------------------- cenário
+    /** Palco escuro, com um brilho discreto na cor do kit. */
     static Bitmap background(Look look, int w, int h, float[][] pos) {
-        Bitmap bmp = Bitmap.createBitmap(w, h, Bitmap.Config.RGB_565);
+        Bitmap bmp = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888);
         Canvas c = new Canvas(bmp);
         Paint p = paint();
         p.setDither(true);
-        p.setShader(new LinearGradient(0, 0, 0, h, look.bgTop, look.bgBottom, Shader.TileMode.CLAMP));
-        c.drawRect(0, 0, w, h, p);
-        p.setShader(null);
-        Random rnd = new Random(look.floor * 101L + 1);
-        float u = Math.min(w, h) / 100f;
-        switch (look.floor) {
-            case Look.PLANKS:
-            case Look.OLD_WOOD:
-                for (float px = 0; px < w; px += 13 * u) {
-                    p.setStyle(Paint.Style.FILL);
-                    p.setColor(alpha(rnd.nextBoolean() ? 0xFFFFD9A0 : 0xFF000000, 8 + rnd.nextInt(22)));
-                    c.drawRect(px, 0, px + 13 * u, h, p);
-                    p.setColor(0x70000000);
-                    c.drawRect(px, 0, px + .35f * u, h, p);
-                    float cut = rnd.nextFloat() * h;
-                    c.drawRect(px, cut, px + 13 * u, cut + .35f * u, p);
-                    p.setStrokeWidth(.15f * u);
-                    for (int i = 0; i < 9; i++) {
-                        float gx = px + rnd.nextFloat() * 13 * u, gy = rnd.nextFloat() * h;
-                        p.setColor(0x28000000);
-                        c.drawLine(gx, gy, gx + (rnd.nextFloat() - .5f) * u, gy + (10 + rnd.nextInt(30)) * u, p);
-                    }
-                }
-                break;
-            case Look.SPOTS:
-                for (int i = 0; i < 3; i++) {
-                    float sx = w * (.15f + .35f * i), sy = i == 1 ? h * .62f : h * .12f, sr = 70 * u;
-                    shade(c, p, sx, sy, sr, new RadialGradient(sx, sy, sr,
-                            alpha(i == 1 ? look.accent : 0xFF8E5BFF, 70), 0x00000000, Shader.TileMode.CLAMP));
-                }
-                for (int i = 0; i < 90; i++)
-                    disc(c, p, rnd.nextFloat() * w, rnd.nextFloat() * h, rnd.nextFloat() * .5f * u,
-                            alpha(0xFFFFE9A8, 30 + rnd.nextInt(90)));
-                break;
-            case Look.RUG: {
-                p.setStyle(Paint.Style.STROKE);
-                for (int i = 0; i < 4; i++) {
-                    float m = (2 + i * 2.6f) * u;
-                    p.setStrokeWidth(i % 2 == 0 ? 1.1f * u : .4f * u);
-                    p.setColor(alpha(i % 2 == 0 ? 0xFFE7B36A : 0xFF000000, 80));
-                    c.drawRect(m, m, w - m, h - m, p);
-                }
-                p.setStrokeWidth(.35f * u);
-                p.setColor(0x30E7B36A);
-                for (float gy = 18 * u; gy < h - 12 * u; gy += 14 * u)
-                    for (float gx = 18 * u; gx < w - 12 * u; gx += 14 * u) {
-                        c.save();
-                        c.rotate(45, gx, gy);
-                        c.drawRect(gx - 3.5f * u, gy - 3.5f * u, gx + 3.5f * u, gy + 3.5f * u, p);
-                        c.drawRect(gx - 1.5f * u, gy - 1.5f * u, gx + 1.5f * u, gy + 1.5f * u, p);
-                        c.restore();
-                    }
-                break;
-            }
-            case Look.PLATE:
-                p.setStyle(Paint.Style.FILL);
-                for (int row = 0; row * 7 * u < h; row++)
-                    for (int col = 0; col * 7 * u < w; col++) {
-                        c.save();
-                        c.translate(col * 7 * u + 3.5f * u, row * 7 * u + 3.5f * u);
-                        c.rotate((row + col) % 2 == 0 ? 45 : -45);
-                        p.setColor(0x1CFFFFFF);
-                        c.drawRoundRect(new RectF(-2.4f * u, -.55f * u, 2.4f * u, .55f * u), u, u, p);
-                        c.restore();
-                    }
-                shade(c, p, w / 2f, h, w * .9f, new RadialGradient(w / 2f, h, w * .9f, alpha(look.accent, 60),
-                        0x00000000, Shader.TileMode.CLAMP));
-                break;
-            case Look.CLUB:
-                for (int i = 0; i < 26; i++) {
-                    float bx = rnd.nextFloat() * w, by = rnd.nextFloat() * h, br = (4 + rnd.nextFloat() * 14) * u;
-                    disc(c, p, bx, by, br, alpha(rnd.nextInt(3) == 0 ? 0xFFFFC46B : 0xFF4FA8C9, 14 + rnd.nextInt(22)));
-                }
-                break;
-            case Look.RETRO: {
-                int[] bands = {0x55FF8A1F, 0x55C2410C, 0x55F5B841, 0x557C2D12};
-                for (int i = 14; i > 0; i--) ring(c, p, w * .5f, h * 1.02f, i * 14 * u, 5 * u, bands[i % 4]);
-                break;
-            }
-            case Look.GRID:
-                p.setStrokeWidth(.2f * u);
-                p.setColor(alpha(look.accent, 46));
-                for (float gx = 0; gx < w; gx += 9 * u) c.drawLine(gx, 0, gx, h, p);
-                for (float gy = 0; gy < h; gy += 9 * u) c.drawLine(0, gy, w, gy, p);
-                shade(c, p, w * .15f, h * .2f, w * .8f, new RadialGradient(w * .15f, h * .2f, w * .8f, 0x55D02BFF,
-                        0x00000000, Shader.TileMode.CLAMP));
-                break;
-        }
-        // Vinheta.
-        float far = (float) Math.hypot(w, h) * .62f;
         p.setStyle(Paint.Style.FILL);
         p.setColor(0xFF000000);
-        p.setShader(new RadialGradient(w / 2f, h / 2f, far, new int[]{0x00000000, 0x00000000, 0xB0000000},
-                new float[]{0, .5f, 1}, Shader.TileMode.CLAMP));
         c.drawRect(0, 0, w, h, p);
-        stageLights(c, p, look, w, h);
+        fill(c, p, oval(w / 2f, h * .55f, w * .62f, w * .62f), new RadialGradient(w / 2f, h * .55f, w * .62f,
+                new int[]{mix(0xFF000000, look.accent, .17f), mix(0xFF000000, look.accent, .05f), 0xFF000000},
+                new float[]{0, .5f, 1}, Shader.TileMode.CLAMP));
         stands(c, p, pos, w, h);
         return bmp;
     }

@@ -297,19 +297,20 @@ public final class MainActivity extends Activity {
             LinearLayout card = new LinearLayout(this);
             card.setOrientation(LinearLayout.VERTICAL);
             card.setPadding(dp(16), dp(10), dp(16), dp(10));
-            card.setBackground(box(look.bgTop, look.bgBottom, i == kit ? look.accent : 0x33FFFFFF, dp(14)));
+            int tint = 0xFF000000 | ((look.accent & 0xFCFCFC) >>> 2);
+            card.setBackground(box(tint, 0xFF0B0C10, i == kit ? look.accent : 0x33FFFFFF, dp(14)));
             TextView name = new TextView(this);
             name.setText(Kits.ALL[i].name);
             name.setTextSize(17);
             name.setTypeface(Typeface.DEFAULT_BOLD);
             name.setTextColor(look.accent);
             TextView info = new TextView(this);
-            info.setText(look.tagline);
+            info.setText(look.series + " — " + look.tagline);
             info.setTextSize(12);
             info.setTextColor(0xFFD8DBE2);
             LinearLayout swatches = new LinearLayout(this);
             swatches.setPadding(0, dp(6), 0, 0);
-            for (int color : new int[]{look.shellLight, look.shellDark, look.head, look.cymMid, look.hoop}) {
+            for (int color : new int[]{look.shellLight, look.shellDark, look.hoop, look.accent}) {
                 View dot = new View(this);
                 dot.setBackground(box(color, color, 0x55FFFFFF, dp(9)));
                 LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(dp(18), dp(18), 0);
@@ -551,6 +552,7 @@ public final class MainActivity extends Activity {
         });
         slider(l, "Intensidade fixa", .1f, 1, cfg.get("fixedVel", .85f), v -> cfg.put("fixedVel", v));
         slider(l, "Ganho do modo área", 1, 15, cfg.get("sizeGain", 5f), v -> cfg.put("sizeGain", v));
+        check(l, "Mostrar nomes das peças", cfg.getBool("names", false), on -> { cfg.put("names", on); drums.refresh(); });
         button(l, "Posicionar instrumentos", v -> setEditing(true));
         TextView info = new TextView(this);
         info.setText("Latência de saída estimada: " + Math.round(Engine.latencyMs()) + " ms\n"
