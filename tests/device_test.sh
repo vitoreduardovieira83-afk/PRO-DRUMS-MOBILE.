@@ -20,9 +20,14 @@ adb shell settings put secure immersive_mode_confirmations confirmed
 adb shell settings put system accelerometer_rotation 0
 adb shell settings put system user_rotation 0
 sleep 3
+# Grava a abertura em vídeo: uma captura isolada não acerta o momento.
+adb shell screenrecord --time-limit 12 /sdcard/abertura.mp4 &
+video=$!
+sleep 2
 adb shell am start -W -n com.prodrums.mobile/.MainActivity > ci-out/abertura.txt
-sleep 0.3
-adb exec-out screencap -p > ci-out/abertura.png
+wait $video
+adb pull /sdcard/abertura.mp4 ci-out/abertura.mp4
+ffmpeg -v error -i ci-out/abertura.mp4 -vf "fps=3,scale=270:-1,tile=6x6" -frames:v 1 ci-out/abertura-quadros.png
 sleep 20
 adb exec-out screencap -p > ci-out/paisagem.png
 adb logcat -d -s AndroidRuntime DEBUG > ci-out/logcat-release.txt
