@@ -1,0 +1,26 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuite name="com.prodrums.mobile.AppTest" tests="18" failures="0" errors="0" skipped="0" time="164.598" timestamp="2026-12-13T11:31:04" hostname="localhost">
+  <properties>
+    <property name="device" value="emulator-5554 - 11" />
+    <property name="flavor" value="" />
+    <property name="project" value=":app" />
+  </properties>
+  <testcase name="fotografaCadaKit" classname="com.prodrums.mobile.AppTest" time="29.677" />
+  <testcase name="exportaMidi" classname="com.prodrums.mobile.AppTest" time="2.493" />
+  <testcase name="cadaPecaTemAreaDeToqueNaPaisagem" classname="com.prodrums.mobile.AppTest" time="5.046" />
+  <testcase name="importaSampleProprio" classname="com.prodrums.mobile.AppTest" time="3.702" />
+  <testcase name="rajadaDeBatidasNaoDerruba" classname="com.prodrums.mobile.AppTest" time="3.654" />
+  <testcase name="sinoEPedalForamRetiradosDaTela" classname="com.prodrums.mobile.AppTest" time="2.68" />
+  <testcase name="botoesAbremSemErro" classname="com.prodrums.mobile.AppTest" time="9.06" />
+  <testcase name="multitouchTocaQuatroPecasJuntas" classname="com.prodrums.mobile.AppTest" time="3.254" />
+  <testcase name="cadaPecaRestanteSoaAoToque" classname="com.prodrums.mobile.AppTest" time="7.858" />
+  <testcase name="mostraATelaDeAbertura" classname="com.prodrums.mobile.AppTest" time="3.933" />
+  <testcase name="gravaEReproduz" classname="com.prodrums.mobile.AppTest" time="5.829" />
+  <testcase name="botoesVisiveisEPecasInteirasNaPaisagem" classname="com.prodrums.mobile.AppTest" time="5.121" />
+  <testcase name="abreEmPaisagemOcupandoALargura" classname="com.prodrums.mobile.AppTest" time="2.533" />
+  <testcase name="todosOsKitsSoamEmTodasAsPecas" classname="com.prodrums.mobile.AppTest" time="64.828" />
+  <testcase name="posicaoEAjustesSaoSalvos" classname="com.prodrums.mobile.AppTest" time="2.921" />
+  <testcase name="notasMidiVaoParaAsPecasCertas" classname="com.prodrums.mobile.AppTest" time="2.454" />
+  <testcase name="metronomoSoa" classname="com.prodrums.mobile.AppTest" time="3.778" />
+  <testcase name="intensidadeMudaOVolume" classname="com.prodrums.mobile.AppTest" time="3.76" />
+</testsuite>

@@ -1,0 +1,7 @@
+Starting: Intent { cmp=com.prodrums.mobile/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.prodrums.mobile/.MainActivity
+TotalTime: 2100
+WaitTime: 2102
+Complete

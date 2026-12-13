@@ -1,0 +1,249 @@
+12-13 11:30:57.982  2372  2392 I TestRunner: started: intensidadeMudaOVolume(com.prodrums.mobile.AppTest)
+12-13 11:30:57.984  2372  2392 W Settings: Setting always_finish_activities has moved from android.provider.Settings.System to android.provider.Settings.Global, returning read-only value.
+12-13 11:30:58.001   710   741 I ndroid.systemu: NativeAlloc concurrent copying GC freed 12411(674KB) AllocSpace objects, 2(40KB) LOS objects, 49% free, 7454KB/14MB, paused 29us total 189.445ms
+12-13 11:30:58.026   299   316 D goldfish-address-space: claimShared: Ask to claim region [0x3eff7a000 0x3eff81000]
+12-13 11:30:58.035   299   316 D goldfish-address-space: claimShared: Ask to claim region [0x3eff81000 0x3eff88000]
+12-13 11:30:58.046   299  1247 D goldfish-address-space: claimShared: Ask to claim region [0x3efd73000 0x3efdff000]
+12-13 11:30:58.051   508   543 D EventSequenceValidator: inc AccIntentStartedEvents to 2
+12-13 11:30:58.053   508  2669 W InputReader: Device virtio_input_multi_touch_10 is associated with display ADISPLAY_ID_NONE.
+12-13 11:30:58.053   508  2669 W InputReader: Device virtio_input_multi_touch_7 is associated with display ADISPLAY_ID_NONE.
+12-13 11:30:58.053   508  2669 W InputReader: Device virtio_input_multi_touch_4 is associated with display ADISPLAY_ID_NONE.
+12-13 11:30:58.053   508  2669 W InputReader: Device virtio_input_multi_touch_5 is associated with display ADISPLAY_ID_NONE.
+12-13 11:30:58.053   508  2669 W InputReader: Device virtio_input_multi_touch_2 is associated with display ADISPLAY_ID_NONE.
+12-13 11:30:58.053   508  2669 W InputReader: Device virtio_input_multi_touch_6 is associated with display ADISPLAY_ID_NONE.
+12-13 11:30:58.053   508  2669 W InputReader: Device virtio_input_multi_touch_3 is associated with display ADISPLAY_ID_NONE.
+12-13 11:30:58.053   508  2669 W InputReader: Device virtio_input_multi_touch_8 is associated with display ADISPLAY_ID_NONE.
+12-13 11:30:58.053   508  2669 W InputReader: Device virtio_input_multi_touch_9 is associated with display ADISPLAY_ID_NONE.
+12-13 11:30:58.053   508  2669 W InputReader: Device virtio_input_multi_touch_11 is associated with display ADISPLAY_ID_NONE.
+12-13 11:30:58.053   508  2669 W InputReader: Device virtio_input_multi_touch_10 is associated with display ADISPLAY_ID_NONE.
+12-13 11:30:58.053   508  2669 W InputReader: Device virtio_input_multi_touch_7 is associated with display ADISPLAY_ID_NONE.
+12-13 11:30:58.053   508  2669 W InputReader: Device virtio_input_multi_touch_4 is associated with display ADISPLAY_ID_NONE.
+12-13 11:30:58.053   508  2669 W InputReader: Device virtio_input_multi_touch_5 is associated with display ADISPLAY_ID_NONE.
+12-13 11:30:58.053   508  2669 W InputReader: Device virtio_input_multi_touch_2 is associated with display ADISPLAY_ID_NONE.
+12-13 11:30:58.053   508  2669 W InputReader: Device virtio_input_multi_touch_6 is associated with display ADISPLAY_ID_NONE.
+12-13 11:30:58.053   508  2669 W InputReader: Device virtio_input_multi_touch_3 is associated with display ADISPLAY_ID_NONE.
+12-13 11:30:58.053   508  2669 W InputReader: Device virtio_input_multi_touch_8 is associated with display ADISPLAY_ID_NONE.
+12-13 11:30:58.053   508  2669 W InputReader: Device virtio_input_multi_touch_9 is associated with display ADISPLAY_ID_NONE.
+12-13 11:30:58.053   508  2669 W InputReader: Device virtio_input_multi_touch_11 is associated with display ADISPLAY_ID_NONE.
+12-13 11:30:58.056  2372  2372 D LifecycleMonitor: Lifecycle status change: com.prodrums.mobile.MainActivity@75a2a63 in: PRE_ON_CREATE
+12-13 11:30:58.056  2372  2372 V ActivityScenario: Activity lifecycle changed event received but ignored because the reported transition was not ON_CREATE while the last known transition was PRE_ON_CREATE
+12-13 11:30:58.088   299  1247 D goldfish-address-space: claimShared: Ask to claim region [0x3ec000000 0x3ec9a4000]
+12-13 11:30:58.128  2372  2372 D LifecycleMonitor: Lifecycle status change: com.prodrums.mobile.MainActivity@75a2a63 in: CREATED
+12-13 11:30:58.129  2372  2372 V ActivityScenario: Update currentActivityStage to CREATED, currentActivity=com.prodrums.mobile.MainActivity@75a2a63
+12-13 11:30:58.130  2372  2372 D LifecycleMonitor: Lifecycle status change: com.prodrums.mobile.MainActivity@75a2a63 in: STARTED
+12-13 11:30:58.130  2372  2372 V ActivityScenario: Update currentActivityStage to STARTED, currentActivity=com.prodrums.mobile.MainActivity@75a2a63
+12-13 11:30:58.130  2372  2372 I AAudio  : AAudioStreamBuilder_openStream() called ----------------------------------------
+12-13 11:30:58.130  2372  2372 I AudioStreamBuilder: rate   =      0, channels  = 2, format   = 5, sharing = EX, dir = OUTPUT
+12-13 11:30:58.130  2372  2372 I AudioStreamBuilder: device =      0, sessionId = -1, perfMode = 12, callback: ON with frames = 0
+12-13 11:30:58.130  2372  2372 I AudioStreamBuilder: usage  =      0, contentType = 0, inputPreset = 0, allowedCapturePolicy = 0
+12-13 11:30:58.130  2372  2372 I AudioStreamBuilder: privacy sensitive = false
+12-13 11:30:58.130  2372  2372 D AudioStreamBuilder: build() EXCLUSIVE sharing mode not supported. Use SHARED.
+12-13 11:30:58.130  2372  2372 D prodrums.mobil: PlayerBase::PlayerBase()
+12-13 11:30:58.133  2372  2372 D AudioStreamTrack: open(), request notificationFrames = -8, frameCount = 0
+12-13 11:30:58.135   352   352 W AudioFlinger: createTrack_l(): mismatch between requested flags (00000104) and output flags (00000002)
+12-13 11:30:58.135   352   352 D AudioFlinger: Client defaulted notificationFrames to 882 for frameCount 1956
+12-13 11:30:58.207   299   316 D goldfish-address-space: claimShared: Ask to claim region [0x3eeb7d000 0x3ef521000]
+12-13 11:30:58.213   352   352 D AF::TrackHandle: OpPlayAudio: track:74 usage:1 not muted
+12-13 11:30:58.213   299  1247 D goldfish-address-space: claimShared: Ask to claim region [0x3eff88000 0x3eff8f000]
+12-13 11:30:58.213  2372  2372 D AudioTrack: createTrack_l(29522): AUDIO_OUTPUT_FLAG_FAST denied by server; frameCount 0 -> 1956
+12-13 11:30:58.218  2372  2372 W AudioStreamTrack: open() sampleRate changed from 0 to 44100
+12-13 11:30:58.218  2372  2372 D AAudioStream: setState(s#19) from 0 to 2
+12-13 11:30:58.218  2372  2372 W AudioStreamTrack: open() flags changed from 0x00000104 to 0x00000000
+12-13 11:30:58.218  2372  2372 W AudioStreamTrack: open() perfMode changed from 12 to 10
+12-13 11:30:58.218  2372  2372 I AAudio  : AAudioStreamBuilder_openStream() returns 0 = AAUDIO_OK for s#19 ----------------
+12-13 11:30:58.219  2372  2372 D AAudio  : AAudioStream_requestStart(s#19) called --------------
+12-13 11:30:58.219  2372  2372 D AAudioStream: setState(s#19) from 2 to 3
+12-13 11:30:58.219   508  2773 I system_server: oneway function results will be dropped but finished with status OK and parcel size 4
+12-13 11:30:58.219   352   457 W APM::AudioPolicyEngine: getDevicesForStrategy() unknown strategy: -1
+12-13 11:30:58.219   352   457 W APM::AudioPolicyEngine: getDevicesForStrategy() unknown strategy: -1
+12-13 11:30:58.219   508  2773 I system_server: oneway function results will be dropped but finished with status OK and parcel size 4
+12-13 11:30:58.219   508   996 I system_server: oneway function results will be dropped but finished with status OK and parcel size 4
+12-13 11:30:58.219  2372  2372 D prodrums.mobil: PlayerBase::start() from IPlayer
+12-13 11:30:58.219  2372  2372 D AAudio  : AAudioStream_requestStart(s#19) returned 0 ---------
+12-13 11:30:58.219  2372  2822 D AAudioStream: setState(s#19) from 3 to 4
+12-13 11:30:58.219  2372  2389 D AudioStreamLegacy: onAudioDeviceUpdate() devId 2 => 2
+12-13 11:30:58.220  2372  2372 D LifecycleMonitor: Lifecycle status change: com.prodrums.mobile.MainActivity@75a2a63 in: RESUMED
+12-13 11:30:58.220  2372  2372 V ActivityScenario: Update currentActivityStage to RESUMED, currentActivity=com.prodrums.mobile.MainActivity@75a2a63
+12-13 11:30:58.231   299   316 D goldfish-address-space: claimShared: Ask to claim region [0x3ed823000 0x3ee1c7000]
+12-13 11:30:58.244   299   316 D goldfish-address-space: claimShared: Ask to claim region [0x3eff8f000 0x3eff96000]
+12-13 11:30:58.267   349   349 E Layer   : [Surface(name=13ce0b3 NavigationBar0)/@0xb8bc36d - animation-leash#0] No local sync point found
+12-13 11:30:58.278   299   316 D goldfish-address-space: claimShared: Ask to claim region [0x3f09a4000 0x3f1348000]
+12-13 11:30:58.304   299   316 D goldfish-address-space: claimShared: Ask to claim region [0x3f6690000 0x3f7034000]
+12-13 11:30:58.401   299  1247 D goldfish-address-space: claimShared: Ask to claim region [0x3f1348000 0x3f1cec000]
+12-13 11:30:58.457  2372  2384 I prodrums.mobil: Background concurrent copying GC freed 2257(160KB) AllocSpace objects, 90(19MB) LOS objects, 49% free, 8776KB/17MB, paused 20us total 246.313ms
+12-13 11:30:58.475  2372  2386 W System  : A resource failed to call dispose.
+12-13 11:30:58.475  2372  2386 W System  : A resource failed to call release.
+12-13 11:30:58.504   352   458 D AudioFlinger: mixer(0x74027ed0d040) throttle end: throttle time(4)
+12-13 11:30:58.544   299  1247 D goldfish-address-space: claimShared: Ask to claim region [0x3efeee000 0x3eff7a000]
+12-13 11:30:58.545   710  1058 I OpenGLRenderer: Davey! duration=709ms; Flags=1, IntendedVsync=197119040981, Vsync=197202374311, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=197215031953, AnimationStart=197215032603, PerformTraversalsStart=197215076499, DrawStart=197300428442, SyncQueued=197808400745, SyncStart=197811144448, IssueDrawCommandsStart=197811199680, SwapBuffers=197813309356, FrameCompleted=197830964533, DequeueBufferDuration=1386617, QueueBufferDuration=115062, GpuCompleted=0,
+12-13 11:30:58.566   710   710 D StatusBar: disable<e i a s b h r c s > disable2<q i n >
+12-13 11:30:58.603   508  2558 D HostConnection: HostConnection::get() New Host Connection established 0x7352fcdd93d0, tid 2558
+12-13 11:30:58.607   508  2558 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0
+12-13 11:30:58.618   508  2558 D EGL_emulation: eglCreateContext: 0x7352ece6b880: maj 3 min 0 rcv 3
+12-13 11:30:58.624   508  2558 D EGL_emulation: eglMakeCurrent: 0x7352ece6b880: ver 3 0 (tinfo 0x73528ce7db60) (first time)
+12-13 11:30:58.762   299  1247 D goldfish-address-space: claimShared: Ask to claim region [0x3efdff000 0x3efeaf000]
+12-13 11:30:58.778  2372  2384 I prodrums.mobil: Background concurrent copying GC freed 2189(154KB) AllocSpace objects, 124(35MB) LOS objects, 21% free, 86MB/110MB, paused 28us total 123.536ms
+12-13 11:30:58.787   710  1058 I OpenGLRenderer: Davey! duration=944ms; Flags=1, IntendedVsync=197119040981, Vsync=197202374311, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=197215031953, AnimationStart=197215032603, PerformTraversalsStart=197215076499, DrawStart=197905223322, SyncQueued=197905415389, SyncStart=197913845911, IssueDrawCommandsStart=197913915134, SwapBuffers=198042834083, FrameCompleted=198072195625, DequeueBufferDuration=24110612, QueueBufferDuration=3512668, GpuCompleted=0,
+12-13 11:30:58.792   710   710 I Choreographer: Skipped 51 frames!  The application may be doing too much work on its main thread.
+12-13 11:30:58.794   299  1247 D goldfish-address-space: claimShared: Ask to claim region [0x3efeee000 0x3eff7a000]
+12-13 11:30:58.798   352   458 D AudioFlinger: mixer(0x74027ed0d040) throttle end: throttle time(36)
+12-13 11:30:58.834   421   421 I perfetto: probes_producer.cc:329  Producer stop (id=19)
+12-13 11:30:58.839   422   422 I perfetto: ng_service_impl.cc:1948 Tracing session 19 ended, total sessions:1
+12-13 11:30:58.849   299  1247 D goldfish-address-space: claimShared: Ask to claim region [0x3eeb7d000 0x3eec09000]
+12-13 11:30:58.859   710  1058 I OpenGLRenderer: Davey! duration=909ms; Flags=1, IntendedVsync=197219041291, Vsync=198069041257, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=198077919660, AnimationStart=198077920431, PerformTraversalsStart=198077929124, DrawStart=198083107726, SyncQueued=198112679141, SyncStart=198128889383, IssueDrawCommandsStart=198128958726, SwapBuffers=198129897998, FrameCompleted=198144495776, DequeueBufferDuration=2201323, QueueBufferDuration=404683, GpuCompleted=0,
+12-13 11:30:58.864   299  1247 D goldfish-address-space: claimShared: Ask to claim region [0x3efdff000 0x3efeaf000]
+12-13 11:30:58.870   299  1247 D goldfish-address-space: claimShared: Ask to claim region [0x3eec09000 0x3eecb9000]
+12-13 11:30:58.874   710  1058 I OpenGLRenderer: Davey! duration=939ms; Flags=1, IntendedVsync=197219041291, Vsync=198069041257, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=198077919660, AnimationStart=198077920431, PerformTraversalsStart=198077929124, DrawStart=198153157933, SyncQueued=198153272674, SyncStart=198153625530, IssueDrawCommandsStart=198153664298, SwapBuffers=198155198796, FrameCompleted=198159071821, DequeueBufferDuration=3182295, QueueBufferDuration=221951, GpuCompleted=0,
+12-13 11:30:58.878   508   543 W InputReader: Device virtio_input_multi_touch_10 is associated with display ADISPLAY_ID_NONE.
+12-13 11:30:58.878   508   543 W InputReader: Device virtio_input_multi_touch_7 is associated with display ADISPLAY_ID_NONE.
+12-13 11:30:58.878   508   543 W InputReader: Device virtio_input_multi_touch_4 is associated with display ADISPLAY_ID_NONE.
+12-13 11:30:58.878   508   543 W InputReader: Device virtio_input_multi_touch_5 is associated with display ADISPLAY_ID_NONE.
+12-13 11:30:58.878   508   543 W InputReader: Device virtio_input_multi_touch_2 is associated with display ADISPLAY_ID_NONE.
+12-13 11:30:58.878   508   543 W InputReader: Device virtio_input_multi_touch_6 is associated with display ADISPLAY_ID_NONE.
+12-13 11:30:58.878   508   543 W InputReader: Device virtio_input_multi_touch_3 is associated with display ADISPLAY_ID_NONE.
+12-13 11:30:58.878   508   543 W InputReader: Device virtio_input_multi_touch_8 is associated with display ADISPLAY_ID_NONE.
+12-13 11:30:58.878   508   543 W InputReader: Device virtio_input_multi_touch_9 is associated with display ADISPLAY_ID_NONE.
+12-13 11:30:58.878   508   543 W InputReader: Device virtio_input_multi_touch_11 is associated with display ADISPLAY_ID_NONE.
+12-13 11:30:58.880   352   458 D AudioFlinger: mixer(0x74027ed0d040) throttle end: throttle time(54)
+12-13 11:30:58.895   508   543 I InputManager-JNI: Viewport [0] to add: local:8141241408256768, isActive: true
+12-13 11:30:58.897   508   598 I InputReader: Reconfiguring input devices, changes=DISPLAY_INFO |
+12-13 11:30:58.897   508   598 I InputReader: Touch device 'virtio_input_multi_touch_10' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-13 11:30:58.897   508   598 I InputReader: Touch device 'virtio_input_multi_touch_7' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-13 11:30:58.897   508   598 I InputReader: Touch device 'virtio_input_multi_touch_4' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-13 11:30:58.897   508   598 I InputReader: Touch device 'virtio_input_multi_touch_5' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-13 11:30:58.897   508   598 I InputReader: Touch device 'virtio_input_multi_touch_2' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-13 11:30:58.897   508   598 I InputReader: Touch device 'virtio_input_multi_touch_6' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-13 11:30:58.897   508   598 I InputReader: Touch device 'virtio_input_multi_touch_3' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-13 11:30:58.897   508   598 I InputReader: Device reconfigured: id=4, name='virtio_input_multi_touch_1', size 1080x2340, orientation 1, mode 1, display id 0
+12-13 11:30:58.897   508   598 I InputReader: Touch device 'virtio_input_multi_touch_8' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-13 11:30:58.897   508   598 I InputReader: Touch device 'virtio_input_multi_touch_9' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-13 11:30:58.897   508   598 I InputReader: Touch device 'virtio_input_multi_touch_11' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-13 11:30:58.897   508   548 D ArtManagerInternalImpl: /data/misc/iorapd/com.prodrums.mobile/4/com.prodrums.mobile.MainActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-13 11:30:58.898   508   543 D EventSequenceValidator: dec AccIntentStartedEvents to 1
+12-13 11:30:58.915   299  1247 D goldfish-address-space: claimShared: Ask to claim region [0x3eecb9000 0x3ef65d000]
+12-13 11:30:58.917   508   548 I ActivityTaskManager: Displayed com.prodrums.mobile/.MainActivity: +878ms
+12-13 11:30:58.957   710   741 I ndroid.systemu: NativeAlloc concurrent copying GC freed 8057(429KB) AllocSpace objects, 0(0B) LOS objects, 49% free, 7495KB/14MB, paused 25us total 162.027ms
+12-13 11:30:58.958   299  1247 D goldfish-address-space: claimShared: Ask to claim region [0x3ec000000 0x3ec9a4000]
+12-13 11:30:58.961   299  1247 D goldfish-address-space: claimShared: Ask to claim region [0x3eeb7d000 0x3eec09000]
+12-13 11:30:58.966   299  1247 D goldfish-address-space: claimShared: Ask to claim region [0x3eff96000 0x3eff9d000]
+12-13 11:30:58.982   299  1247 D goldfish-address-space: claimShared: Ask to claim region [0x3ec9a4000 0x3ed348000]
+12-13 11:30:58.991   352   458 D AudioFlinger: mixer(0x74027ed0d040) throttle end: throttle time(1)
+12-13 11:30:59.046   299  1247 D goldfish-address-space: claimShared: Ask to claim region [0x3eff9d000 0x3effa4000]
+12-13 11:30:59.054   508   518 I system_server: NativeAlloc concurrent copying GC freed 27896(1511KB) AllocSpace objects, 6(248KB) LOS objects, 49% free, 10081KB/19MB, paused 40us total 212.799ms
+12-13 11:30:59.069   299  1247 D goldfish-address-space: claimShared: Ask to claim region [0x3effa4000 0x3effab000]
+12-13 11:30:59.073   299  1247 D goldfish-address-space: claimShared: Ask to claim region [0x3effab000 0x3effb2000]
+12-13 11:30:59.085   299  1247 D goldfish-address-space: claimShared: Ask to claim region [0x3efeaf000 0x3eff3b000]
+12-13 11:30:59.097   299  1247 D goldfish-address-space: claimShared: Ask to claim region [0x3eec09000 0x3eed55000]
+12-13 11:30:59.116   299  1247 D goldfish-address-space: claimShared: Ask to claim region [0x3eed55000 0x3eeea1000]
+12-13 11:30:59.126   710   710 D StatusBar: disable<e i a s b h r c s > disable2<q i n >
+12-13 11:30:59.152   299  1247 D goldfish-address-space: claimShared: Ask to claim region [0x3efdff000 0x3efe8b000]
+12-13 11:30:59.182   299  1247 D goldfish-address-space: claimShared: Ask to claim region [0x3efe8b000 0x3eff17000]
+12-13 11:30:59.196   299  1247 D goldfish-address-space: claimShared: Ask to claim region [0x3efcc3000 0x3efd73000]
+12-13 11:30:59.215   299  1247 D goldfish-address-space: claimShared: Ask to claim region [0x3eed55000 0x3eee05000]
+12-13 11:30:59.226   710   710 D StatusBar: disable<e i a s b h r c s > disable2<q i n >
+12-13 11:30:59.248   299  1247 D goldfish-address-space: claimShared: Ask to claim region [0x3eee05000 0x3eeeb5000]
+12-13 11:30:59.266   299  1247 D goldfish-address-space: claimShared: Ask to claim region [0x3eeeb5000 0x3eef41000]
+12-13 11:30:59.663   299  1247 D goldfish-address-space: claimShared: Ask to claim region [0x3eef41000 0x3ef8e5000]
+12-13 11:31:00.001   710   710 D KeyguardClockSwitch: Updating clock: 1131
+12-13 11:31:01.222   508   996 I system_server: oneway function results will be dropped but finished with status OK and parcel size 4
+12-13 11:31:01.370   508   543 D EventSequenceValidator: inc AccIntentStartedEvents to 2
+12-13 11:31:01.371   422   422 I perfetto: ing_service_impl.cc:758 Configured tracing session 21, #sources:1, duration:5000 ms, #buffers:1, total buffer size:4096 KB, total sessions:2, uid:1071 session name: ""
+12-13 11:31:01.371   421   421 I perfetto: probes_producer.cc:230  Ftrace setup (target_buf=21)
+12-13 11:31:01.389   299  1247 D goldfish-address-space: claimShared: Ask to claim region [0x3ed823000 0x3ee138000]
+12-13 11:31:01.394  2372  2372 D AAudio  : AAudioStream_requestStop(s#19) called
+12-13 11:31:01.394  2372  2372 D AAudioStream: setState(s#19) from 4 to 9
+12-13 11:31:01.394  2372  2372 D AudioTrack: stop(34): called with 142308 frames delivered
+12-13 11:31:01.395  2372  2372 D prodrums.mobil: PlayerBase::stop() from IPlayer
+12-13 11:31:01.395  2372  2372 D AAudio  : AAudioStream_close(s#19) called ---------------
+12-13 11:31:01.395  2372  2372 D AAudioStream: setState(s#19) from 9 to 11
+12-13 11:31:01.395  2372  2372 D AAudioStream: setState(s#19) from 11 to 12
+12-13 11:31:01.396  2372  2372 D AAudio  : AAudioStream_close(s#19) returned 0 ---------
+12-13 11:31:01.396  2372  2372 D LifecycleMonitor: Lifecycle status change: com.prodrums.mobile.MainActivity@75a2a63 in: PAUSED
+12-13 11:31:01.397  2372  2372 V ActivityScenario: Update currentActivityStage to PAUSED, currentActivity=com.prodrums.mobile.MainActivity@75a2a63
+12-13 11:31:01.400   508  2495 W InputReader: Device virtio_input_multi_touch_10 is associated with display ADISPLAY_ID_NONE.
+12-13 11:31:01.400   508  2495 W InputReader: Device virtio_input_multi_touch_7 is associated with display ADISPLAY_ID_NONE.
+12-13 11:31:01.400   508  2495 W InputReader: Device virtio_input_multi_touch_4 is associated with display ADISPLAY_ID_NONE.
+12-13 11:31:01.400   508  2495 W InputReader: Device virtio_input_multi_touch_5 is associated with display ADISPLAY_ID_NONE.
+12-13 11:31:01.400   508  2495 W InputReader: Device virtio_input_multi_touch_2 is associated with display ADISPLAY_ID_NONE.
+12-13 11:31:01.400   508  2495 W InputReader: Device virtio_input_multi_touch_6 is associated with display ADISPLAY_ID_NONE.
+12-13 11:31:01.400   508  2495 W InputReader: Device virtio_input_multi_touch_3 is associated with display ADISPLAY_ID_NONE.
+12-13 11:31:01.400   508  2495 W InputReader: Device virtio_input_multi_touch_8 is associated with display ADISPLAY_ID_NONE.
+12-13 11:31:01.400   508  2495 W InputReader: Device virtio_input_multi_touch_9 is associated with display ADISPLAY_ID_NONE.
+12-13 11:31:01.400   508  2495 W InputReader: Device virtio_input_multi_touch_11 is associated with display ADISPLAY_ID_NONE.
+12-13 11:31:01.400   508  2495 W InputReader: Device virtio_input_multi_touch_10 is associated with display ADISPLAY_ID_NONE.
+12-13 11:31:01.400   508  2495 W InputReader: Device virtio_input_multi_touch_7 is associated with display ADISPLAY_ID_NONE.
+12-13 11:31:01.400   508  2495 W InputReader: Device virtio_input_multi_touch_4 is associated with display ADISPLAY_ID_NONE.
+12-13 11:31:01.400   508  2495 W InputReader: Device virtio_input_multi_touch_5 is associated with display ADISPLAY_ID_NONE.
+12-13 11:31:01.400   508  2495 W InputReader: Device virtio_input_multi_touch_2 is associated with display ADISPLAY_ID_NONE.
+12-13 11:31:01.400   508  2495 W InputReader: Device virtio_input_multi_touch_6 is associated with display ADISPLAY_ID_NONE.
+12-13 11:31:01.400   508  2495 W InputReader: Device virtio_input_multi_touch_3 is associated with display ADISPLAY_ID_NONE.
+12-13 11:31:01.400   508  2495 W InputReader: Device virtio_input_multi_touch_8 is associated with display ADISPLAY_ID_NONE.
+12-13 11:31:01.400   508  2495 W InputReader: Device virtio_input_multi_touch_9 is associated with display ADISPLAY_ID_NONE.
+12-13 11:31:01.400   508  2495 W InputReader: Device virtio_input_multi_touch_11 is associated with display ADISPLAY_ID_NONE.
+12-13 11:31:01.460   299  1247 D goldfish-address-space: claimShared: Ask to claim region [0x3f2b6b000 0x3f350f000]
+12-13 11:31:01.489   299  1247 D goldfish-address-space: claimShared: Ask to claim region [0x3f350f000 0x3f3eb3000]
+12-13 11:31:01.491   299  1247 D goldfish-address-space: claimShared: Ask to claim region [0x3f0000000 0x3f09a4000]
+12-13 11:31:01.502   352   453 W APM::AudioPolicyEngine: getDevicesForStrategy() unknown strategy: -1
+12-13 11:31:01.502   352   453 W APM::AudioPolicyEngine: getDevicesForStrategy() unknown strategy: -1
+12-13 11:31:01.503   508  2495 I system_server: oneway function results will be dropped but finished with status OK and parcel size 4
+12-13 11:31:01.506   299   316 D goldfish-address-space: claimShared: Ask to claim region [0x3f09a4000 0x3f1348000]
+12-13 11:31:01.557   508  1008 W InputReader: Device virtio_input_multi_touch_10 is associated with display ADISPLAY_ID_NONE.
+12-13 11:31:01.557   508  1008 W InputReader: Device virtio_input_multi_touch_7 is associated with display ADISPLAY_ID_NONE.
+12-13 11:31:01.557   508  1008 W InputReader: Device virtio_input_multi_touch_4 is associated with display ADISPLAY_ID_NONE.
+12-13 11:31:01.557   508  1008 W InputReader: Device virtio_input_multi_touch_5 is associated with display ADISPLAY_ID_NONE.
+12-13 11:31:01.557   508  1008 W InputReader: Device virtio_input_multi_touch_2 is associated with display ADISPLAY_ID_NONE.
+12-13 11:31:01.557   508  1008 W InputReader: Device virtio_input_multi_touch_6 is associated with display ADISPLAY_ID_NONE.
+12-13 11:31:01.557   508  1008 W InputReader: Device virtio_input_multi_touch_3 is associated with display ADISPLAY_ID_NONE.
+12-13 11:31:01.557   508  1008 W InputReader: Device virtio_input_multi_touch_8 is associated with display ADISPLAY_ID_NONE.
+12-13 11:31:01.557   508  1008 W InputReader: Device virtio_input_multi_touch_9 is associated with display ADISPLAY_ID_NONE.
+12-13 11:31:01.557   508  1008 W InputReader: Device virtio_input_multi_touch_11 is associated with display ADISPLAY_ID_NONE.
+12-13 11:31:01.564   508  2558 D HostConnection: HostConnection::get() New Host Connection established 0x7352fcdd5950, tid 2558
+12-13 11:31:01.566   508  2558 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0
+12-13 11:31:01.568   299  1247 D goldfish-address-space: claimShared: Ask to claim region [0x3ec000000 0x3ec9a4000]
+12-13 11:31:01.574   508  2558 D EGL_emulation: eglCreateContext: 0x7352ece63ab0: maj 3 min 0 rcv 3
+12-13 11:31:01.578   508  2558 D EGL_emulation: eglMakeCurrent: 0x7352ece63ab0: ver 3 0 (tinfo 0x73528ce7db60) (first time)
+12-13 11:31:01.589   508  1008 W ImageReader_JNI: Unable to acquire a buffer item, very likely client tried to acquire more than maxImages buffers
+12-13 11:31:01.609   508  1008 W InputReader: Device virtio_input_multi_touch_10 is associated with display ADISPLAY_ID_NONE.
+12-13 11:31:01.610   508  1008 W InputReader: Device virtio_input_multi_touch_7 is associated with display ADISPLAY_ID_NONE.
+12-13 11:31:01.610   508  1008 W InputReader: Device virtio_input_multi_touch_4 is associated with display ADISPLAY_ID_NONE.
+12-13 11:31:01.610   508  1008 W InputReader: Device virtio_input_multi_touch_5 is associated with display ADISPLAY_ID_NONE.
+12-13 11:31:01.610   508  1008 W InputReader: Device virtio_input_multi_touch_2 is associated with display ADISPLAY_ID_NONE.
+12-13 11:31:01.610   508  1008 W InputReader: Device virtio_input_multi_touch_6 is associated with display ADISPLAY_ID_NONE.
+12-13 11:31:01.610   508  1008 W InputReader: Device virtio_input_multi_touch_3 is associated with display ADISPLAY_ID_NONE.
+12-13 11:31:01.610   508  1008 W InputReader: Device virtio_input_multi_touch_8 is associated with display ADISPLAY_ID_NONE.
+12-13 11:31:01.610   508  1008 W InputReader: Device virtio_input_multi_touch_9 is associated with display ADISPLAY_ID_NONE.
+12-13 11:31:01.610   508  1008 W InputReader: Device virtio_input_multi_touch_11 is associated with display ADISPLAY_ID_NONE.
+12-13 11:31:01.625   299  1247 D goldfish-address-space: claimShared: Ask to claim region [0x3ec9a4000 0x3ed348000]
+12-13 11:31:01.639   508   543 I InputManager-JNI: Viewport [0] to add: local:8141241408256768, isActive: true
+12-13 11:31:01.639   508   598 I InputReader: Reconfiguring input devices, changes=DISPLAY_INFO |
+12-13 11:31:01.639   508   598 I InputReader: Touch device 'virtio_input_multi_touch_10' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-13 11:31:01.639   508   598 I InputReader: Touch device 'virtio_input_multi_touch_7' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-13 11:31:01.639   508   598 I InputReader: Touch device 'virtio_input_multi_touch_4' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-13 11:31:01.639   508   598 I InputReader: Touch device 'virtio_input_multi_touch_5' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-13 11:31:01.639   508   598 I InputReader: Touch device 'virtio_input_multi_touch_2' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-13 11:31:01.639   508   598 I InputReader: Touch device 'virtio_input_multi_touch_6' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-13 11:31:01.639   508   598 I InputReader: Touch device 'virtio_input_multi_touch_3' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-13 11:31:01.639   508   598 I InputReader: Device reconfigured: id=4, name='virtio_input_multi_touch_1', size 1080x2340, orientation 0, mode 1, display id 0
+12-13 11:31:01.639   508   598 I InputReader: Touch device 'virtio_input_multi_touch_8' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-13 11:31:01.639   508   598 I InputReader: Touch device 'virtio_input_multi_touch_9' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-13 11:31:01.639   508   598 I InputReader: Touch device 'virtio_input_multi_touch_11' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-13 11:31:01.640   508   543 W InputReader: Device virtio_input_multi_touch_10 is associated with display ADISPLAY_ID_NONE.
+12-13 11:31:01.640   508   543 W InputReader: Device virtio_input_multi_touch_7 is associated with display ADISPLAY_ID_NONE.
+12-13 11:31:01.640   508   543 W InputReader: Device virtio_input_multi_touch_4 is associated with display ADISPLAY_ID_NONE.
+12-13 11:31:01.640   508   543 W InputReader: Device virtio_input_multi_touch_5 is associated with display ADISPLAY_ID_NONE.
+12-13 11:31:01.640   508   543 W InputReader: Device virtio_input_multi_touch_2 is associated with display ADISPLAY_ID_NONE.
+12-13 11:31:01.640   508   543 W InputReader: Device virtio_input_multi_touch_6 is associated with display ADISPLAY_ID_NONE.
+12-13 11:31:01.640   508   543 W InputReader: Device virtio_input_multi_touch_3 is associated with display ADISPLAY_ID_NONE.
+12-13 11:31:01.640   508   543 W InputReader: Device virtio_input_multi_touch_8 is associated with display ADISPLAY_ID_NONE.
+12-13 11:31:01.640   508   543 W InputReader: Device virtio_input_multi_touch_9 is associated with display ADISPLAY_ID_NONE.
+12-13 11:31:01.640   508   543 W InputReader: Device virtio_input_multi_touch_11 is associated with display ADISPLAY_ID_NONE.
+12-13 11:31:01.640   508   543 D EventSequenceValidator: dec AccIntentStartedEvents to 1
+12-13 11:31:01.665   299  1247 D goldfish-address-space: claimShared: Ask to claim region [0x3f1348000 0x3f1cec000]
+12-13 11:31:01.673   299  1247 D goldfish-address-space: claimShared: Ask to claim region [0x3f1cec000 0x3f2690000]
+12-13 11:31:01.675   710   710 D StatusBar: disable<e i a s b h r c s > disable2<q i n >
+12-13 11:31:01.704  2372  2372 D LifecycleMonitor: Lifecycle status change: com.prodrums.mobile.MainActivity@75a2a63 in: STOPPED
+12-13 11:31:01.704  2372  2372 V ActivityScenario: Update currentActivityStage to STOPPED, currentActivity=com.prodrums.mobile.MainActivity@75a2a63
+12-13 11:31:01.713   299  1247 D goldfish-address-space: claimShared: Ask to claim region [0x3f6690000 0x3f7034000]
+12-13 11:31:01.723  2372  2372 D LifecycleMonitor: Lifecycle status change: com.prodrums.mobile.MainActivity@75a2a63 in: DESTROYED
+12-13 11:31:01.724  2372  2372 V ActivityScenario: Update currentActivityStage to DESTROYED, currentActivity=null
+12-13 11:31:01.750  2372  2392 I TestRunner: finished: intensidadeMudaOVolume(com.prodrums.mobile.AppTest)
