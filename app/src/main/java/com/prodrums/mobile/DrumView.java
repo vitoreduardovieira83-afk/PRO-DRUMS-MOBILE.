@@ -20,7 +20,10 @@ public final class DrumView extends View {
         {.877f, .292f, .288f}, {.902f, .705f, .228f}, {.737f, .167f, .160f}};
     /** Ordem de desenho, de baixo para cima. O toque vale para a peça de cima. */
     private static final int[] ORDER = {Pads.KICK, Pads.TOM1, Pads.TOM2, Pads.FLOOR, Pads.CRASH1, Pads.CRASH2,
-            Pads.RIDE, Pads.HH_OPEN, Pads.HH_CLOSED, Pads.HH_PEDAL, Pads.SNARE, Pads.BELL};
+            Pads.RIDE, Pads.HH_OPEN, Pads.HH_CLOSED, Pads.SNARE};
+
+    /** Peças retiradas da tela. Os sons continuam disponíveis para MIDI e gravações antigas. */
+    static boolean hidden(int pad) { return pad == Pads.HH_PEDAL || pad == Pads.BELL; }
 
     private final Config cfg;
     private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -30,7 +33,7 @@ public final class DrumView extends View {
     private final RectF rect = new RectF();
     private Bitmap scenery;
     private int kit, safeLeft, safeRight;
-    private int pedalPointer = -1, dragPointer = -1;
+    private int dragPointer = -1;
     boolean editing;
     int selected = -1;
 
@@ -93,8 +96,8 @@ public final class DrumView extends View {
 
     private void rebuildArt() {
         Look look = Look.ALL[kit];
-        scenery = PadArt.background(look, getWidth(), getHeight());
-        for (int i = 0; i < Pads.COUNT; i++) art[i] = PadArt.pad(i, look, pos[i][2], Kits.ALL[kit].name);
+        scenery = PadArt.background(look, getWidth(), getHeight(), pos);
+        for (int i : ORDER) art[i] = PadArt.pad(i, look, pos[i][2], Kits.ALL[kit].name);
     }
 
     /** Troca a aparência para a do kit escolhido. */
@@ -104,7 +107,11 @@ public final class DrumView extends View {
     }
 
     void flash(int slot) {
-        hitAt[Pads.padOfSlot(slot)] = SystemClock.uptimeMillis();
+        int pad = Pads.padOfSlot(slot);
+        // MIDI pode tocar sons sem peça na tela: acende a peça correspondente.
+        if (pad == Pads.BELL) pad = Pads.RIDE;
+        if (pad == Pads.HH_PEDAL) pad = Pads.HH_CLOSED;
+        hitAt[pad] = SystemClock.uptimeMillis();
         postInvalidateOnAnimation();
     }
 
@@ -119,7 +126,7 @@ public final class DrumView extends View {
         }
         int best = -1;
         float bestD = 1.15f;
-        for (int i = 0; i < Pads.COUNT; i++) {
+        for (int i : ORDER) {
             float d = (float) Math.hypot(x - pos[i][0], y - pos[i][1]) / pos[i][2];
             if (d < bestD) { bestD = d; best = i; }
         }
@@ -132,7 +139,10 @@ public final class DrumView extends View {
         float x = e.getX(index), y = e.getY(index);
         int pad = padAt(x, y);
         if (pad < 0) return;
-        float d = (float) Math.hypot(x - pos[pad][0], y - pos[pad][1]) / pos[pad][2];
+        // Distância até o centro da pele (ou do prato), na mesma geometria do desenho.
+        float[] g = PadArt.head(pad);
+        float headY = pos[pad][1] + g[0] * pos[pad][2];
+        float d = (float) Math.hypot((x - pos[pad][0]) / (g[1] * pos[pad][2]), (y - headY) / (g[2] * pos[pad][2]));
         float plateau = pad == Pads.KICK ? .5f : .25f;
         float span = pad == Pads.SNARE ? .80f - plateau : 1 - plateau;
         int mode = cfg.getInt("velMode", 0);
@@ -144,13 +154,11 @@ public final class DrumView extends View {
 
         int slot = Pads.PAD_SLOTS[pad][0];
         if (pad == Pads.SNARE && d > .80f) {  // aro: metade de cima rimshot, de baixo cross-stick
-            slot = y < pos[pad][1] ? Pads.S_RIM : Pads.S_SIDE;
+            slot = y < headY ? Pads.S_RIM : Pads.S_SIDE;
             v = .85f;
-        } else if (pad == Pads.HH_OPEN) {
-            if (pedalPointer >= 0) slot = Pads.S_HHC;
-            else if (d > .75f) { slot = Pads.S_HHH; v = .8f; }
-        } else if (pad == Pads.HH_PEDAL) {
-            pedalPointer = e.getPointerId(index);
+        } else if (pad == Pads.HH_OPEN && d > .75f) {
+            slot = Pads.S_HHH;
+            v = .8f;
         }
         Engine.trigger(slot, v);
         hitAt[pad] = SystemClock.uptimeMillis();
@@ -158,7 +166,7 @@ public final class DrumView extends View {
     }
 
     @Override public boolean onTouchEvent(MotionEvent e) {
-        int action = e.getActionMasked(), i = e.getActionIndex(), id = e.getPointerId(i);
+        int action = e.getActionMasked(), i = e.getActionIndex();
         if (editing) return edit(e, action, i);
         switch (action) {
             case MotionEvent.ACTION_DOWN:
@@ -168,13 +176,6 @@ public final class DrumView extends View {
                 break;
             case MotionEvent.ACTION_POINTER_DOWN:
                 hit(e, i);
-                break;
-            case MotionEvent.ACTION_UP:
-            case MotionEvent.ACTION_CANCEL:
-                pedalPointer = -1;
-                break;
-            case MotionEvent.ACTION_POINTER_UP:
-                if (id == pedalPointer) pedalPointer = -1;
                 break;
         }
         return true;
@@ -193,6 +194,7 @@ public final class DrumView extends View {
         } else if (action == MotionEvent.ACTION_UP && selected >= 0) {
             cfg.put(key() + selected + ".x", (pos[selected][0] - safeLeft) / usable());
             cfg.put(key() + selected + ".y", pos[selected][1] / getHeight());
+            rebuildArt();
         }
         invalidate();
         return true;
@@ -211,7 +213,7 @@ public final class DrumView extends View {
             float t = (now - hitAt[i]) / 220f;
             float glow = t < 1 ? 1 - Math.max(0, t) : 0;
             animating |= glow > 0;
-            boolean cymbal = i >= Pads.HH_OPEN && i != Pads.HH_PEDAL;
+            boolean cymbal = PadArt.isCymbal(i);
             c.save();
             if (cymbal && glow > 0) {  // o prato balança; o tambor afunda
                 float s = (float) Math.sin(t * Math.PI * 3) * glow;
@@ -231,7 +233,10 @@ public final class DrumView extends View {
                     paint.setStrokeWidth(r * (.025f + .05f * k));
                     paint.setColor(look.accent);
                     paint.setAlpha((int) (a * (k == 0 ? 255 : 90 / k)));
-                    c.drawCircle(x, y, r * .99f, paint);
+                    float[] g = PadArt.head(i);
+                    float gx = r * g[1] * .98f, gy = r * g[2] * (cymbal ? .90f : .98f), oy = y + r * g[0];
+                    rect.set(x - gx, oy - gy, x + gx, oy + gy);
+                    c.drawOval(rect, paint);
                 }
                 paint.setStyle(Paint.Style.FILL);
                 paint.setColor(0xFFFFFFFF);

@@ -14,7 +14,7 @@ Capturas de tela e relatórios ficam no branch `ci-results`.
 
 - **Intensidade:** centro da peça = forte; quanto mais perto da borda, mais fraco (ghost notes).
 - **Caixa:** anel externo, metade de cima = rimshot; metade de baixo = cross-stick.
-- **Hi-hat:** borda do "HH Aberto" = meio aberto. Segurando o pedal, o aberto soa fechado.
+- **Hi-hat:** borda do "HH Aberto" = meio aberto. Os sons de pedal e de ride bell continuam disponíveis por MIDI.
 - **Gravar:** cada gravação vira uma pista; a próxima é tocada por cima. Com o metrônomo ligado,
   a primeira pista é arredondada para compassos inteiros.
 - **Mixer > nome da peça:** afinação, sustentação, panorama, troca de som e importação de samples

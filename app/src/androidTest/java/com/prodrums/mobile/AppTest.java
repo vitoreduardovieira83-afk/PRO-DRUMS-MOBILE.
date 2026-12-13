@@ -235,6 +235,7 @@ public class AppTest {
             app.onActivity(a -> {
                 DrumView v = a.drumView();
                 for (int p = 0; p < Pads.COUNT; p++) {
+                    if (DrumView.hidden(p)) continue;
                     float[] c = v.center(p);
                     int inside = 0, own = 0;
                     for (int ix = -12; ix <= 12; ix++)
@@ -326,6 +327,35 @@ public class AppTest {
     @Test public void notasMidiVaoParaAsPecasCertas() {
         for (int slot = 0; slot < Pads.SLOTS.length; slot++)
             assertEquals(Pads.SLOTS[slot], slot, MidiMap.slotOf(MidiMap.NOTE_OF_SLOT[slot]));
+    }
+
+    @Test public void sinoEPedalForamRetiradosDaTela() {
+        app.onActivity(a -> {
+            DrumView v = a.drumView();
+            for (int x = 0; x < v.getWidth(); x += 8)
+                for (int y = 0; y < v.getHeight(); y += 8) {
+                    int p = v.padUnder(x, y);
+                    assertTrue("ainda responde: " + p, p != Pads.BELL && p != Pads.HH_PEDAL);
+                }
+        });
+    }
+
+    @Test public void cadaPecaRestanteSoaAoToque() {
+        for (int p = 0; p < Pads.COUNT; p++) {
+            if (DrumView.hidden(p)) continue;
+            final int pad = p;
+            silence();
+            app.onActivity(a -> {
+                float[] c = a.drumView().center(pad);
+                long t = SystemClock.uptimeMillis();
+                for (int action : new int[]{MotionEvent.ACTION_DOWN, MotionEvent.ACTION_UP}) {
+                    MotionEvent e = MotionEvent.obtain(t, t, action, c[0], c[1], 0);
+                    a.drumView().dispatchTouchEvent(e);
+                    e.recycle();
+                }
+            });
+            assertTrue("sem som: " + Pads.NAMES[p], peakAfter(200) > .01f);
+        }
     }
 
     @Test public void botoesAbremSemErro() {
