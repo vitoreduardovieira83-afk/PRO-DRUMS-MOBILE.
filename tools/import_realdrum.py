@@ -6,7 +6,7 @@ saida: app/src/main/assets/photokits/<id>/ (bg.webp, thumb.webp, pad_N.webp, pad
 O layout.txt tem uma linha por peca:
  arquivo|nome|slot|x|y|w|h|rot(graus)|ordem|volume|cx|cy|raio|tipo|bx0|by0|bx1|by1
 x,y,w,h sao fracoes da tela de projeto (2:1); cx,cy,raio descrevem o centro da pele
-(fracoes da imagem da peca); tipo: k = bumbo, d = outro; bx0..by1 = caixa que envolve a parte visivel da imagem.
+(fracoes da imagem da peca); tipo: k = pedal de bumbo, p = pedal, c = prato, d = tambor; bx0..by1 = caixa que envolve a parte visivel da imagem.
 """
 import math, os, subprocess, sys
 import xml.etree.ElementTree as ET
@@ -46,7 +46,8 @@ for p in root.findall("pad"):
     assert h[36:40] == b"data", f"cabecalho nao canonico em {wav}"
     rot = math.degrees(g("rotation"))  # o XML guarda em radianos
     bx0, bx1, by0, by1 = xs.min() / im.width, (xs.max() + 1) / im.width, ys.min() / im.height, (ys.max() + 1) / im.height
-    kind = "k" if p.find("type").text.startswith("kick") else "d"
+    # k = pedal de bumbo, p = outro pedal, c = prato (balança no pedestal), d = tambor
+    kind = "k" if p.find("type").text.startswith("kick") else "p" if n == 12 else "c" if n in (9, 11, 13, 14) else "d"
     lines.append((g("order"), f"pad_{n}|{NAMES[n]}|{SLOTS[n]}|{g('posX'):.5f}|{g('posY'):.5f}|{g('width'):.5f}|"
                               f"{g('height'):.5f}|{rot:.4f}|{g('order'):.0f}|{g('volume') / 90:.3f}|"
                               f"{cx:.4f}|{cy:.4f}|{radius:.4f}|{kind}|{bx0:.4f}|{by0:.4f}|{bx1:.4f}|{by1:.4f}"))

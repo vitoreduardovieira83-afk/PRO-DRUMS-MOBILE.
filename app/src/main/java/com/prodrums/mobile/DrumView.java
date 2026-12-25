@@ -42,6 +42,8 @@ public final class DrumView extends View {
     private Bitmap photoBg;
     private float ox, oy, dw, dh;
     private long[] photoHitAt = new long[0];
+    private float[] photoVel = new float[0];
+    private int[] photoHits = new int[0];
     private final Paint photoPaint = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
     private final Matrix photoM = new Matrix();
     private int kit, safeLeft, safeRight;
@@ -83,7 +85,11 @@ public final class DrumView extends View {
             photoBase = base;
         }
         for (PhotoKit.Pad p : photo) if (p.bmp == null) p.bmp = PhotoKit.decode(ctx, base + p.file + ".webp");
-        if (photoHitAt.length != photo.size()) photoHitAt = new long[photo.size()];
+        if (photoHitAt.length != photo.size()) {
+            photoHitAt = new long[photo.size()];
+            photoVel = new float[photo.size()];
+            photoHits = new int[photo.size()];
+        }
         dw = Math.min(usable(), getHeight() * PhotoKit.ASPECT);
         dh = dw / PhotoKit.ASPECT;
         ox = safeLeft + (usable() - dw) / 2;
@@ -151,7 +157,7 @@ public final class DrumView extends View {
     void flash(int slot) {
         if (photo != null) {
             for (int i = 0; i < photo.size(); i++)
-                if (photo.get(i).slot == slot) photoHitAt[i] = SystemClock.uptimeMillis();
+                if (photo.get(i).slot == slot) strike(i, .8f);
             postInvalidateOnAnimation();
             return;
         }
@@ -234,8 +240,24 @@ public final class DrumView extends View {
         else v = 1 - Math.max(0, Math.min(1, (d - plateau) / (1 - plateau))) * .85f;
         v = (float) Math.pow(v, 1f / cfg.get("sens", 1f));
         Engine.trigger(p.slot, v);
-        photoHitAt[i] = SystemClock.uptimeMillis();
+        strike(i, v);
         postInvalidateOnAnimation();
+    }
+
+    /** Movimento restante (0..1) de uma peça, para uma nova batida somar com o que ainda balança. */
+    private float residual(int i, long now) {
+        PhotoKit.Pad p = photo.get(i);
+        float t = (now - photoHitAt[i]) / 1000f;
+        return photoVel[i] * (float) Math.exp(-t / tau(p));
+    }
+
+    private static float tau(PhotoKit.Pad p) { return p.cymbal ? (p.slot == Pads.S_HHC ? .35f : .75f) : p.pedal ? .09f : .22f; }
+
+    private void strike(int i, float v) {
+        long now = SystemClock.uptimeMillis();
+        photoVel[i] = Math.min(1f, Math.max(v, residual(i, now) * .8f));
+        photoHitAt[i] = now;
+        photoHits[i]++;
     }
 
     private void drawPhoto(Canvas c) {
@@ -259,20 +281,42 @@ public final class DrumView extends View {
             PhotoKit.Pad p = photo.get(i);
             if (p.bmp == null) continue;
             float pw = p.w * dw, ph = p.h * dh, cx = ox + (p.x + p.w / 2) * dw, cy = oy + (p.y + p.h / 2) * dh;
-            float t = (now - photoHitAt[i]) / 220f;
-            float glow = t < 1 ? 1 - Math.max(0, t) : 0;
-            animating |= glow > 0;
+            float t = (now - photoHitAt[i]) / 1000f;
+            float env = photoVel[i] * (float) Math.exp(-t / tau(p));  // amplitude que ainda resta
+            boolean moving = env > .004f;
+            animating |= moving;
             c.save();
-            c.translate(cx, cy);
-            c.rotate(p.rot);
-            if (glow > 0) c.scale(1 - .03f * glow * glow, 1 - .03f * glow * glow);
-            rect.set(-pw / 2, -ph / 2, pw / 2, ph / 2);
-            if (glow > 0) {
-                int add = (int) (80 * glow);
-                photoPaint.setColorFilter(new LightingColorFilter(0xFFFFFFFF, Color.rgb(add, add, add)));
+            if (moving) {
+                float w = (float) (2 * Math.PI * t);
+                float side = (photoHits[i] & 1) == 0 ? 1 : -1;
+                if (p.cymbal) {
+                    // Prato no pedestal: inclina e balança, amortecendo; o eixo alterna a cada batida.
+                    float s1 = (float) Math.sin(w * 3.1f), s2 = (float) Math.sin(w * 2.3f + 1.1f);
+                    c.translate(cx, cy);
+                    c.rotate(p.rot + side * 4.5f * env * s1);
+                    c.scale(1 + .012f * env * s2, 1 - .05f * env * Math.abs(s1) - .02f * env * s2);
+                    c.translate(side * .004f * pw * env * s2, .008f * ph * env * s1);
+                } else if (p.pedal) {
+                    // Pedal: a base fica parada e o corpo afunda e volta.
+                    c.translate(cx, cy + ph / 2);
+                    c.rotate(p.rot);
+                    c.scale(1, 1 - .035f * env);
+                    c.translate(0, -ph / 2);
+                } else {
+                    // Tambor: a pele afunda, o conjunto estremece no suporte e volta com um repique.
+                    float press = (float) Math.cos(w * 7.5f);
+                    c.translate(cx, cy);
+                    c.rotate(p.rot + side * .9f * env * (float) Math.sin(w * 5.2f));
+                    float k = 1 - .04f * env * press;
+                    c.scale(k, k);
+                    c.translate(0, .006f * ph * env * press);
+                }
+            } else {
+                c.translate(cx, cy);
+                c.rotate(p.rot);
             }
+            rect.set(-pw / 2, -ph / 2, pw / 2, ph / 2);
             c.drawBitmap(p.bmp, null, rect, photoPaint);
-            photoPaint.setColorFilter(null);
             c.restore();
         }
         if (animating) postInvalidateOnAnimation();

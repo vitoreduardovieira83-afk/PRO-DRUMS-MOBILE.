@@ -16,7 +16,7 @@ final class PhotoKit {
         String file, name;
         int slot, order;
         float x, y, w, h, rot, vol, cx, cy, radius, bx0, by0, bx1, by1;
-        boolean kick;
+        boolean kick, cymbal, pedal;
         Bitmap bmp;
     }
 
@@ -48,6 +48,8 @@ final class PhotoKit {
                 p.vol = Float.parseFloat(f[9]);
                 p.cx = Float.parseFloat(f[10]); p.cy = Float.parseFloat(f[11]); p.radius = Float.parseFloat(f[12]);
                 p.kick = f[13].equals("k");
+                p.cymbal = f[13].equals("c");
+                p.pedal = f[13].equals("k") || f[13].equals("p");
                 p.bx0 = Float.parseFloat(f[14]); p.by0 = Float.parseFloat(f[15]);
                 p.bx1 = Float.parseFloat(f[16]); p.by1 = Float.parseFloat(f[17]);
                 list.add(p);
