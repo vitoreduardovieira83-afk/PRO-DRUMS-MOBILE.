@@ -1,0 +1,1316 @@
+# 2026-12-25T22:02:18.524793614Z:
+test_suite_meta_data {
+  scheduled_test_case_count: 25
+}
+test_status: PASSED
+test_result {
+  test_case {
+    test_class: "AppTest"
+    test_package: "com.prodrums.mobile"
+    test_method: "kitDeFotosToqueEmCadaPecaSoa"
+    start_time {
+      seconds: 1798235736
+      nanos: 824000000
+    }
+    end_time {
+      seconds: 1798235763
+      nanos: 583000000
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/PRO-DRUMS-MOBILE./PRO-DRUMS-MOBILE./app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/logcat-com.prodrums.mobile.AppTest-kitDeFotosToqueEmCadaPecaSoa.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/PRO-DRUMS-MOBILE./PRO-DRUMS-MOBILE./app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/PRO-DRUMS-MOBILE./PRO-DRUMS-MOBILE./app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/PRO-DRUMS-MOBILE./PRO-DRUMS-MOBILE./app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "AppTest"
+    test_package: "com.prodrums.mobile"
+    test_method: "fotografaCadaKit"
+    start_time {
+      seconds: 1798235763
+      nanos: 604000000
+    }
+    end_time {
+      seconds: 1798235833
+      nanos: 623000000
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/PRO-DRUMS-MOBILE./PRO-DRUMS-MOBILE./app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/logcat-com.prodrums.mobile.AppTest-fotografaCadaKit.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/PRO-DRUMS-MOBILE./PRO-DRUMS-MOBILE./app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/PRO-DRUMS-MOBILE./PRO-DRUMS-MOBILE./app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/PRO-DRUMS-MOBILE./PRO-DRUMS-MOBILE./app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "AppTest"
+    test_package: "com.prodrums.mobile"
+    test_method: "exportaMidi"
+    start_time {
+      seconds: 1798235833
+      nanos: 651000000
+    }
+    end_time {
+      seconds: 1798235836
+      nanos: 251000000
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/PRO-DRUMS-MOBILE./PRO-DRUMS-MOBILE./app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/logcat-com.prodrums.mobile.AppTest-exportaMidi.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/PRO-DRUMS-MOBILE./PRO-DRUMS-MOBILE./app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/PRO-DRUMS-MOBILE./PRO-DRUMS-MOBILE./app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/PRO-DRUMS-MOBILE./PRO-DRUMS-MOBILE./app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "AppTest"
+    test_package: "com.prodrums.mobile"
+    test_method: "kitDeFotosTemTodosOsArquivos"
+    start_time {
+      seconds: 1798235836
+      nanos: 254000000
+    }
+    end_time {
+      seconds: 1798235838
+      nanos: 825000000
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/PRO-DRUMS-MOBILE./PRO-DRUMS-MOBILE./app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/logcat-com.prodrums.mobile.AppTest-kitDeFotosTemTodosOsArquivos.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/PRO-DRUMS-MOBILE./PRO-DRUMS-MOBILE./app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/PRO-DRUMS-MOBILE./PRO-DRUMS-MOBILE./app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/PRO-DRUMS-MOBILE./PRO-DRUMS-MOBILE./app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "AppTest"
+    test_package: "com.prodrums.mobile"
+    test_method: "cadaPecaTemAreaDeToqueNaPaisagem"
+    start_time {
+      seconds: 1798235838
+      nanos: 830000000
+    }
+    end_time {
+      seconds: 1798235843
+      nanos: 994000000
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/PRO-DRUMS-MOBILE./PRO-DRUMS-MOBILE./app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/logcat-com.prodrums.mobile.AppTest-cadaPecaTemAreaDeToqueNaPaisagem.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/PRO-DRUMS-MOBILE./PRO-DRUMS-MOBILE./app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/PRO-DRUMS-MOBILE./PRO-DRUMS-MOBILE./app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/PRO-DRUMS-MOBILE./PRO-DRUMS-MOBILE./app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "AppTest"
+    test_package: "com.prodrums.mobile"
+    test_method: "cadaKitGuardaSuaPropriaMistura"
+    start_time {
+      seconds: 1798235843
+      nanos: 998000000
+    }
+    end_time {
+      seconds: 1798235846
+      nanos: 578000000
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/PRO-DRUMS-MOBILE./PRO-DRUMS-MOBILE./app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/logcat-com.prodrums.mobile.AppTest-cadaKitGuardaSuaPropriaMistura.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/PRO-DRUMS-MOBILE./PRO-DRUMS-MOBILE./app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/PRO-DRUMS-MOBILE./PRO-DRUMS-MOBILE./app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/PRO-DRUMS-MOBILE./PRO-DRUMS-MOBILE./app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "AppTest"
+    test_package: "com.prodrums.mobile"
+    test_method: "piseiroTemSinoEPedalExtras"
+    start_time {
+      seconds: 1798235846
+      nanos: 585000000
+    }
+    end_time {
+      seconds: 1798235850
+      nanos: 796000000
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/PRO-DRUMS-MOBILE./PRO-DRUMS-MOBILE./app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/logcat-com.prodrums.mobile.AppTest-piseiroTemSinoEPedalExtras.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/PRO-DRUMS-MOBILE./PRO-DRUMS-MOBILE./app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/PRO-DRUMS-MOBILE./PRO-DRUMS-MOBILE./app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/PRO-DRUMS-MOBILE./PRO-DRUMS-MOBILE./app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "AppTest"
+    test_package: "com.prodrums.mobile"
+    test_method: "importaSampleProprio"
+    start_time {
+      seconds: 1798235850
+      nanos: 799000000
+    }
+    end_time {
+      seconds: 1798235854
+      nanos: 41000000
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/PRO-DRUMS-MOBILE./PRO-DRUMS-MOBILE./app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/logcat-com.prodrums.mobile.AppTest-importaSampleProprio.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/PRO-DRUMS-MOBILE./PRO-DRUMS-MOBILE./app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/PRO-DRUMS-MOBILE./PRO-DRUMS-MOBILE./app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/PRO-DRUMS-MOBILE./PRO-DRUMS-MOBILE./app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "AppTest"
+    test_package: "com.prodrums.mobile"
+    test_method: "kitDeFotosCabeNaTelaEGuardaMistura"
+    start_time {
+      seconds: 1798235854
+      nanos: 44000000
+    }
+    end_time {
+      seconds: 1798235857
+      nanos: 734000000
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/PRO-DRUMS-MOBILE./PRO-DRUMS-MOBILE./app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/logcat-com.prodrums.mobile.AppTest-kitDeFotosCabeNaTelaEGuardaMistura.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/PRO-DRUMS-MOBILE./PRO-DRUMS-MOBILE./app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/PRO-DRUMS-MOBILE./PRO-DRUMS-MOBILE./app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/PRO-DRUMS-MOBILE./PRO-DRUMS-MOBILE./app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "AppTest"
+    test_package: "com.prodrums.mobile"
+    test_method: "todosOsKitsTemSomDiferente"
+    start_time {
+      seconds: 1798235857
+      nanos: 786000000
+    }
+    end_time {
+      seconds: 1798235860
+      nanos: 227000000
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/PRO-DRUMS-MOBILE./PRO-DRUMS-MOBILE./app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/logcat-com.prodrums.mobile.AppTest-todosOsKitsTemSomDiferente.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/PRO-DRUMS-MOBILE./PRO-DRUMS-MOBILE./app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/PRO-DRUMS-MOBILE./PRO-DRUMS-MOBILE./app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/PRO-DRUMS-MOBILE./PRO-DRUMS-MOBILE./app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "AppTest"
+    test_package: "com.prodrums.mobile"
+    test_method: "rajadaDeBatidasNaoDerruba"
+    start_time {
+      seconds: 1798235860
+      nanos: 258000000
+    }
+    end_time {
+      seconds: 1798235864
+      nanos: 70000000
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/PRO-DRUMS-MOBILE./PRO-DRUMS-MOBILE./app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/logcat-com.prodrums.mobile.AppTest-rajadaDeBatidasNaoDerruba.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/PRO-DRUMS-MOBILE./PRO-DRUMS-MOBILE./app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/PRO-DRUMS-MOBILE./PRO-DRUMS-MOBILE./app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/PRO-DRUMS-MOBILE./PRO-DRUMS-MOBILE./app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "AppTest"
+    test_package: "com.prodrums.mobile"
+    test_method: "sinoEPedalForamRetiradosDaTela"
+    start_time {
+      seconds: 1798235864
+      nanos: 72000000
+    }
+    end_time {
+      seconds: 1798235866
+      nanos: 672000000
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/PRO-DRUMS-MOBILE./PRO-DRUMS-MOBILE./app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/logcat-com.prodrums.mobile.AppTest-sinoEPedalForamRetiradosDaTela.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/PRO-DRUMS-MOBILE./PRO-DRUMS-MOBILE./app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/PRO-DRUMS-MOBILE./PRO-DRUMS-MOBILE./app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/PRO-DRUMS-MOBILE./PRO-DRUMS-MOBILE./app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "AppTest"
+    test_package: "com.prodrums.mobile"
+    test_method: "botoesAbremSemErro"
+    start_time {
+      seconds: 1798235866
+      nanos: 675000000
+    }
+    end_time {
+      seconds: 1798235874
+      nanos: 960000000
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/PRO-DRUMS-MOBILE./PRO-DRUMS-MOBILE./app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/logcat-com.prodrums.mobile.AppTest-botoesAbremSemErro.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/PRO-DRUMS-MOBILE./PRO-DRUMS-MOBILE./app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/PRO-DRUMS-MOBILE./PRO-DRUMS-MOBILE./app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/PRO-DRUMS-MOBILE./PRO-DRUMS-MOBILE./app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "AppTest"
+    test_package: "com.prodrums.mobile"
+    test_method: "multitouchTocaQuatroPecasJuntas"
+    start_time {
+      seconds: 1798235874
+      nanos: 962000000
+    }
+    end_time {
+      seconds: 1798235878
+      nanos: 238000000
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/PRO-DRUMS-MOBILE./PRO-DRUMS-MOBILE./app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/logcat-com.prodrums.mobile.AppTest-multitouchTocaQuatroPecasJuntas.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/PRO-DRUMS-MOBILE./PRO-DRUMS-MOBILE./app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/PRO-DRUMS-MOBILE./PRO-DRUMS-MOBILE./app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/PRO-DRUMS-MOBILE./PRO-DRUMS-MOBILE./app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "AppTest"
+    test_package: "com.prodrums.mobile"
+    test_method: "cadaPecaRestanteSoaAoToque"
+    start_time {
+      seconds: 1798235878
+      nanos: 247000000
+    }
+    end_time {
+      seconds: 1798235885
+      nanos: 925000000
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/PRO-DRUMS-MOBILE./PRO-DRUMS-MOBILE./app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/logcat-com.prodrums.mobile.AppTest-cadaPecaRestanteSoaAoToque.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/PRO-DRUMS-MOBILE./PRO-DRUMS-MOBILE./app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/PRO-DRUMS-MOBILE./PRO-DRUMS-MOBILE./app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/PRO-DRUMS-MOBILE./PRO-DRUMS-MOBILE./app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "AppTest"
+    test_package: "com.prodrums.mobile"
+    test_method: "mostraATelaDeAbertura"
+    start_time {
+      seconds: 1798235885
+      nanos: 956000000
+    }
+    end_time {
+      seconds: 1798235889
+      nanos: 150000000
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/PRO-DRUMS-MOBILE./PRO-DRUMS-MOBILE./app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/logcat-com.prodrums.mobile.AppTest-mostraATelaDeAbertura.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/PRO-DRUMS-MOBILE./PRO-DRUMS-MOBILE./app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/PRO-DRUMS-MOBILE./PRO-DRUMS-MOBILE./app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/PRO-DRUMS-MOBILE./PRO-DRUMS-MOBILE./app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "AppTest"
+    test_package: "com.prodrums.mobile"
+    test_method: "gravaEReproduz"
+    start_time {
+      seconds: 1798235889
+      nanos: 154000000
+    }
+    end_time {
+      seconds: 1798235894
+      nanos: 279000000
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/PRO-DRUMS-MOBILE./PRO-DRUMS-MOBILE./app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/logcat-com.prodrums.mobile.AppTest-gravaEReproduz.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/PRO-DRUMS-MOBILE./PRO-DRUMS-MOBILE./app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/PRO-DRUMS-MOBILE./PRO-DRUMS-MOBILE./app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/PRO-DRUMS-MOBILE./PRO-DRUMS-MOBILE./app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "AppTest"
+    test_package: "com.prodrums.mobile"
+    test_method: "botoesVisiveisEPecasInteirasNaPaisagem"
+    start_time {
+      seconds: 1798235894
+      nanos: 281000000
+    }
+    end_time {
+      seconds: 1798235899
+      nanos: 259000000
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/PRO-DRUMS-MOBILE./PRO-DRUMS-MOBILE./app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/logcat-com.prodrums.mobile.AppTest-botoesVisiveisEPecasInteirasNaPaisagem.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/PRO-DRUMS-MOBILE./PRO-DRUMS-MOBILE./app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/PRO-DRUMS-MOBILE./PRO-DRUMS-MOBILE./app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/PRO-DRUMS-MOBILE./PRO-DRUMS-MOBILE./app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "AppTest"
+    test_package: "com.prodrums.mobile"
+    test_method: "abreEmPaisagemOcupandoALargura"
+    start_time {
+      seconds: 1798235899
+      nanos: 262000000
+    }
+    end_time {
+      seconds: 1798235901
+      nanos: 790000000
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/PRO-DRUMS-MOBILE./PRO-DRUMS-MOBILE./app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/logcat-com.prodrums.mobile.AppTest-abreEmPaisagemOcupandoALargura.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/PRO-DRUMS-MOBILE./PRO-DRUMS-MOBILE./app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/PRO-DRUMS-MOBILE./PRO-DRUMS-MOBILE./app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/PRO-DRUMS-MOBILE./PRO-DRUMS-MOBILE./app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "AppTest"
+    test_package: "com.prodrums.mobile"
+    test_method: "todosOsKitsSoamEmTodasAsPecas"
+    start_time {
+      seconds: 1798235901
+      nanos: 795000000
+    }
+    end_time {
+      seconds: 1798236121
+      nanos: 426000000
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/PRO-DRUMS-MOBILE./PRO-DRUMS-MOBILE./app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/logcat-com.prodrums.mobile.AppTest-todosOsKitsSoamEmTodasAsPecas.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/PRO-DRUMS-MOBILE./PRO-DRUMS-MOBILE./app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/PRO-DRUMS-MOBILE./PRO-DRUMS-MOBILE./app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/PRO-DRUMS-MOBILE./PRO-DRUMS-MOBILE./app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "AppTest"
+    test_package: "com.prodrums.mobile"
+    test_method: "todasAsImagensDosKitsExistem"
+    start_time {
+      seconds: 1798236121
+      nanos: 428000000
+    }
+    end_time {
+      seconds: 1798236124
+      nanos: 348000000
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/PRO-DRUMS-MOBILE./PRO-DRUMS-MOBILE./app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/logcat-com.prodrums.mobile.AppTest-todasAsImagensDosKitsExistem.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/PRO-DRUMS-MOBILE./PRO-DRUMS-MOBILE./app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/PRO-DRUMS-MOBILE./PRO-DRUMS-MOBILE./app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/PRO-DRUMS-MOBILE./PRO-DRUMS-MOBILE./app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "AppTest"
+    test_package: "com.prodrums.mobile"
+    test_method: "posicaoEAjustesSaoSalvos"
+    start_time {
+      seconds: 1798236124
+      nanos: 350000000
+    }
+    end_time {
+      seconds: 1798236127
+      nanos: 136000000
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/PRO-DRUMS-MOBILE./PRO-DRUMS-MOBILE./app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/logcat-com.prodrums.mobile.AppTest-posicaoEAjustesSaoSalvos.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/PRO-DRUMS-MOBILE./PRO-DRUMS-MOBILE./app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/PRO-DRUMS-MOBILE./PRO-DRUMS-MOBILE./app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/PRO-DRUMS-MOBILE./PRO-DRUMS-MOBILE./app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "AppTest"
+    test_package: "com.prodrums.mobile"
+    test_method: "notasMidiVaoParaAsPecasCertas"
+    start_time {
+      seconds: 1798236127
+      nanos: 188000000
+    }
+    end_time {
+      seconds: 1798236129
+      nanos: 535000000
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/PRO-DRUMS-MOBILE./PRO-DRUMS-MOBILE./app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/logcat-com.prodrums.mobile.AppTest-notasMidiVaoParaAsPecasCertas.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/PRO-DRUMS-MOBILE./PRO-DRUMS-MOBILE./app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/PRO-DRUMS-MOBILE./PRO-DRUMS-MOBILE./app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/PRO-DRUMS-MOBILE./PRO-DRUMS-MOBILE./app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "AppTest"
+    test_package: "com.prodrums.mobile"
+    test_method: "metronomoSoa"
+    start_time {
+      seconds: 1798236129
+      nanos: 540000000
+    }
+    end_time {
+      seconds: 1798236133
+      nanos: 193000000
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/PRO-DRUMS-MOBILE./PRO-DRUMS-MOBILE./app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/logcat-com.prodrums.mobile.AppTest-metronomoSoa.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/PRO-DRUMS-MOBILE./PRO-DRUMS-MOBILE./app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/PRO-DRUMS-MOBILE./PRO-DRUMS-MOBILE./app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/PRO-DRUMS-MOBILE./PRO-DRUMS-MOBILE./app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "AppTest"
+    test_package: "com.prodrums.mobile"
+    test_method: "intensidadeMudaOVolume"
+    start_time {
+      seconds: 1798236133
+      nanos: 195000000
+    }
+    end_time {
+      seconds: 1798236137
+      nanos: 33000000
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/PRO-DRUMS-MOBILE./PRO-DRUMS-MOBILE./app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/logcat-com.prodrums.mobile.AppTest-intensidadeMudaOVolume.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/PRO-DRUMS-MOBILE./PRO-DRUMS-MOBILE./app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/PRO-DRUMS-MOBILE./PRO-DRUMS-MOBILE./app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/PRO-DRUMS-MOBILE./PRO-DRUMS-MOBILE./app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfo"
+    }
+  }
+}
+output_artifact {
+  label {
+    label: "test-results.log"
+    namespace: "com.google.testing.platform.runtime.android.driver.AndroidInstrumentationDriver"
+  }
+  source_path {
+    path: "/home/runner/work/PRO-DRUMS-MOBILE./PRO-DRUMS-MOBILE./app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/testlog/test-results.log"
+  }
+  type: TEST_DATA
+  mime_type: "text/plain"
+}
