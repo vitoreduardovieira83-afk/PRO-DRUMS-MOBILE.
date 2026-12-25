@@ -77,19 +77,20 @@ def env(d, rough, rim):
     az = np.arctan2(d[:, 0], -d[:, 1]); el = np.arcsin(np.clip(d[:, 2], -1, 1))
     s = .03 + rough * .9
     z = d[:, 2]
-    base = np.where((z > 0)[:, None], mixc(rgb(0x707686), rgb(0xA6AEC2), np.clip(z, 0, 1) ** .6),
-                    mixc(rgb(0x5A5E6A), rgb(0x34373F), np.clip(-z * 2.5, 0, 1)))
+    base = np.where((z > 0)[:, None], mixc(rgb(0x0F1118), rgb(0x3C455C), np.clip(z, 0, 1) ** .6),
+                    mixc(rgb(0x15161C), rgb(0x07080B), np.clip(-z * 2.5, 0, 1)))
     c = base
-    c = c + softbox(az, el, math.radians(-38), math.radians(48), .36, .26, s)[:, None] * rgb(0xFFF3E2, 3.0)
-    c = c + softbox(az, el, math.radians(62), math.radians(26), .10, .60, s)[:, None] * rgb(0xE6F0FF, 3.2)
-    c = c + softbox(az, el, math.radians(-96), math.radians(12), .07, .50, s)[:, None] * rgb(0xFFFFFF, 2.0)
-    c = c + softbox(az, el, 0, math.radians(82), 3.2, .25, s)[:, None] * rgb(0xDDE6FF, 1.1)
-    c = c + softbox(az, el, math.radians(180), math.radians(26), .55, .30, s)[:, None] * (rim * 3.4)
+    c = c + softbox(az, el, math.radians(-38), math.radians(48), .30, .22, s)[:, None] * rgb(0xFFC890, 3.6)
+    c = c + softbox(az, el, math.radians(62), math.radians(26), .10, .60, s)[:, None] * rgb(0x6FA8FF, 4.2)
+    c = c + softbox(az, el, math.radians(-96), math.radians(12), .07, .50, s)[:, None] * (rim * 2.6 + .3)
+    c = c + softbox(az, el, 0, math.radians(82), 3.2, .25, s)[:, None] * rgb(0xB8C8FF, .8)
+    c = c + softbox(az, el, math.radians(180), math.radians(26), .55, .30, s)[:, None] * (rim * 3.6)
     c = c + softbox(az, el, math.radians(130), math.radians(8), .16, .18, s)[:, None] * (rim * 2.0)
     return c
 
 KEY = norm(np.array([-.55, -.35, .76], F32))
 FILL = norm(np.array([.7, -.3, .5], F32))
+FILL2 = norm(np.array([-.9, .1, .3], F32))
 
 def shade(n, view, alb, metal, rough, rim, ao=1.0, clear=0.0, f0=.045, emit=0):
     """modelo PBR simplificado. alb (n,3)."""
@@ -98,8 +99,8 @@ def shade(n, view, alb, metal, rough, rim, ao=1.0, clear=0.0, f0=.045, emit=0):
     e = env(r, rough, rim)
     fres = f0 + (1 - f0) * (1 - ndv) ** 5
     kd = (((n * KEY).sum(-1) * .5 + .5) ** 2)[:, None] * rgb(0xFFEBD4, .72)
-    kf = np.clip((n * FILL).sum(-1), 0, 1)[:, None] * rgb(0xBBD0FF, .38)
-    amb = (.20 + .12 * np.clip(n[:, 2:3], 0, 1)) * rgb(0xB8C2DA)
+    kf = np.clip((n * FILL).sum(-1), 0, 1)[:, None] * rgb(0x6F9BFF, .75)
+    amb = (.19 + .10 * np.clip(n[:, 2:3], 0, 1)) * rgb(0xB8C2DA)
     diff = alb * (kd + kf + amb) * ao[:, None] * (1 - metal)[:, None]
     spec_col = alb * metal[:, None] + (1 - metal[:, None])
     spec = e * spec_col * (fres * (1 - metal) + metal)[:, None] * (1 + 0 * clear)

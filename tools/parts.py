@@ -255,6 +255,12 @@ def drum(spec, kind, N=512, SS=2, seed=5):
         alb[pi_] = mixc(alb[pi_], ink, mk)
         # sombra do aro na pele
         ao[pi_] = .55 + .45 * smooth(.885, .70, r[pi_]) ** 0.5
+        if spec["head"] in ("coated", "calf"):
+            wear = smooth(.55, .05, r[pi_]) * (.4 + .6 * fbm(x[pi_] * 8, y[pi_] * 8, seed, 3))
+            alb[pi_] = alb[pi_] * (1 - .30 * wear)[:, None]
+            fleck = (vn(x[pi_] * 150, y[pi_] * 150, seed + 4) > .76) * smooth(.55, .1, r[pi_]) * .30
+            alb[pi_] = alb[pi_] * (1 - fleck)[:, None]
+            alb[pi_] = alb[pi_] * (.82 + .30 * smooth(1.0, 0.0, np.hypot(x[pi_] - .25, y[pi_] + .2)))[:, None]
     # normais do aro mais "granuladas" / tonalidade geral
     rim = rgb(spec["accent"])
     col = np.zeros((ctx.M * ctx.M, 3), F32)
@@ -369,6 +375,14 @@ def cymbal(spec, kind, N=512, SS=2, seed=9, tilt=0.0):
     rim = rgb(spec["accent"])
     col = np.zeros((ctx.M * ctx.M, 3), F32)
     col[h] = shade(nrm, ctx.view, alb, metal, rough, rim, ao)
+    # reflexo em leque (anisotropia dos sulcos do torno): faixas que giram com a luz
+    Tn = np.stack([-y / np.maximum(r, 1e-5), x / np.maximum(r, 1e-5), np.zeros(k, F32)], -1)
+    def kk(L, pw):
+        tl = (Tn * L).sum(-1); tv = (Tn * ctx.view).sum(-1)
+        return np.clip(np.sqrt(np.clip(1 - tl ** 2, 0, 1)) * np.sqrt(np.clip(1 - tv ** 2, 0, 1)) - tl * tv, 0, 1) ** pw
+    fan = (kk(KEY, 36)[:, None] * rgb(0xFFD9A8, .8) + kk(FILL, 36)[:, None] * rgb(0x7FB0FF, 1.0)
+           + kk(FILL2, 44)[:, None] * rim * .9) * (metal * smooth(.22, .34, r) * (1 - .6 * pat))[:, None]
+    col[h] = col[h] + fan
     img = to_image(ctx, hit, col)
     if tilt:
         img = img.rotate(tilt, Image.BICUBIC, center=(N / 2, N / 2))
