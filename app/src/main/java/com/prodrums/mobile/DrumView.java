@@ -37,6 +37,13 @@ public final class DrumView extends View {
     private final Bitmap[] art = new Bitmap[Pads.COUNT];
     private final RectF rect = new RectF();
     private Bitmap scenery;
+    // Kit de fotos reais: fundo e peças desenhados sobre uma tela de projeto 2:1, centralizada.
+    private java.util.List<PhotoKit.Pad> photo;
+    private Bitmap photoBg;
+    private float ox, oy, dw, dh;
+    private long[] photoHitAt = new long[0];
+    private final Paint photoPaint = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
+    private final Matrix photoM = new Matrix();
     private int kit, safeLeft, safeRight;
     private int dragPointer = -1;
     boolean editing;
@@ -67,8 +74,29 @@ public final class DrumView extends View {
         return w > h ? Math.min(h, w / 2.35f) : Math.min(w, h / 1.75f);
     }
 
+    private void layoutPhoto() {
+        photo = PhotoKit.pads(kit);
+        Context ctx = getContext();
+        String base = "photokits/" + PhotoKit.id(kit) + "/";
+        if (photoBg == null || !base.equals(photoBase)) {
+            photoBg = PhotoKit.decode(ctx, base + "bg.webp");
+            photoBase = base;
+        }
+        for (PhotoKit.Pad p : photo) if (p.bmp == null) p.bmp = PhotoKit.decode(ctx, base + p.file + ".webp");
+        if (photoHitAt.length != photo.size()) photoHitAt = new long[photo.size()];
+        dw = Math.min(usable(), getHeight() * PhotoKit.ASPECT);
+        dh = dw / PhotoKit.ASPECT;
+        ox = safeLeft + (usable() - dw) / 2;
+        oy = (getHeight() - dh) / 2;
+        invalidate();
+    }
+
+    private String photoBase;
+
     void relayout() {
         if (getWidth() == 0) return;
+        if (Kits.isPhoto(kit)) { layoutPhoto(); return; }
+        photo = null;
         ORDER = Kits.hasExtras(kit) ? EXTRA_ORDER : BASE_ORDER;
         float[][] def = getWidth() > getHeight() ? LANDSCAPE : PORTRAIT;
         if (Kits.hasExtras(kit) && getWidth() > getHeight()) {
@@ -121,6 +149,12 @@ public final class DrumView extends View {
     }
 
     void flash(int slot) {
+        if (photo != null) {
+            for (int i = 0; i < photo.size(); i++)
+                if (photo.get(i).slot == slot) photoHitAt[i] = SystemClock.uptimeMillis();
+            postInvalidateOnAnimation();
+            return;
+        }
         int pad = Pads.padOfSlot(slot);
         // MIDI pode tocar sons sem peça na tela: acende a peça correspondente.
         if (!Kits.hasExtras(kit)) {
@@ -131,10 +165,121 @@ public final class DrumView extends View {
         postInvalidateOnAnimation();
     }
 
-    float[] center(int pad) { return new float[]{pos[pad][0], pos[pad][1], pos[pad][2]}; }
+    float[] center(int pad) {
+        if (photo != null) {
+            PhotoKit.Pad p = photo.get(pad);
+            float pw = p.w * dw, ph = p.h * dh, cx = ox + (p.x + p.w / 2) * dw, cy = oy + (p.y + p.h / 2) * dh;
+            double a = Math.toRadians(p.rot), hx = (p.cx - .5f) * pw, hy = (p.cy - .5f) * ph;
+            return new float[]{(float) (cx + hx * Math.cos(a) - hy * Math.sin(a)),
+                    (float) (cy + hx * Math.sin(a) + hy * Math.cos(a)), p.radius * pw};
+        } return new float[]{pos[pad][0], pos[pad][1], pos[pad][2]}; }
 
     // ---------------------------------------------------------------- toque
+    /** Coordenadas do toque dentro da imagem da peça (0..1), ou null se estiver fora do quadro. */
+    private float[] local(PhotoKit.Pad p, float x, float y) {
+        float pw = p.w * dw, ph = p.h * dh, cx = ox + (p.x + p.w / 2) * dw, cy = oy + (p.y + p.h / 2) * dh;
+        double a = Math.toRadians(p.rot), cs = Math.cos(a), sn = Math.sin(a);
+        float dx = x - cx, dy = y - cy;
+        float lx = (float) (dx * cs + dy * sn), ly = (float) (-dx * sn + dy * cs);
+        return new float[]{lx / pw + .5f, ly / ph + .5f, lx, ly};
+    }
+
+    private boolean opaque(PhotoKit.Pad p, float u, float v) {
+        if (p.bmp == null || u < 0 || v < 0 || u >= 1 || v >= 1) return false;
+        int bw = p.bmp.getWidth(), bh = p.bmp.getHeight(), r = Math.max(2, bw / 60);
+        int px = (int) (u * bw), py = (int) (v * bh);
+        int[][] at = {{0, 0}, {r, 0}, {-r, 0}, {0, r}, {0, -r}};  // margem: dedo é maior que um pixel
+        for (int[] o : at) {
+            int qx = px + o[0], qy = py + o[1];
+            if (qx >= 0 && qy >= 0 && qx < bw && qy < bh && (p.bmp.getPixel(qx, qy) >>> 24) > 40) return true;
+        }
+        return false;
+    }
+
+    /** Peça sob o dedo: a de cima que tem imagem ali; senão o pedal do bumbo pelo quadro; senão a mais próxima. */
+    private int photoAt(float x, float y) {
+        for (int i = photo.size() - 1; i >= 0; i--) {
+            float[] l = local(photo.get(i), x, y);
+            if (opaque(photo.get(i), l[0], l[1])) return i;
+        }
+        for (int i = photo.size() - 1; i >= 0; i--) {
+            PhotoKit.Pad p = photo.get(i);
+            float[] l = local(p, x, y);
+            if (p.kick && l[0] >= p.bx0 && l[0] <= p.bx1 && l[1] >= p.by0 && l[1] <= p.by1) return i;
+        }
+        int best = -1;
+        float bestD = .75f;
+        for (int i = 0; i < photo.size(); i++) {
+            PhotoKit.Pad p = photo.get(i);
+            float[] l = local(p, x, y);
+            float d = (float) Math.hypot(l[2] / (p.w * dw), l[3] / (p.h * dh)) / .5f;
+            if (d < bestD) { bestD = d; best = i; }
+        }
+        return best;
+    }
+
+    private void photoHit(MotionEvent e, int index) {
+        float x = e.getX(index), y = e.getY(index);
+        int i = photoAt(x, y);
+        if (i < 0) return;
+        PhotoKit.Pad p = photo.get(i);
+        float[] l = local(p, x, y);
+        float pw = p.w * dw, ph = p.h * dh;
+        float d = (float) Math.hypot(l[2] - (p.cx - .5f) * pw, l[3] - (p.cy - .5f) * ph) / Math.max(1, p.radius * pw);
+        float plateau = p.kick ? .5f : .25f;
+        int mode = cfg.getInt("velMode", 0);
+        float v;
+        if (mode == 1) v = cfg.get("fixedVel", .85f);
+        else if (mode == 2) v = Math.min(1, e.getSize(index) * cfg.get("sizeGain", 5f));
+        else v = 1 - Math.max(0, Math.min(1, (d - plateau) / (1 - plateau))) * .85f;
+        v = (float) Math.pow(v, 1f / cfg.get("sens", 1f));
+        Engine.trigger(p.slot, v);
+        photoHitAt[i] = SystemClock.uptimeMillis();
+        postInvalidateOnAnimation();
+    }
+
+    private void drawPhoto(Canvas c) {
+        if (photoBg != null) {
+            int bw = photoBg.getWidth(), bh = photoBg.getHeight();
+            float cover = Math.max(getWidth() / (float) bw, getHeight() / (float) bh);
+            rect.set((getWidth() - bw * cover) / 2, (getHeight() - bh * cover) / 2,
+                    (getWidth() + bw * cover) / 2, (getHeight() + bh * cover) / 2);
+            c.drawBitmap(photoBg, null, rect, photoPaint);
+            if (dw < getWidth() - 1 || dh < getHeight() - 1) {  // sobra nas laterais: escurece e põe o quadro certo por cima
+                c.drawColor(0xB0000000);
+                rect.set(ox, oy, ox + dw, oy + dh);
+                c.drawBitmap(photoBg, null, rect, photoPaint);
+            }
+        } else {
+            c.drawColor(0xFF101010);
+        }
+        long now = SystemClock.uptimeMillis();
+        boolean animating = false;
+        for (int i = 0; i < photo.size(); i++) {
+            PhotoKit.Pad p = photo.get(i);
+            if (p.bmp == null) continue;
+            float pw = p.w * dw, ph = p.h * dh, cx = ox + (p.x + p.w / 2) * dw, cy = oy + (p.y + p.h / 2) * dh;
+            float t = (now - photoHitAt[i]) / 220f;
+            float glow = t < 1 ? 1 - Math.max(0, t) : 0;
+            animating |= glow > 0;
+            c.save();
+            c.translate(cx, cy);
+            c.rotate(p.rot);
+            if (glow > 0) c.scale(1 - .03f * glow * glow, 1 - .03f * glow * glow);
+            rect.set(-pw / 2, -ph / 2, pw / 2, ph / 2);
+            if (glow > 0) {
+                int add = (int) (80 * glow);
+                photoPaint.setColorFilter(new LightingColorFilter(0xFFFFFFFF, Color.rgb(add, add, add)));
+            }
+            c.drawBitmap(p.bmp, null, rect, photoPaint);
+            photoPaint.setColorFilter(null);
+            c.restore();
+        }
+        if (animating) postInvalidateOnAnimation();
+    }
+
     private int padAt(float x, float y) {
+        if (photo != null) return photoAt(x, y);
         // Primeiro a peça visível sob o dedo; fora de todas, a mais próxima.
         for (int k = ORDER.length - 1; k >= 0; k--) {
             int i = ORDER[k];
@@ -152,6 +297,7 @@ public final class DrumView extends View {
     int padUnder(float x, float y) { return padAt(x, y); }
 
     private void hit(MotionEvent e, int index) {
+        if (photo != null) { photoHit(e, index); return; }
         float x = e.getX(index), y = e.getY(index);
         int pad = padAt(x, y);
         if (pad < 0) return;
@@ -198,6 +344,7 @@ public final class DrumView extends View {
     }
 
     private boolean edit(MotionEvent e, int action, int i) {
+        if (photo != null) return true;  // o layout do kit de fotos é fixo
         if (action == MotionEvent.ACTION_DOWN) {
             selected = padAt(e.getX(i), e.getY(i));
             dragPointer = e.getPointerId(i);
@@ -218,6 +365,7 @@ public final class DrumView extends View {
 
     // ---------------------------------------------------------------- desenho
     @Override protected void onDraw(Canvas c) {
+        if (photo != null) { drawPhoto(c); return; }
         if (scenery == null) return;
         Look look = Look.ALL[kit];
         c.drawBitmap(scenery, 0, 0, null);

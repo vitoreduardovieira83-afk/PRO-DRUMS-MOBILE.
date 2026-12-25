@@ -75,11 +75,17 @@ public class AppTest {
             Log.i("PDTEST", Kits.ALL[k].name + ": carregado em " + (SystemClock.elapsedRealtime() - t0) + " ms");
             SystemClock.sleep(200);
             for (int slot = 0; slot < Pads.SLOTS.length; slot++) {
+                if (Kits.isPhoto(k) && !usesSlot(k, slot)) continue;  // o kit de fotos não usa todos os slots
                 silence();
                 Engine.trigger(slot, .9f);
                 assertTrue(Kits.ALL[k].name + " sem som em " + Pads.SLOTS[slot], peakAfter(200) > .01f);
             }
         }
+    }
+
+    private static boolean usesSlot(int kit, int slot) {
+        for (PhotoKit.Pad p : PhotoKit.pads(kit)) if (p.slot == slot) return true;
+        return false;
     }
 
     @Test public void intensidadeMudaOVolume() {
@@ -393,9 +399,11 @@ public class AppTest {
     }
 
     @Test public void todasAsImagensDosKitsExistem() throws Exception {
-        for (Look look : Look.ALL)
+        for (Look look : Look.ALL) {
+            if (look.photo) continue;
             for (String piece : new String[]{"kick", "snare", "tom", "floor", "hat", "crash", "crash2", "ride"})
                 ctx.getAssets().open("art/" + look.id + "/" + piece + ".webp").close();
+        }
     }
 
     @Test public void piseiroTemSinoEPedalExtras() {
@@ -424,5 +432,77 @@ public class AppTest {
             });
             assertTrue("sem som: " + Pads.NAMES[pad], peakAfter(200) > .01f);
         }
+    }
+
+    private int photoKitIndex() {
+        for (int i = 0; i < Look.ALL.length; i++) if (Look.ALL[i].photo) return i;
+        return -1;
+    }
+
+    private void openPhotoKit() {
+        final int kit = photoKitIndex();
+        assertTrue(kit >= 0);
+        app.onActivity(a -> a.selectKit(kit));
+        SystemClock.sleep(500);
+        boolean[] loading = {true};
+        for (int i = 0; i < 300 && loading[0]; i++) {
+            SystemClock.sleep(100);
+            app.onActivity(a -> loading[0] = a.isLoading());
+        }
+        SystemClock.sleep(500);
+    }
+
+    @Test public void kitDeFotosTemTodosOsArquivos() throws Exception {
+        int kit = photoKitIndex();
+        java.util.List<PhotoKit.Pad> pads = PhotoKit.pads(kit);
+        assertEquals(14, pads.size());
+        java.util.HashSet<Integer> slots = new java.util.HashSet<>();
+        for (PhotoKit.Pad p : pads) {
+            assertTrue("slot repetido " + p.name, slots.add(p.slot));
+            ctx.getAssets().open("photokits/" + PhotoKit.id(kit) + "/" + p.file + ".webp").close();
+            ctx.getAssets().open("photokits/" + PhotoKit.id(kit) + "/" + p.file + ".wav").close();
+        }
+        ctx.getAssets().open("photokits/" + PhotoKit.id(kit) + "/bg.webp").close();
+    }
+
+    @Test public void kitDeFotosToqueEmCadaPecaSoa() {
+        openPhotoKit();
+        final int kit = photoKitIndex();
+        int n = PhotoKit.pads(kit).size();
+        for (int i = 0; i < n; i++) {
+            final int pad = i;
+            silence();
+            int[] hit = {-2};
+            app.onActivity(a -> {
+                float[] c = a.drumView().center(pad);
+                hit[0] = a.drumView().padUnder(c[0], c[1]);
+                long t = SystemClock.uptimeMillis();
+                for (int action : new int[]{MotionEvent.ACTION_DOWN, MotionEvent.ACTION_UP}) {
+                    MotionEvent e = MotionEvent.obtain(t, t, action, c[0], c[1], 0);
+                    a.drumView().dispatchTouchEvent(e);
+                    e.recycle();
+                }
+            });
+            assertTrue("sem som: " + Kits.padName(kit, pad), peakAfter(250) > .01f);
+            assertTrue("toque fora da peça: " + Kits.padName(kit, pad) + " -> " + hit[0], hit[0] >= 0);
+        }
+    }
+
+    @Test public void kitDeFotosCabeNaTelaEGuardaMistura() {
+        openPhotoKit();
+        final int kit = photoKitIndex();
+        Config cfg = new Config(ctx);
+        cfg.resetKit(kit);
+        assertEquals(PhotoKit.pads(kit).get(0).vol, cfg.vol(kit, 0), 0f);
+        cfg.put(Config.k("vol", kit, 5), .2f);
+        assertEquals(.2f, cfg.vol(kit, 5), 0f);
+        cfg.resetKit(kit);
+        app.onActivity(a -> {
+            DrumView v = a.drumView();
+            for (int i = 0; i < PhotoKit.pads(kit).size(); i++) {
+                float[] c = v.center(i);
+                assertTrue("fora da tela: " + i, c[0] > 0 && c[1] > 0 && c[0] < v.getWidth() && c[1] < v.getHeight());
+            }
+        });
     }
 }

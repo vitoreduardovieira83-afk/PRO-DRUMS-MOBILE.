@@ -78,12 +78,20 @@ final class Kits {
         k("Cinema", "modern", "sn22", "rock", "rock", null, "jazz", -4f, -4f, -5f, -2f, 1f, 6, 0, .15f),
         k("Worship", "studio", "sn14p", "rock", "studio", "jazz", "studio", -1f, -1f, 0, -1f, 1f, 3, -1, 0),
         k("Piseiro", "modern", "sn10", "rock", "studio", "modern", "studio", 1f, 3f, 2f, 2f, .4f, 3, 4, .1f),
+        k("Forró Vumbora", "photo", null, null, null, null, null, 0, 0, 0, 0, 1f, 0, 0, 0),
     };
 
     /** O Piseiro mostra duas peças extras na tela: sino e pedal de chimbal. */
     static boolean hasExtras(int kit) { return Look.ALL[kit].id.equals("piseiro"); }
 
+    /** Kit de fotos reais: peças, imagens e sons vêm de assets/photokits. */
+    static boolean isPhoto(int kit) { return Look.ALL[kit].photo; }
+
     static String padName(int kit, int pad) {
+        if (isPhoto(kit)) {
+            java.util.List<PhotoKit.Pad> l = PhotoKit.pads(kit);
+            return pad < l.size() ? l.get(pad).name : "Peça " + (pad + 1);
+        }
         if (hasExtras(kit)) {
             if (pad == Pads.BELL) return "Sino";
             if (pad == Pads.HH_PEDAL) return "Pedal HH";
@@ -107,6 +115,7 @@ final class Kits {
 
     /** Carrega o kit na memória. Chamar sempre do mesmo thread de fundo. */
     static void load(Context ctx, int kit, Config cfg) throws IOException {
+        if (isPhoto(kit)) { loadPhoto(ctx, kit); return; }
         Engine.beginBank();
         for (int slot = 0; slot < Pads.SLOTS.length; slot++) {
             File[] own = customDir(ctx, kit, slot).listFiles();
@@ -130,6 +139,27 @@ final class Kits {
                 try (InputStream in = ctx.getAssets().open(dir + "/" + f)) {
                     Engine.addSample(slot, layer, Wav.read(in), 48000);
                 }
+            }
+        }
+        Engine.commitBank();
+    }
+
+    /** Um som por peça: o arquivo de cada foto toca no slot do motor que o layout indica. */
+    private static void loadPhoto(Context ctx, int kit) throws IOException {
+        Engine.beginBank();
+        String id = PhotoKit.id(kit);
+        for (PhotoKit.Pad p : PhotoKit.pads(ctx, id)) {
+            File[] own = customDir(ctx, kit, p.slot).listFiles();
+            if (own != null && own.length > 0) {  // sample do usuário no lugar do original
+                Arrays.sort(own);
+                for (int i = 0; i < own.length; i++)
+                    try (InputStream in = new java.io.FileInputStream(own[i])) {
+                        Engine.addSample(p.slot, i, Wav.read(in), 48000);
+                    }
+                continue;
+            }
+            try (InputStream in = ctx.getAssets().open("photokits/" + id + "/" + p.file + ".wav")) {
+                Engine.addSample(p.slot, 0, Wav.read(in), 48000);
             }
         }
         Engine.commitBank();

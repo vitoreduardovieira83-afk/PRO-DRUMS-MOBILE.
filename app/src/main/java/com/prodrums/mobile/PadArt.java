@@ -21,7 +21,9 @@ final class PadArt {
         @Override protected boolean removeEldestEntry(Map.Entry<String, Bitmap> e) { return size() > 12; }
     };
 
-    static void init(Context c) { assets = c.getApplicationContext().getAssets(); }
+    private static Context appContext;
+
+    static void init(Context c) { appContext = c.getApplicationContext(); assets = appContext.getAssets(); }
 
     static boolean isCymbal(int pad) { return pad >= Pads.HH_OPEN; }
 
@@ -67,6 +69,13 @@ final class PadArt {
 
     /** Miniatura de um kit para a lista (um tambor do próprio kit). */
     static Bitmap thumb(Look look, int px) {
+        if (look.photo) {
+            Bitmap t = PhotoKit.decode(appContext, "photokits/" + look.id + "/thumb.webp");
+            if (t != null) {  // recorta o miolo quadrado do kit montado
+                int side = Math.min(t.getWidth(), t.getHeight());
+                return Bitmap.createScaledBitmap(Bitmap.createBitmap(t, (t.getWidth() - side) / 2, 0, side, side), px, px, true);
+            }
+        }
         return Bitmap.createScaledBitmap(source(look, "tom"), px, px, true);
     }
 

@@ -45,6 +45,7 @@ public final class MainActivity extends Activity {
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
         PadArt.init(this);
+        PhotoKit.init(this);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         setVolumeControlStream(AudioManager.STREAM_MUSIC);
         // Ocupa também a faixa ao lado da câmera.
@@ -538,7 +539,8 @@ public final class MainActivity extends Activity {
         slider(l, "Graves (dB)", -9, 9, Kits.ALL[k].bass + cfg.get("bass." + k, 0f), v -> { cfg.put("bass." + k, v - Kits.ALL[k].bass); cfg.applyPads(k); });
         slider(l, "Agudos (dB)", -9, 9, Kits.ALL[k].treble + cfg.get("treble." + k, 0f), v -> { cfg.put("treble." + k, v - Kits.ALL[k].treble); cfg.applyPads(k); });
         slider(l, "Saturação", 0, 1, Math.max(0, Math.min(1, Kits.ALL[k].drive + cfg.get("drive." + k, 0f))), v -> { cfg.put("drive." + k, v - Kits.ALL[k].drive); cfg.applyPads(k); });
-        for (int p = 0; p < Pads.COUNT; p++) {
+        int count = Kits.isPhoto(k) ? PhotoKit.pads(k).size() : Pads.COUNT;
+        for (int p = 0; p < count; p++) {
             final int pad = p;
             button(l, Kits.padName(k, p) + " ›", v -> padDialog(pad));
             slider(l, "Volume", 0, 1.5f, cfg.vol(k, p), v -> { cfg.put(Config.k("vol", k, pad), v); cfg.applyPads(k); });
@@ -554,18 +556,22 @@ public final class MainActivity extends Activity {
         slider(l, "Altura / afinação (semitons)", -8, 8, cfg.tune(k, pad), v -> { cfg.put(Config.k("tune", k, pad), v); cfg.applyPads(k); });
         slider(l, "Sustentação", .1f, 1, cfg.decay(k, pad), v -> { cfg.put(Config.k("dec", k, pad), v); cfg.applyPads(k); });
         slider(l, "Panorama", -1, 1, cfg.pan(k, pad), v -> { cfg.put(Config.k("pan", k, pad), v); cfg.applyPads(k); });
-        int src = cfg.source(k, pad);
-        button(l, "Som: " + (src < 0 ? "padrão do kit" : Kits.SOURCE_NAMES[src]), v -> {
-            int next = (cfg.source(k, pad) + 2) % (Kits.SOURCES.length + 1) - 1;
-            cfg.put("src." + k + "." + pad, next);
-            ((Button) v).setText("Som: " + (next < 0 ? "padrão do kit" : Kits.SOURCE_NAMES[next]));
-            loadKit();
-        });
-        for (int slot : Pads.PAD_SLOTS[pad]) {
-            button(l, "Importar sample: " + Pads.SLOTS[slot], v -> { importSlot = slot; pick(PICK_SAMPLE, true); });
+        final boolean photoKit = Kits.isPhoto(k);
+        final int[] slots = photoKit ? new int[]{PhotoKit.pads(k).get(pad).slot} : Pads.PAD_SLOTS[pad];
+        if (!photoKit) {
+            int src = cfg.source(k, pad);
+            button(l, "Som: " + (src < 0 ? "padrão do kit" : Kits.SOURCE_NAMES[src]), v -> {
+                int next = (cfg.source(k, pad) + 2) % (Kits.SOURCES.length + 1) - 1;
+                cfg.put("src." + k + "." + pad, next);
+                ((Button) v).setText("Som: " + (next < 0 ? "padrão do kit" : Kits.SOURCE_NAMES[next]));
+                loadKit();
+            });
+        }
+        for (int slot : slots) {
+            button(l, photoKit ? "Importar sample para esta peça" : "Importar sample: " + Pads.SLOTS[slot], v -> { importSlot = slot; pick(PICK_SAMPLE, true); });
         }
         button(l, "Restaurar samples originais", v -> {
-            for (int slot : Pads.PAD_SLOTS[pad]) deleteAll(Kits.customDir(this, k, slot));
+            for (int slot : slots) deleteAll(Kits.customDir(this, k, slot));
             loadKit();
         });
         show(Kits.padName(k, pad) + " — " + Kits.ALL[k].name, l);
@@ -594,6 +600,7 @@ public final class MainActivity extends Activity {
     }
 
     private void setEditing(boolean on) {
+        if (on && Kits.isPhoto(kit)) { toast("Este kit de fotos tem o layout fixo."); return; }
         drums.editing = on;
         drums.selected = -1;
         editBar.setVisibility(on ? View.VISIBLE : View.GONE);

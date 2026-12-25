@@ -4,8 +4,16 @@ package com.prodrums.mobile;
 final class Look {
     final String id, series, tagline;
     final int accent, shellLight, shellDark, hoop;
+    /** Kit de fotos reais (assets/photokits/&lt;id&gt;/) em vez das peças 3D. */
+    final boolean photo;
 
     private Look(String id, String series, String tagline, int accent, int shellLight, int shellDark, int hoop) {
+        this(id, series, tagline, accent, shellLight, shellDark, hoop, false);
+    }
+
+    private Look(String id, String series, String tagline, int accent, int shellLight, int shellDark, int hoop,
+                 boolean photo) {
+        this.photo = photo;
         this.id = id; this.series = series; this.tagline = tagline; this.accent = 0xFF000000 | accent;
         this.shellLight = shellLight; this.shellDark = shellDark; this.hoop = hoop;
     }
@@ -38,5 +46,6 @@ final class Look {
         new Look("cinema", "EPIC HALL", "Mármore, som de sala épica", 0x9FC4FF, 0xFFE8ECF2, 0xFF3A4660, 0xFFCDD3DC),
         new Look("worship", "WORSHIP GRACE", "Branco pérola e dourado, som amplo", 0xFFE6A8, 0xFFFAF6EE, 0xFFC9B889, 0xFFD9B35C),
         new Look("piseiro", "PISEIRO FIRE", "Degradê fogo, com sino e pedal extras", 0xFF7A1A, 0xFF4A0A3A, 0xFFFF7A1A, 0xFFC27A52),
+        new Look("forro", "FORRÓ VUMBORA", "Fotos reais das peças, 14 sons próprios", 0x8CE63C, 0xFF7CFF3A, 0xFF1E5A10, 0xFFCDD3DC, true),
     };
 }
