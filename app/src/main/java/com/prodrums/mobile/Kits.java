@@ -6,18 +6,20 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.util.Arrays;
 
-/** Os 8 kits: fonte gravada + afinação, sustentação e timbre próprios. */
+/** Os 25 kits: gravações reais combinadas por peça, com afinação, sustentação e timbre próprios. */
 final class Kits {
     static final String[] SOURCES = {"studio", "rock", "modern", "jazz"};
     static final String[] SOURCE_NAMES = {"Estúdio", "Vintage Rock", "Moderna", "Jazz"};
 
     static final class Kit {
-        final String name, source;
+        final String name, source, snareBank, kickSrc, tomSrc, hatSrc, cymSrc;
         final float kickTune, snareTune, tomTune, cymbalTune, decay, bass, treble, drive;
-        Kit(String name, String source, float kick, float snare, float tom, float cym,
-            float decay, float bass, float treble, float drive) {
-            this.name = name; this.source = source; kickTune = kick; snareTune = snare;
-            tomTune = tom; cymbalTune = cym; this.decay = decay;
+        Kit(String name, String source, String snareBank, String kickSrc, String tomSrc, String hatSrc,
+            String cymSrc, float kick, float snare, float tom, float cym, float decay, float bass,
+            float treble, float drive) {
+            this.name = name; this.source = source; this.snareBank = snareBank; this.kickSrc = kickSrc;
+            this.tomSrc = tomSrc; this.hatSrc = hatSrc; this.cymSrc = cymSrc;
+            kickTune = kick; snareTune = snare; tomTune = tom; cymbalTune = cym; this.decay = decay;
             this.bass = bass; this.treble = treble; this.drive = drive;
         }
         float tune(int pad) {
@@ -27,18 +29,68 @@ final class Kits {
             return cymbalTune;
         }
         float decay(int pad) { return pad <= Pads.FLOOR ? decay : 1f; }
+        /** Pasta de samples que esta peça usa neste kit (sem o banco de caixa). */
+        String sourceOf(int pad) {
+            String s = null;
+            if (pad == Pads.KICK) s = kickSrc;
+            else if (pad >= Pads.TOM1 && pad <= Pads.FLOOR) s = tomSrc;
+            else if (pad == Pads.HH_OPEN || pad == Pads.HH_CLOSED || pad == Pads.HH_PEDAL) s = hatSrc;
+            else if (pad >= Pads.CRASH1) s = cymSrc;
+            return s != null ? s : source;
+        }
+        /** Resumo de tudo que define o som: dois kits nunca podem ter o mesmo. */
+        String signature() {
+            return Arrays.asList(source, snareBank, kickSrc, tomSrc, hatSrc, cymSrc, kickTune, snareTune, tomTune,
+                    cymbalTune, decay, bass, treble, drive).toString();
+        }
+    }
+
+    private static Kit k(String name, String base, String bank, String kick, String tom, String hat, String cym,
+                         float kt, float st, float tt, float ct, float decay, float bass, float treble, float drive) {
+        return new Kit(name, base, bank, kick, tom, hat, cym, kt, st, tt, ct, decay, bass, treble, drive);
     }
 
     static final Kit[] ALL = {
-        new Kit("Acoustic Studio", "studio", 0, 0, 0, 0, 1f, 0, 0, 0),
-        new Kit("Gospel Drums", "modern", 0, 2f, 1f, .5f, .9f, 3, 3, .05f),
-        new Kit("Rock", "rock", 0, -1f, -1f, 0, 1f, 2, 1, .12f),
-        new Kit("Metal", "modern", 1f, 1f, -2f, 0, .6f, 4, 5, .25f),
-        new Kit("Jazz", "jazz", 0, 0, 0, 0, 1f, 0, -1, 0),
-        new Kit("Funk", "studio", 2f, 3f, 2f, 1f, .5f, 1, 2, .08f),
-        new Kit("Electronic", "modern", -3f, -2f, -4f, 0, .35f, 5, 2, .5f),
-        new Kit("Vintage", "rock", -1f, -2f, -2f, -1f, .7f, 1, -5, .18f),
+        k("Acoustic Studio", "studio", null, null, null, null, null, 0, 0, 0, 0, 1f, 0, 0, 0),
+        k("Gospel Drums", "modern", null, null, null, null, null, 0, 2f, 1f, .5f, .9f, 3, 3, .05f),
+        k("Rock", "rock", null, null, null, null, null, 0, -1f, -1f, 0, 1f, 2, 1, .12f),
+        k("Metal", "modern", null, null, null, null, null, 1f, 1f, -2f, 0, .6f, 4, 5, .25f),
+        k("Jazz", "jazz", null, null, null, null, null, 0, 0, 0, 0, 1f, 0, -1, 0),
+        k("Funk", "studio", null, null, null, null, null, 2f, 3f, 2f, 1f, .5f, 1, 2, .08f),
+        k("Electronic", "modern", null, null, null, null, null, -3f, -2f, -4f, 0, .35f, 5, 2, .5f),
+        k("Vintage", "rock", null, null, null, null, null, -1f, -2f, -2f, -1f, .7f, 1, -5, .18f),
+        k("Reggaeton", "modern", "sn10", "studio", null, null, "studio", -2f, 3f, 1f, 2f, .45f, 5, 3, .2f),
+        k("Trap", "studio", "sn12", "rock", "modern", "modern", "modern", -5f, 2f, -3f, 3f, .4f, 6, 4, .45f),
+        k("Boom Bap", "rock", "sn14d", "jazz", null, "jazz", "jazz", -1f, -1f, -1f, -1f, .6f, 3, -3, .3f),
+        k("Lo-Fi", "jazz", "sn13", "studio", null, null, null, -2f, -2f, -2f, -2f, .55f, 2, -8, .35f),
+        k("Neo Soul", "studio", "sn14p", "jazz", "jazz", null, "jazz", -1f, -1f, -1f, 0, .75f, 3, -2, .1f),
+        k("Pop", "modern", "sn12", null, null, "studio", "studio", 0, 1f, 0, 1f, .8f, 1, 4, 0),
+        k("Punk", "rock", "sn14p", "modern", "modern", null, "modern", 1f, 2f, 0, 1f, .7f, 1, 3, .3f),
+        k("Indie", "studio", "sn22", "jazz", "rock", "rock", "rock", -2f, -3f, -1f, -1f, .65f, 2, -1, .2f),
+        k("Blues", "jazz", "sn16", "rock", "rock", null, null, -3f, -2f, -3f, 0, .9f, 3, -2, .15f),
+        k("Country", "studio", "sn13", "rock", null, "jazz", "studio", 0, 1f, 1f, 0, .85f, 2, 2, .05f),
+        k("Afrobeat", "jazz", "sn10", "modern", "studio", "modern", "jazz", 1f, 2f, 3f, 1f, .5f, 2, 1, .1f),
+        k("Samba", "modern", "sn14d", "studio", "studio", "studio", "modern", 2f, 3f, 4f, 2f, .45f, 0, 3, .05f),
+        k("Fusion", "modern", "sn14p", "studio", "studio", null, "studio", 0, 0, 2f, 0, 1f, 1, 2, .05f),
+        k("Progressive", "rock", "sn22", "modern", "jazz", "modern", "studio", -1f, -2f, -3f, 1f, 1f, 4, 1, .2f),
+        k("Hard Rock", "rock", "sn16", null, null, null, "rock", -2f, -3f, -3f, -1f, .95f, 4, 2, .3f),
+        k("Brush Jazz", "jazz", "snbrush", "jazz", null, null, null, -1f, 0, 0, -1f, .8f, 0, -3, 0),
+        k("Cinema", "modern", "sn22", "rock", "rock", null, "jazz", -4f, -4f, -5f, -2f, 1f, 6, 0, .15f),
     };
+
+    /** Pasta de assets de uma peça de um slot. */
+    private static String dirFor(Context ctx, int kit, int slot, Config cfg) throws IOException {
+        int pad = Pads.padOfSlot(slot);
+        int src = cfg.source(kit, pad);
+        Kit k = ALL[kit];
+        if (src >= 0) return "kits/" + SOURCES[src];
+        if (k.snareBank != null && (slot == Pads.S_SNARE || slot == Pads.S_SIDE)) {
+            String[] own = ctx.getAssets().list("kits/" + k.snareBank);
+            String prefix = Pads.SLOTS[slot] + "-";
+            if (own != null) for (String f : own) if (f.startsWith(prefix)) return "kits/" + k.snareBank;
+        }
+        return "kits/" + k.sourceOf(pad);
+    }
 
     /** Carrega o kit na memória. Chamar sempre do mesmo thread de fundo. */
     static void load(Context ctx, int kit, Config cfg) throws IOException {
@@ -53,8 +105,7 @@ final class Kits {
                     }
                 continue;
             }
-            int src = cfg.source(kit, Pads.padOfSlot(slot));
-            String dir = "kits/" + (src < 0 ? ALL[kit].source : SOURCES[src]);
+            String dir = dirFor(ctx, kit, slot, cfg);
             String prefix = Pads.SLOTS[slot] + "-";
             String[] files = ctx.getAssets().list(dir);
             if (files == null || files.length == 0)

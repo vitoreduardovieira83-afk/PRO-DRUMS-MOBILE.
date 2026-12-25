@@ -44,6 +44,7 @@ public final class MainActivity extends Activity {
 
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
+        PadArt.init(this);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         setVolumeControlStream(AudioManager.STREAM_MUSIC);
         // Ocupa também a faixa ao lado da câmera.
@@ -317,9 +318,19 @@ public final class MainActivity extends Activity {
                 p.setMargins(0, 0, dp(6), 0);
                 swatches.addView(dot, p);
             }
-            card.addView(name);
-            card.addView(info);
-            card.addView(swatches);
+            LinearLayout texts = new LinearLayout(this);
+            texts.setOrientation(LinearLayout.VERTICAL);
+            texts.addView(name);
+            texts.addView(info);
+            texts.addView(swatches);
+            ImageView thumb = new ImageView(this);
+            thumb.setImageBitmap(PadArt.thumb(look, dp(64)));
+            card.setOrientation(LinearLayout.HORIZONTAL);
+            card.setGravity(android.view.Gravity.CENTER_VERTICAL);
+            card.addView(thumb, new LinearLayout.LayoutParams(dp(64), dp(64), 0));
+            LinearLayout.LayoutParams tp = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1);
+            tp.setMargins(dp(12), 0, 0, 0);
+            card.addView(texts, tp);
             card.setOnClickListener(v -> {
                 selectKit(n);
                 dialog[0].dismiss();
@@ -508,26 +519,39 @@ public final class MainActivity extends Activity {
         dialog[0] = show("Pistas", l);
     }
 
+    /** Cada kit tem a sua própria mistura: volume, altura (afinação), sustentação, pan e timbre. */
     private void mixerDialog() {
         LinearLayout l = panel();
-        slider(l, "Volume geral", 0, 1.5f, cfg.get("master", .8f), v -> { cfg.put("master", v); cfg.applyPads(kit); });
+        final int k = kit;
+        slider(l, "Volume geral", 0, 1.5f, cfg.get("master", .8f), v -> { cfg.put("master", v); cfg.applyPads(k); });
+        TextView note = new TextView(this);
+        note.setText("Ajustes valem só para o kit " + Kits.ALL[k].name + ". Cada kit guarda a sua configuração.");
+        note.setTextColor(0xFFB8BDC9);
+        note.setTextSize(12);
+        l.addView(note);
+        slider(l, "Graves (dB)", -9, 9, Kits.ALL[k].bass + cfg.get("bass." + k, 0f), v -> { cfg.put("bass." + k, v - Kits.ALL[k].bass); cfg.applyPads(k); });
+        slider(l, "Agudos (dB)", -9, 9, Kits.ALL[k].treble + cfg.get("treble." + k, 0f), v -> { cfg.put("treble." + k, v - Kits.ALL[k].treble); cfg.applyPads(k); });
+        slider(l, "Saturação", 0, 1, Math.max(0, Math.min(1, Kits.ALL[k].drive + cfg.get("drive." + k, 0f))), v -> { cfg.put("drive." + k, v - Kits.ALL[k].drive); cfg.applyPads(k); });
         for (int p = 0; p < Pads.COUNT; p++) {
             final int pad = p;
             button(l, Pads.NAMES[p] + " ›", v -> padDialog(pad));
-            slider(l, "Volume", 0, 1.5f, cfg.get("vol." + p, 1f), v -> { cfg.put("vol." + pad, v); cfg.applyPads(kit); });
+            slider(l, "Volume", 0, 1.5f, cfg.vol(k, p), v -> { cfg.put(Config.k("vol", k, pad), v); cfg.applyPads(k); });
         }
-        show("Mixer", l);
+        button(l, "Restaurar a mistura deste kit", v -> { cfg.resetKit(k); cfg.applyPads(k); loadKit(); toast("Mistura restaurada"); });
+        show("Mixer — " + Kits.ALL[k].name, l);
     }
 
     private void padDialog(int pad) {
         LinearLayout l = panel();
-        slider(l, "Afinação (semitons)", -6, 6, cfg.get("tune." + pad, 0f), v -> { cfg.put("tune." + pad, v); cfg.applyPads(kit); });
-        slider(l, "Sustentação", .1f, 1, cfg.get("dec." + pad, 1f), v -> { cfg.put("dec." + pad, v); cfg.applyPads(kit); });
-        slider(l, "Panorama", -1, 1, cfg.get("pan." + pad, Config.defaultPan(pad)), v -> { cfg.put("pan." + pad, v); cfg.applyPads(kit); });
-        int src = cfg.source(kit, pad);
+        final int k = kit;
+        slider(l, "Volume", 0, 1.5f, cfg.vol(k, pad), v -> { cfg.put(Config.k("vol", k, pad), v); cfg.applyPads(k); });
+        slider(l, "Altura / afinação (semitons)", -8, 8, cfg.tune(k, pad), v -> { cfg.put(Config.k("tune", k, pad), v); cfg.applyPads(k); });
+        slider(l, "Sustentação", .1f, 1, cfg.decay(k, pad), v -> { cfg.put(Config.k("dec", k, pad), v); cfg.applyPads(k); });
+        slider(l, "Panorama", -1, 1, cfg.pan(k, pad), v -> { cfg.put(Config.k("pan", k, pad), v); cfg.applyPads(k); });
+        int src = cfg.source(k, pad);
         button(l, "Som: " + (src < 0 ? "padrão do kit" : Kits.SOURCE_NAMES[src]), v -> {
-            int next = (cfg.source(kit, pad) + 2) % (Kits.SOURCES.length + 1) - 1;
-            cfg.put("src." + kit + "." + pad, next);
+            int next = (cfg.source(k, pad) + 2) % (Kits.SOURCES.length + 1) - 1;
+            cfg.put("src." + k + "." + pad, next);
             ((Button) v).setText("Som: " + (next < 0 ? "padrão do kit" : Kits.SOURCE_NAMES[next]));
             loadKit();
         });
@@ -535,10 +559,10 @@ public final class MainActivity extends Activity {
             button(l, "Importar sample: " + Pads.SLOTS[slot], v -> { importSlot = slot; pick(PICK_SAMPLE, true); });
         }
         button(l, "Restaurar samples originais", v -> {
-            for (int slot : Pads.PAD_SLOTS[pad]) deleteAll(Kits.customDir(this, kit, slot));
+            for (int slot : Pads.PAD_SLOTS[pad]) deleteAll(Kits.customDir(this, k, slot));
             loadKit();
         });
-        show(Pads.NAMES[pad] + " — " + Kits.ALL[kit].name, l);
+        show(Pads.NAMES[pad] + " — " + Kits.ALL[k].name, l);
     }
 
     private void settingsDialog() {

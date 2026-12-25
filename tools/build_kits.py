@@ -13,6 +13,7 @@ REPOS = {
     "rock": ("karoryfer.big-rusty-drums", "f07ce00df34a46b6b08375be56fe116cf15782bc"),
     "modern": ("karoryfer.unruly-drums", "9bf75c2a1392f190cd1c264645653629f0b3a097"),
     "jazz": ("karoryfer.swirly-drums", "c40dafe0011cb2e54c0c220ff0fa308a11fc60f5"),
+    "frank": ("karoryfer.frankensnare", "9151c2d79fcbb73c65d63f78918d4ba7abc91a81"),
 }
 # slot: (camadas de intensidade, repetições, duração máxima em s, pico alvo)
 SLOTS = {
@@ -91,7 +92,22 @@ def jazz():
         "ride": v("ride", "ride", one), "bell": rock()["bell"],
     }
 
-SETS = {"studio": studio, "rock": rock, "modern": modern, "jazz": jazz}
+def bank(folder, name="sn", side=True):
+    """Banco só de caixa (Frankensnare, CC0): caixas reais de tamanhos e timbres diferentes."""
+    def build():
+        mics = (("top", .9), ("oh", .8), ("btm", .35))
+        out = {"snare": ("frank", [(f"Samples/{folder}/{m}/{name}", "", g) for m, g in mics])}
+        if side:
+            out["snare_side"] = ("frank", [(f"Samples/{folder}/{m}/ss", "", g) for m, g in mics[:2]])
+        return out
+    return build
+
+BANKS = {"sn10": bank("10_basic"), "sn12": bank("12_basic"), "sn13": bank("13b_basic"),
+         "sn14p": bank("14p_basic"), "sn14d": bank("14d_basic"), "sn16": bank("16_basic"),
+         "sn22": bank("22_basic"), "snbrush": bank("10_brush", "sb", side=False)}
+SETS = {"studio": studio, "rock": rock, "modern": modern, "jazz": jazz, **BANKS}
+# Bancos de caixa são menores: menos camadas e repetições.
+BANK_SLOTS = {"snare": (5, 2, 1.2, .90), "snare_side": (3, 1, .7, .65)}
 
 def git(repo_dir, *args):
     return subprocess.run(["git", "-C", repo_dir, *args], check=True, capture_output=True, text=True).stdout
@@ -139,7 +155,7 @@ def build(out, cache):
     for set_name, factory in SETS.items():
         os.makedirs(os.path.join(out, set_name), exist_ok=True)
         for slot, (repo_key, mics) in factory().items():
-            nl, nr, max_s, peak = SLOTS[slot]
+            nl, nr, max_s, peak = (BANK_SLOTS if set_name in BANKS else SLOTS)[slot]
             repo = repos.get(repo_key) or repos.setdefault(repo_key, Repo(cache, repo_key))
             found = [(repo.find(p, s), g) for p, s, g in mics]
             found = [(f, g) for f, g in found if f]

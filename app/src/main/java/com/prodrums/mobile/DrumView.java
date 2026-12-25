@@ -45,7 +45,7 @@ public final class DrumView extends View {
         setSoundEffectsEnabled(false);
     }
 
-    private String key() { return getWidth() > getHeight() ? "land2." : "port2."; }
+    private String key() { return (getWidth() > getHeight() ? "land3." : "port3.") + kit + "."; }
 
     /** Faixas laterais ocupadas pela câmera: o cenário cobre tudo, as peças não. */
     void setSafeArea(int left, int right) {

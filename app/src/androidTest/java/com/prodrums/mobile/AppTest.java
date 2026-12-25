@@ -370,4 +370,30 @@ public class AppTest {
         }
         new Tracks(ctx).clear();
     }
+
+    @Test public void todosOsKitsTemSomDiferente() {
+        assertTrue("pelo menos 25 kits", Kits.ALL.length >= 25);
+        java.util.HashSet<String> seen = new java.util.HashSet<>();
+        for (Kits.Kit k : Kits.ALL) assertTrue("som repetido: " + k.name, seen.add(k.signature()));
+        assertEquals(Kits.ALL.length, Look.ALL.length);
+    }
+
+    @Test public void cadaKitGuardaSuaPropriaMistura() {
+        Config cfg = new Config(ctx);
+        cfg.resetKit(1);
+        cfg.resetKit(2);
+        cfg.put(Config.k("vol", 1, Pads.SNARE), .3f);
+        cfg.put(Config.k("tune", 1, Pads.SNARE), 4f);
+        assertEquals(1f, cfg.vol(2, Pads.SNARE), 0f);
+        assertEquals(0f, cfg.tune(2, Pads.SNARE), 0f);
+        assertEquals(.3f, cfg.vol(1, Pads.SNARE), 0f);
+        cfg.resetKit(1);
+        assertEquals(1f, cfg.vol(1, Pads.SNARE), 0f);
+    }
+
+    @Test public void todasAsImagensDosKitsExistem() throws Exception {
+        for (Look look : Look.ALL)
+            for (String piece : new String[]{"kick", "snare", "tom", "floor", "hat", "crash", "crash2", "ride"})
+                ctx.getAssets().open("art/" + look.id + "/" + piece + ".webp").close();
+    }
 }
