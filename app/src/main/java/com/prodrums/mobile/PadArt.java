@@ -23,7 +23,7 @@ final class PadArt {
 
     static void init(Context c) { assets = c.getApplicationContext().getAssets(); }
 
-    static boolean isCymbal(int pad) { return pad >= Pads.HH_OPEN && pad != Pads.HH_PEDAL && pad != Pads.BELL; }
+    static boolean isCymbal(int pad) { return pad >= Pads.HH_OPEN; }
 
     /**
      * Onde fica a pele ou o prato dentro da peça: {deslocamento vertical, raio x, raio y}, em raios.
@@ -44,6 +44,8 @@ final class PadArt {
             case Pads.HH_OPEN: case Pads.HH_CLOSED: return "hat";
             case Pads.CRASH1: return "crash";
             case Pads.CRASH2: return "crash2";
+            case Pads.BELL: return "bell";
+            case Pads.HH_PEDAL: return "pedal";
             default: return "ride";
         }
     }
@@ -107,9 +109,10 @@ final class PadArt {
         c.drawLine(x1 - w * .12f, y1, x2 - w * .12f, y2, p);
     }
 
-    private static void stands(Canvas c, Paint p, float[][] pos, int w, int h) {
+    private static void stands(Canvas c, Paint p, float[][] pos, int w, int h, boolean extras) {
         float[] kick = pos[Pads.KICK];
         for (int pad = 0; pad < pos.length; pad++) {
+            if (!extras && (pad == Pads.BELL || pad == Pads.HH_PEDAL)) continue;
             float x = pos[pad][0], y = pos[pad][1], r = pos[pad][2];
             if (isCymbal(pad)) {
                 float side = x < w / 2f ? -1 : 1, foot = Math.min(h - r * .06f, y + r * 1.75f);
@@ -134,7 +137,7 @@ final class PadArt {
     }
 
     /** Palco escuro: holofotes na cor do kit, névoa, reflexo no piso e vinheta. */
-    static Bitmap background(Look look, int w, int h, float[][] pos) {
+    static Bitmap background(Look look, int w, int h, float[][] pos, boolean extras) {
         Bitmap bmp = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888);
         Canvas c = new Canvas(bmp);
         Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -165,7 +168,7 @@ final class PadArt {
         c.drawCircle(w / 2f, h * 1.02f, w * .5f, p);
         c.restore();
         p.setShader(null);
-        stands(c, p, pos, w, h);
+        stands(c, p, pos, w, h, extras);
         // Vinheta.
         p.setShader(new RadialGradient(w / 2f, h / 2f, Math.max(w, h) * .75f, new int[]{0x00000000, 0x00000000,
                 0xCC000000}, new float[]{0, .55f, 1}, Shader.TileMode.CLAMP));

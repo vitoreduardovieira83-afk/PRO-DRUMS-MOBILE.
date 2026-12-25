@@ -36,5 +36,7 @@ final class Look {
         new Look("hardrock", "70s CHROME", "Cromo espelhado dos anos 70", 0xFF9A3C, 0xFFDDE2EA, 0xFFA9B0BC, 0xFFCDD3DC),
         new Look("brushjazz", "MIDNIGHT BLUE", "Azul meia-noite, vassourinhas", 0x7AA8FF, 0xFF2A4C9A, 0xFF080F2A, 0xFFCDD3DC),
         new Look("cinema", "EPIC HALL", "Mármore, som de sala épica", 0x9FC4FF, 0xFFE8ECF2, 0xFF3A4660, 0xFFCDD3DC),
+        new Look("worship", "WORSHIP GRACE", "Branco pérola e dourado, som amplo", 0xFFE6A8, 0xFFFAF6EE, 0xFFC9B889, 0xFFD9B35C),
+        new Look("piseiro", "PISEIRO FIRE", "Degradê fogo, com sino e pedal extras", 0xFF7A1A, 0xFF4A0A3A, 0xFFFF7A1A, 0xFFC27A52),
     };
 }

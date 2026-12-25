@@ -7,6 +7,7 @@ from parts import *
 from kits_spec import KITS
 
 OUT = os.path.join(os.path.dirname(__file__), "..", "app/src/main/assets/art")
+EXTRA = ["bell", "pedal"]
 PIECES = ["kick", "snare", "tom", "floor", "hat", "crash", "crash2", "ride"]
 
 def make(spec, piece):
@@ -17,7 +18,8 @@ def make(spec, piece):
     s["tex_ride"] = text_tex("RIDE SERIES", 70)
     if piece == "kick": return kick(s, port=spec["id"] not in ("jazz", "vintage", "brushjazz"))
     if piece in ("snare", "tom", "floor"): return drum(s, piece, seed=zlib.crc32(spec["id"].encode()) % 50 + 3)
-    if piece == "hat": return cymbal(s, "hat")
+    if piece == "hat" or piece == "pedal": return cymbal(s, "hat", seed=41 if piece == "pedal" else 9)
+    if piece == "bell": return cymbal(s, "splash", seed=53)
     if piece == "crash": return cymbal(s, "crash", tilt=-9, seed=11)
     if piece == "crash2": return cymbal(s, "crash", tilt=11, seed=23)
     return cymbal(s, "ride", seed=37)
@@ -32,7 +34,7 @@ def job(a):
 
 if __name__ == "__main__":
     only = sys.argv[1].split(",") if len(sys.argv) > 1 else None
-    jobs = [(k, p) for k in KITS if not only or k["id"] in only for p in PIECES]
+    jobs = [(k, p) for k in KITS if not only or k["id"] in only for p in PIECES + (EXTRA if k.get("extras") else [])]
     t = time.time()
     with Pool(2) as pool:
         for i, f in enumerate(pool.imap_unordered(job, jobs)):

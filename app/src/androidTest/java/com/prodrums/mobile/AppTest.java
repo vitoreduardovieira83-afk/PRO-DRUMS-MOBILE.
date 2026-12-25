@@ -32,6 +32,7 @@ public class AppTest {
 
     @Before public void open() {
         ctx = InstrumentationRegistry.getInstrumentation().getTargetContext();
+        new Config(ctx).put("kit", 0);
         app = ActivityScenario.launch(MainActivity.class);
         boolean[] loading = {true};
         for (int i = 0; i < 600 && loading[0]; i++) {
@@ -395,5 +396,33 @@ public class AppTest {
         for (Look look : Look.ALL)
             for (String piece : new String[]{"kick", "snare", "tom", "floor", "hat", "crash", "crash2", "ride"})
                 ctx.getAssets().open("art/" + look.id + "/" + piece + ".webp").close();
+    }
+
+    @Test public void piseiroTemSinoEPedalExtras() {
+        int idx = -1;
+        for (int i = 0; i < Look.ALL.length; i++) if (Look.ALL[i].id.equals("piseiro")) idx = i;
+        assertTrue(idx >= 0);
+        final int kit = idx;
+        app.onActivity(a -> a.selectKit(kit));
+        SystemClock.sleep(500);
+        boolean[] loading = {true};
+        for (int i = 0; i < 300 && loading[0]; i++) {
+            SystemClock.sleep(100);
+            app.onActivity(a -> loading[0] = a.isLoading());
+        }
+        for (int pad : new int[]{Pads.BELL, Pads.HH_PEDAL}) {
+            silence();
+            app.onActivity(a -> {
+                float[] c = a.drumView().center(pad);
+                assertEquals(pad, a.drumView().padUnder(c[0], c[1]));
+                long t = SystemClock.uptimeMillis();
+                for (int action : new int[]{MotionEvent.ACTION_DOWN, MotionEvent.ACTION_UP}) {
+                    MotionEvent e = MotionEvent.obtain(t, t, action, c[0], c[1], 0);
+                    a.drumView().dispatchTouchEvent(e);
+                    e.recycle();
+                }
+            });
+            assertTrue("sem som: " + Pads.NAMES[pad], peakAfter(200) > .01f);
+        }
     }
 }

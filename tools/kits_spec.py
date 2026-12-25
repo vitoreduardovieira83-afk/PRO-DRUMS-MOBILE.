@@ -26,4 +26,6 @@ KITS = [
  dict(id="hardrock", series="70s CHROME", fin=dict(kind="chrome", c1=0xDDE2EA, c2=0xA9B0BC, brush=.0), hoop="chrome", head="coated", cym="brilliant", ride="brilliant", accent=0xFF9A3C),
  dict(id="brushjazz", series="MIDNIGHT BLUE", fin=dict(kind="sparkle", c1=0x2A4C9A, c2=0x080F2A, fade=.7), hoop="chrome", head="coated", cym="raw", ride="raw", accent=0x7AA8FF),
  dict(id="cinema", series="EPIC HALL", fin=dict(kind="marble", c1=0xE8ECF2, c2=0x3A4660), hoop="chrome", head="smoke", cym="silver", ride="black", accent=0x9FC4FF),
+ dict(id="worship", series="WORSHIP GRACE", fin=dict(kind="pearl", c1=0xFAF6EE, c2=0xC9B889), hoop="gold", head="coated", cym="traditional", ride="brilliant", accent=0xFFE6A8),
+ dict(id="piseiro", series="PISEIRO FIRE", fin=dict(kind="fade", c1=0x4A0A3A, c2=0xFF7A1A, rough=.05), hoop="copper", head="clear", cym="brass", ride="copper", accent=0xFF7A1A, extras=True),
 ]

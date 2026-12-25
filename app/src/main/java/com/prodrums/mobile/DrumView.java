@@ -19,8 +19,13 @@ public final class DrumView extends View {
         {.108f, .428f, .250f}, {.112f, .770f, .230f}, {.218f, .814f, .170f}, {.252f, .290f, .286f},
         {.877f, .292f, .288f}, {.902f, .705f, .228f}, {.737f, .167f, .160f}};
     /** Ordem de desenho, de baixo para cima. O toque vale para a peça de cima. */
-    private static final int[] ORDER = {Pads.KICK, Pads.TOM1, Pads.TOM2, Pads.FLOOR, Pads.CRASH1, Pads.CRASH2,
+    private static final int[] BASE_ORDER = {Pads.KICK, Pads.TOM1, Pads.TOM2, Pads.FLOOR, Pads.CRASH1, Pads.CRASH2,
             Pads.RIDE, Pads.HH_OPEN, Pads.HH_CLOSED, Pads.SNARE};
+    private static final int[] EXTRA_ORDER = {Pads.KICK, Pads.TOM1, Pads.TOM2, Pads.FLOOR, Pads.CRASH1, Pads.CRASH2,
+            Pads.RIDE, Pads.HH_OPEN, Pads.HH_CLOSED, Pads.SNARE, Pads.BELL, Pads.HH_PEDAL};
+    /** Posição das peças extras do Piseiro (paisagem): um sino no centro e um pedal no canto. */
+    private static final float[][] EXTRA_LAND = {{.529f, .478f, .105f}, {.062f, .125f, .098f}};
+    private int[] ORDER = BASE_ORDER;
 
     /** Peças retiradas da tela. Os sons continuam disponíveis para MIDI e gravações antigas. */
     static boolean hidden(int pad) { return pad == Pads.HH_PEDAL || pad == Pads.BELL; }
@@ -64,7 +69,13 @@ public final class DrumView extends View {
 
     void relayout() {
         if (getWidth() == 0) return;
+        ORDER = Kits.hasExtras(kit) ? EXTRA_ORDER : BASE_ORDER;
         float[][] def = getWidth() > getHeight() ? LANDSCAPE : PORTRAIT;
+        if (Kits.hasExtras(kit) && getWidth() > getHeight()) {
+            def = def.clone();
+            def[Pads.BELL] = EXTRA_LAND[0];
+            def[Pads.HH_PEDAL] = EXTRA_LAND[1];
+        }
         for (int i = 0; i < Pads.COUNT; i++) {
             String k = key() + i;
             pos[i][0] = safeLeft + cfg.get(k + ".x", def[i][0]) * usable();
@@ -96,7 +107,7 @@ public final class DrumView extends View {
 
     private void rebuildArt() {
         Look look = Look.ALL[kit];
-        scenery = PadArt.background(look, getWidth(), getHeight(), pos);
+        scenery = PadArt.background(look, getWidth(), getHeight(), pos, Kits.hasExtras(kit));
         for (int i : ORDER) art[i] = PadArt.pad(i, look, pos[i][2], cfg.getBool("names", false));
     }
 
@@ -112,8 +123,10 @@ public final class DrumView extends View {
     void flash(int slot) {
         int pad = Pads.padOfSlot(slot);
         // MIDI pode tocar sons sem peça na tela: acende a peça correspondente.
-        if (pad == Pads.BELL) pad = Pads.RIDE;
-        if (pad == Pads.HH_PEDAL) pad = Pads.HH_CLOSED;
+        if (!Kits.hasExtras(kit)) {
+            if (pad == Pads.BELL) pad = Pads.RIDE;
+            if (pad == Pads.HH_PEDAL) pad = Pads.HH_CLOSED;
+        }
         hitAt[pad] = SystemClock.uptimeMillis();
         postInvalidateOnAnimation();
     }

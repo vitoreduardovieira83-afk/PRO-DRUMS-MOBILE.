@@ -292,6 +292,7 @@ public final class MainActivity extends Activity {
     private void chooseKit() {
         LinearLayout l = panel();
         final AlertDialog[] dialog = new AlertDialog[1];
+        final View[] cards = new View[Kits.ALL.length];
         for (int i = 0; i < Kits.ALL.length; i++) {
             final int n = i;
             Look look = Look.ALL[i];
@@ -339,8 +340,13 @@ public final class MainActivity extends Activity {
                     LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT, 0);
             p.setMargins(0, dp(4), 0, dp(4));
             l.addView(card, p);
+            cards[i] = card;
         }
         dialog[0] = show("Kit de bateria", l);
+        // Abre já no kit que está em uso.
+        View list = (View) l.getParent();
+        if (list instanceof ScrollView)
+            list.post(() -> ((ScrollView) list).scrollTo(0, Math.max(0, cards[kit].getTop() - dp(8))));
     }
 
     void selectKit(int k) {
@@ -534,7 +540,7 @@ public final class MainActivity extends Activity {
         slider(l, "Saturação", 0, 1, Math.max(0, Math.min(1, Kits.ALL[k].drive + cfg.get("drive." + k, 0f))), v -> { cfg.put("drive." + k, v - Kits.ALL[k].drive); cfg.applyPads(k); });
         for (int p = 0; p < Pads.COUNT; p++) {
             final int pad = p;
-            button(l, Pads.NAMES[p] + " ›", v -> padDialog(pad));
+            button(l, Kits.padName(k, p) + " ›", v -> padDialog(pad));
             slider(l, "Volume", 0, 1.5f, cfg.vol(k, p), v -> { cfg.put(Config.k("vol", k, pad), v); cfg.applyPads(k); });
         }
         button(l, "Restaurar a mistura deste kit", v -> { cfg.resetKit(k); cfg.applyPads(k); loadKit(); toast("Mistura restaurada"); });
@@ -562,7 +568,7 @@ public final class MainActivity extends Activity {
             for (int slot : Pads.PAD_SLOTS[pad]) deleteAll(Kits.customDir(this, k, slot));
             loadKit();
         });
-        show(Pads.NAMES[pad] + " — " + Kits.ALL[k].name, l);
+        show(Kits.padName(k, pad) + " — " + Kits.ALL[k].name, l);
     }
 
     private void settingsDialog() {

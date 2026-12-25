@@ -76,7 +76,20 @@ final class Kits {
         k("Hard Rock", "rock", "sn16", null, null, null, "rock", -2f, -3f, -3f, -1f, .95f, 4, 2, .3f),
         k("Brush Jazz", "jazz", "snbrush", "jazz", null, null, null, -1f, 0, 0, -1f, .8f, 0, -3, 0),
         k("Cinema", "modern", "sn22", "rock", "rock", null, "jazz", -4f, -4f, -5f, -2f, 1f, 6, 0, .15f),
+        k("Worship", "studio", "sn14p", "rock", "studio", "jazz", "studio", -1f, -1f, 0, -1f, 1f, 3, -1, 0),
+        k("Piseiro", "modern", "sn10", "rock", "studio", "modern", "studio", 1f, 3f, 2f, 2f, .4f, 3, 4, .1f),
     };
+
+    /** O Piseiro mostra duas peças extras na tela: sino e pedal de chimbal. */
+    static boolean hasExtras(int kit) { return Look.ALL[kit].id.equals("piseiro"); }
+
+    static String padName(int kit, int pad) {
+        if (hasExtras(kit)) {
+            if (pad == Pads.BELL) return "Sino";
+            if (pad == Pads.HH_PEDAL) return "Pedal HH";
+        }
+        return Pads.NAMES[pad];
+    }
 
     /** Pasta de assets de uma peça de um slot. */
     private static String dirFor(Context ctx, int kit, int slot, Config cfg) throws IOException {
