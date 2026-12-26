@@ -286,11 +286,11 @@ public final class DrumView extends View {
     /** {frequência Hz, amortecimento, inclinação máxima em graus, giro no plano em graus, quique}. */
     private static float[] model(int cls, boolean loose) {
         switch (cls) {
-            case C_HAT: return loose ? new float[]{1.6f, .07f, 34f, 9f, .8f}    // aberto: mole, largo e demorado
-                                     : new float[]{7f, .20f, 4f, .6f, .1f};       // fechado: duro, tremor curto
-            case C_SPLASH: return new float[]{3.1f, .04f, 22f, 7f, .25f};
-            case C_CHINA: return new float[]{2.0f, .03f, 26f, 8f, .25f};
-            case C_CYMBAL: return new float[]{2.4f, .026f, 25f, 8f, .25f};    // ressoa por vários segundos
+            case C_HAT: return loose ? new float[]{1.3f, .085f, 38f, 10f, .8f}    // aberto: mole, largo e demorado
+                                     : new float[]{6f, .20f, 5f, .6f, .1f};       // fechado: duro, tremor curto
+            case C_SPLASH: return new float[]{2.1f, .06f, 28f, 8f, .25f};
+            case C_CHINA: return new float[]{1.5f, .045f, 32f, 9f, .25f};
+            case C_CYMBAL: return new float[]{1.7f, .05f, 32f, 9f, .25f};    // ressoa por vários segundos
             case C_PEDAL: return new float[]{9f, .35f, 0f, 0f, 1f};
             default: return new float[]{10f, .2f, 2.6f, .25f, 1f};               // tambor: firme
         }
@@ -365,6 +365,7 @@ public final class DrumView extends View {
      * ponto de apoio (hx,hy), giro no plano e quique; a luz vem de cima, então o lado que desce escurece.
      */
     private void drawSprung(Canvas c, Bitmap bmp, RectF r, Spring sp, int cls, float hx, float hy) {
+        float gx = 0, gy = 0;
         boolean shaded = false;
         if (sp.moving()) {
             if (cls == C_PEDAL) {
@@ -373,13 +374,19 @@ public final class DrumView extends View {
                 c.translate(0, -r.bottom);
             } else {
                 camera.save();
-                camera.setLocation(0, 0, -Math.max(3f, r.width() * 1.1f / 72f));
+                camera.setLocation(0, 0, -Math.max(2f, r.width() * .42f / 72f));  // câmera perto: perspectiva forte
                 camera.rotateX(sp.ax);
                 camera.rotateY(sp.ay);
                 camera.getMatrix(camM);
                 camera.restore();
                 camM.preTranslate(-hx, -hy);
                 camM.postTranslate(hx, hy);
+                // Lado que vem para perto da câmera: ficou maior depois da projeção.
+                float L = r.width() * .25f;
+                float[] q = {hx + L, hy, hx - L, hy, hx, hy + L, hx, hy - L};
+                camM.mapPoints(q);
+                gx = (float) (Math.hypot(q[0] - hx, q[1] - hy) - Math.hypot(q[2] - hx, q[3] - hy)) / L;
+                gy = (float) (Math.hypot(q[4] - hx, q[5] - hy) - Math.hypot(q[6] - hx, q[7] - hy)) / L;
                 c.concat(camM);
                 c.rotate(sp.yaw, hx, hy);
                 float sc = cls <= C_CYMBAL ? 1 + .015f * sp.z : 1 - .035f * sp.z;
@@ -387,14 +394,25 @@ public final class DrumView extends View {
                 shaded = true;
             }
         }
-        if (shaded) {
-            int g = Math.max(-34, Math.min(34, (int) (sp.ax * 1.5f + sp.ay * 1.0f)));
-            photoPaint.setColorFilter(g >= 0 ? new LightingColorFilter(0xFFFFFFFF, Color.rgb(g, g, g))
-                    : new LightingColorFilter(Color.rgb(255 + g, 255 + g, 255 + g), 0));
+        float g = (float) Math.hypot(gx, gy);
+        if (shaded && g > .004f) {
+            // A luz vem de cima: o lado que se afasta escurece e o que se aproxima clareia, com degradê sobre a peça.
+            float k = Math.min(1f, g * 3.2f), ext = r.width() * .26f, dx = gx / g * ext, dy = gy / g * ext;
+            int layer = c.saveLayer(r, null);
+            c.drawBitmap(bmp, null, r, photoPaint);
+            shade.setShader(new LinearGradient(hx - dx, hy - dy, hx + dx, hy + dy,
+                    new int[]{Color.argb((int) (150 * k), 0, 0, 0), 0x00000000, Color.argb((int) (70 * k), 255, 255, 255)},
+                    new float[]{0f, .5f, 1f}, Shader.TileMode.CLAMP));
+            shade.setXfermode(srcAtop);
+            c.drawRect(r, shade);
+            c.restoreToCount(layer);
+        } else {
+            c.drawBitmap(bmp, null, r, photoPaint);
         }
-        c.drawBitmap(bmp, null, r, photoPaint);
-        photoPaint.setColorFilter(null);
     }
+
+    private final Paint shade = new Paint();
+    private final PorterDuffXfermode srcAtop = new PorterDuffXfermode(PorterDuff.Mode.SRC_ATOP);
 
     private void drawPhoto(Canvas c) {
         if (photoBg != null) {
