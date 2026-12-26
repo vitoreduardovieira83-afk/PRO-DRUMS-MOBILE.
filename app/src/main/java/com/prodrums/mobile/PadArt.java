@@ -13,8 +13,8 @@ import java.util.Map;
  * redimensionadas uma única vez. Tocar não redesenha nada.
  */
 final class PadArt {
-    /** Folga ao redor da peça, em múltiplos do raio (igual ao renderizador 3D). */
-    static final float MARGIN = 1.16f;
+    /** Folga ao redor da peça, em múltiplos do raio (igual a tools/skin_kits.py). */
+    static final float MARGIN = 1.8f;
 
     private static AssetManager assets;
     private static final Map<String, Bitmap> sources = new LinkedHashMap<String, Bitmap>(16, .75f, true) {
