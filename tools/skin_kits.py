@@ -92,7 +92,7 @@ def drum(src, hx, hy, rx):
 
 def cymbal(src, rot=0):
     if rot:
-        src = src.rotate(rot, resample=Image.BICUBIC)
+        src = src.rotate(rot, resample=Image.BICUBIC, expand=True)
     a = np.asarray(src)[..., 3] > 40
     ys, xs = np.nonzero(a)
     cx, cy = (xs.min() + xs.max()) / 2, (ys.min() + ys.max()) / 2
@@ -126,9 +126,9 @@ def main():
             "kick": fit(load(1).crop((225, 0, 372, 512)), 1.9 * R),  # so o pedal, sem a barra
             "pedal": fit(load(12), 2.0 * R),
             "hat": cymbal(tone_cymbal(load(13), idx * 3 + 3)),
-            "crash": cymbal(tone_cymbal(load(14), idx * 3)),
+            "crash": cymbal(tone_cymbal(load(14), idx * 3), -65),  # logo na horizontal
             "crash2": cymbal(tone_cymbal(load(11), idx * 3 + 2)),
-            "ride": cymbal(tone_cymbal(load(14), idx * 3 + 1), 14),
+            "ride": cymbal(tone_cymbal(load(13), idx * 3 + 1), 8),
             "bell": cymbal(tone_cymbal(load(9), idx * 3 + 4)),
         }
         for name, im in pieces.items():
