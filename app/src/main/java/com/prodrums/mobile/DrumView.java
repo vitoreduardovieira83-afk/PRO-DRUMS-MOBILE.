@@ -14,10 +14,13 @@ public final class DrumView extends View {
         {.590f, .844f, .273f}, {.465f, .554f, .249f}, {.355f, .313f, .205f}, {.761f, .306f, .229f}, {.783f, .681f, .215f},
         {.181f, .465f, .180f}, {.218f, .682f, .214f}, {.170f, .882f, .155f}, {.227f, .131f, .224f},
         {.802f, .118f, .198f}, {.781f, .496f, .205f}, {.505f, .100f, .135f}};
+    // Posições padrão (x, y em fração da tela; raio em fração da altura). Estilo kit real visto de cima:
+    // chimbais à esquerda, crash no alto à esquerda, toms no alto, caixa à esquerda do centro,
+    // pedal do bumbo no meio, surdo grande à direita, china e ride na direita.
     private static final float[][] LANDSCAPE = {
-        {.551f, .711f, .289f}, {.356f, .731f, .265f}, {.421f, .262f, .258f}, {.636f, .262f, .257f}, {.758f, .721f, .276f},
-        {.108f, .428f, .250f}, {.112f, .770f, .230f}, {.218f, .814f, .170f}, {.232f, .282f, .286f},
-        {.877f, .292f, .288f}, {.902f, .705f, .228f}, {.737f, .167f, .160f}};
+        {.500f, .800f, .260f}, {.360f, .640f, .245f}, {.445f, .240f, .205f}, {.610f, .240f, .205f}, {.740f, .680f, .285f},
+        {.092f, .440f, .205f}, {.102f, .790f, .195f}, {.215f, .850f, .150f}, {.250f, .200f, .220f},
+        {.770f, .150f, .190f}, {.915f, .420f, .205f}, {.540f, .470f, .105f}};
     /** Ordem de desenho, de baixo para cima. O toque vale para a peça de cima. */
     private static final int[] BASE_ORDER = {Pads.KICK, Pads.TOM1, Pads.TOM2, Pads.FLOOR, Pads.CRASH1, Pads.CRASH2,
             Pads.RIDE, Pads.HH_OPEN, Pads.HH_CLOSED, Pads.SNARE};
@@ -66,7 +69,7 @@ public final class DrumView extends View {
         setSoundEffectsEnabled(false);
     }
 
-    private String key() { return (getWidth() > getHeight() ? "land3." : "port3.") + kit + "."; }
+    private String key() { return (getWidth() > getHeight() ? "land4." : "port4.") + kit + "."; }
 
     /** Faixas laterais ocupadas pela câmera: o cenário cobre tudo, as peças não. */
     void setSafeArea(int left, int right) {

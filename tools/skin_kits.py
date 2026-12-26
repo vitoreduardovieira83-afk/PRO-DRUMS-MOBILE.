@@ -123,12 +123,12 @@ def main():
             "tom": drum(tom, 235, 228, 200),
             "snare": drum(snare, 255, 248, 204),
             "floor": drum(floor, 256, 192, 232),
-            "kick": fit(load(1), 1.9 * R),
+            "kick": fit(load(1).crop((225, 0, 372, 512)), 1.9 * R),  # so o pedal, sem a barra
             "pedal": fit(load(12), 2.0 * R),
             "hat": cymbal(tone_cymbal(load(13), idx * 3 + 3)),
-            "crash": cymbal(tone_cymbal(load(14), idx * 3), 35),
+            "crash": cymbal(tone_cymbal(load(14), idx * 3)),
             "crash2": cymbal(tone_cymbal(load(11), idx * 3 + 2)),
-            "ride": cymbal(tone_cymbal(load(14), idx * 3 + 1), 200),
+            "ride": cymbal(tone_cymbal(load(14), idx * 3 + 1), 14),
             "bell": cymbal(tone_cymbal(load(9), idx * 3 + 4)),
         }
         for name, im in pieces.items():
