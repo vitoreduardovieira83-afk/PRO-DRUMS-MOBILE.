@@ -16,7 +16,7 @@ public final class DrumView extends View {
         {.802f, .118f, .198f}, {.781f, .496f, .205f}, {.505f, .100f, .135f}};
     private static final float[][] LANDSCAPE = {
         {.551f, .711f, .289f}, {.356f, .731f, .265f}, {.421f, .262f, .258f}, {.636f, .262f, .257f}, {.758f, .721f, .276f},
-        {.108f, .428f, .250f}, {.112f, .770f, .230f}, {.218f, .814f, .170f}, {.252f, .290f, .286f},
+        {.108f, .428f, .250f}, {.112f, .770f, .230f}, {.218f, .814f, .170f}, {.232f, .282f, .286f},
         {.877f, .292f, .288f}, {.902f, .705f, .228f}, {.737f, .167f, .160f}};
     /** Ordem de desenho, de baixo para cima. O toque vale para a peça de cima. */
     private static final int[] BASE_ORDER = {Pads.KICK, Pads.TOM1, Pads.TOM2, Pads.FLOOR, Pads.CRASH1, Pads.CRASH2,

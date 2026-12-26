@@ -12,6 +12,7 @@ OUT = os.path.join(ROOT, "app/src/main/assets/art")
 S = 640          # lado do quadrado de saida
 M = 1.8          # PadArt.MARGIN
 R = S / (2 * M)  # raio da peca (pele/prato) dentro do quadrado
+CYM = .82        # prato desenhado um pouco menor que a zona de toque, para nao cobrir os vizinhos
 
 
 def load(n):
@@ -96,7 +97,7 @@ def cymbal(src, rot=0):
     ys, xs = np.nonzero(a)
     cx, cy = (xs.min() + xs.max()) / 2, (ys.min() + ys.max()) / 2
     rad = (xs.max() - xs.min()) / 2
-    return place(src, cx, cy, R / rad * 1.0, S / 2, S / 2)
+    return place(src, cx, cy, R * CYM / rad, S / 2, S / 2)
 
 
 def fit(src, size):
