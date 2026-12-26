@@ -42,8 +42,10 @@ public final class DrumView extends View {
     private Bitmap photoBg;
     private float ox, oy, dw, dh;
     private long[] photoHitAt = new long[0];
-    private float[] photoVel = new float[0];
-    private int[] photoHits = new int[0];
+    private Spring[] spring = new Spring[0];
+    private long lastPhysics;
+    private final android.graphics.Camera camera = new android.graphics.Camera();
+    private final Matrix camM = new Matrix();
     private final Paint photoPaint = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
     private final Matrix photoM = new Matrix();
     private int kit, safeLeft, safeRight;
@@ -87,8 +89,8 @@ public final class DrumView extends View {
         for (PhotoKit.Pad p : photo) if (p.bmp == null) p.bmp = PhotoKit.decode(ctx, base + p.file + ".webp");
         if (photoHitAt.length != photo.size()) {
             photoHitAt = new long[photo.size()];
-            photoVel = new float[photo.size()];
-            photoHits = new int[photo.size()];
+            spring = new Spring[photo.size()];
+            for (int k = 0; k < spring.length; k++) spring[k] = new Spring();
         }
         dw = Math.min(usable(), getHeight() * PhotoKit.ASPECT);
         dh = dw / PhotoKit.ASPECT;
@@ -157,7 +159,7 @@ public final class DrumView extends View {
     void flash(int slot) {
         if (photo != null) {
             for (int i = 0; i < photo.size(); i++)
-                if (photo.get(i).slot == slot) strike(i, .8f);
+                if (photo.get(i).slot == slot) strike(i, .8f, 0, 0);
             postInvalidateOnAnimation();
             return;
         }
@@ -240,24 +242,91 @@ public final class DrumView extends View {
         else v = 1 - Math.max(0, Math.min(1, (d - plateau) / (1 - plateau))) * .85f;
         v = (float) Math.pow(v, 1f / cfg.get("sens", 1f));
         Engine.trigger(p.slot, v);
-        strike(i, v);
+        float hr = Math.max(1, p.radius * pw);
+        strike(i, v, (l[2] - (p.cx - .5f) * pw) / hr, (l[3] - (p.cy - .5f) * ph) / hr);
         postInvalidateOnAnimation();
     }
 
-    /** Movimento restante (0..1) de uma peça, para uma nova batida somar com o que ainda balança. */
-    private float residual(int i, long now) {
-        PhotoKit.Pad p = photo.get(i);
-        float t = (now - photoHitAt[i]) / 1000f;
-        return photoVel[i] * (float) Math.exp(-t / tau(p));
+    /** Estado físico de uma peça: inclinação em dois eixos, giro no plano e afundamento/quique. */
+    private static final class Spring {
+        float ax, ay, vx, vy, yaw, vyaw, z, vz;
+        boolean loose;  // chimbal solto (aberto) ou preso (fechado)
+        boolean moving() {
+            return Math.abs(ax) + Math.abs(ay) + Math.abs(yaw) + Math.abs(vx) * .05f + Math.abs(vy) * .05f
+                    + Math.abs(z) * 30 + Math.abs(vz) * .5f > .02f;
+        }
     }
 
-    private static float tau(PhotoKit.Pad p) { return p.cymbal ? (p.slot == Pads.S_HHC ? .35f : .75f) : p.pedal ? .09f : .22f; }
+    /** Frequência (Hz), amortecimento, inclinação máxima (graus), giro máximo (graus) e quique da peça. */
+    private static float[] model(PhotoKit.Pad p, boolean loose) {
+        if (p.hat) return loose ? new float[]{1.9f, .085f, 11f, 3f, .7f}   // aberto: mole, balança largo e demora
+                                : new float[]{7.5f, .24f, 2.2f, .3f, .1f};   // fechado: duro e curto
+        if (p.cymbal) {
+            if (p.slot == 11) return new float[]{3.5f, .05f, 8f, 2.2f, .2f};   // splash: rápido e leve
+            if (p.slot == 12) return new float[]{2.3f, .04f, 9f, 2.6f, .2f};    // china: pesado e longo
+            return new float[]{2.9f, .035f, 8.5f, 2.4f, .2f};                     // prato: ressoa por vários segundos
+        }
+        if (p.pedal) return new float[]{9f, .35f, 0f, 0f, 1f};
+        return new float[]{10f, .22f, 1.6f, .15f, 1f};                           // tambor: firme
+    }
 
-    private void strike(int i, float v) {
-        long now = SystemClock.uptimeMillis();
-        photoVel[i] = Math.min(1f, Math.max(v, residual(i, now) * .8f));
-        photoHitAt[i] = now;
-        photoHits[i]++;
+    /** Batida na peça i com força v; (ux,uy) = onde bateu em relação ao centro, em raios (0 = centro). */
+    private boolean physicsIdle = true;
+
+    private void strike(int i, float v, float ux, float uy) {
+        if (physicsIdle) { lastPhysics = SystemClock.uptimeMillis(); physicsIdle = false; }
+        PhotoKit.Pad p = photo.get(i);
+        if (p.hatPedal) {  // o pedal do chimbal aberto solta o prato do chimbal
+            for (int j = 0; j < photo.size(); j++) if (photo.get(j).hat) strike(j, v * .8f, ux, uy, true);
+        }
+        strike(i, v, ux, uy, false);
+    }
+
+    private void strike(int i, float v, float ux, float uy, boolean fromOpen) {
+        PhotoKit.Pad p = photo.get(i);
+        Spring s = spring[i];
+        if (p.hat) s.loose = fromOpen;
+        float[] m = model(p, s.loose);
+        float w = (float) (2 * Math.PI * m[0]);
+        float mag = Math.min(1f, (float) Math.hypot(ux, uy));
+        float k = .45f + .55f * mag;                       // batida na borda inclina mais que no centro
+        float dirx = mag > .05f ? ux / mag : (float) Math.cos(photoRand), diry = mag > .05f ? uy / mag : (float) Math.sin(photoRand);
+        photoRand += 2.4f;                                 // sem direção (MIDI): varia a cada batida
+        float a = m[2] * (float) Math.pow(v, 1.3) * k;
+        s.vx += a * w * diry;                              // borda de baixo afunda: gira em torno do eixo X
+        s.vy += a * w * 1.12f * dirx;
+        s.vyaw += m[3] * w * .6f * (dirx >= 0 ? 1 : -1) * v;
+        s.vz += m[4] * v * w * (p.cymbal ? .5f : .55f);
+    }
+
+    private float photoRand = 1f;
+
+    /** Integra as molas até agora, em passos fixos pequenos (estável mesmo com quadros lentos). */
+    private boolean stepPhysics(long now) {
+        float left = Math.min(.05f, Math.max(0, (now - lastPhysics) / 1000f));
+        lastPhysics = now;
+        boolean any = false;
+        final float dt = 1f / 240f;
+        for (int i = 0; i < photo.size(); i++) {
+            PhotoKit.Pad p = photo.get(i);
+            Spring s = spring[i];
+            float[] m = model(p, s.loose);
+            float w = (float) (2 * Math.PI * m[0]), wy = w * 1.12f, z = m[1];
+            float wyaw = (float) (2 * Math.PI * .9f), wz = (float) (2 * Math.PI * (p.cymbal ? 5.5f : m[0] * 1.2f));
+            float zz = p.hat && !s.loose ? .6f : p.cymbal ? .25f : .45f;
+            for (float t = left; t > 0; t -= dt) {
+                float h = Math.min(dt, t);
+                s.vx += (-w * w * s.ax - 2 * z * w * s.vx) * h;
+                s.vy += (-wy * wy * s.ay - 2 * z * wy * s.vy) * h;
+                s.vyaw += (-wyaw * wyaw * s.yaw - 2 * .12f * wyaw * s.vyaw) * h;
+                s.vz += (-wz * wz * s.z - 2 * zz * wz * s.vz) * h;
+                s.ax += s.vx * h; s.ay += s.vy * h; s.yaw += s.vyaw * h; s.z += s.vz * h;
+            }
+            if (s.moving()) any = true;
+            else { s.ax = s.ay = s.vx = s.vy = s.yaw = s.vyaw = s.z = s.vz = 0; }
+        }
+        physicsIdle = !any;
+        return any;
     }
 
     private void drawPhoto(Canvas c) {
@@ -276,47 +345,48 @@ public final class DrumView extends View {
             c.drawColor(0xFF101010);
         }
         long now = SystemClock.uptimeMillis();
-        boolean animating = false;
+        boolean animating = stepPhysics(now);
         for (int i = 0; i < photo.size(); i++) {
             PhotoKit.Pad p = photo.get(i);
             if (p.bmp == null) continue;
             float pw = p.w * dw, ph = p.h * dh, cx = ox + (p.x + p.w / 2) * dw, cy = oy + (p.y + p.h / 2) * dh;
-            float t = (now - photoHitAt[i]) / 1000f;
-            float env = photoVel[i] * (float) Math.exp(-t / tau(p));  // amplitude que ainda resta
-            boolean moving = env > .004f;
-            animating |= moving;
+            Spring sp = spring[i];
             c.save();
-            if (moving) {
-                float w = (float) (2 * Math.PI * t);
-                float side = (photoHits[i] & 1) == 0 ? 1 : -1;
-                if (p.cymbal) {
-                    // Prato no pedestal: inclina e balança, amortecendo; o eixo alterna a cada batida.
-                    float s1 = (float) Math.sin(w * 3.1f), s2 = (float) Math.sin(w * 2.3f + 1.1f);
-                    c.translate(cx, cy);
-                    c.rotate(p.rot + side * 4.5f * env * s1);
-                    c.scale(1 + .012f * env * s2, 1 - .05f * env * Math.abs(s1) - .02f * env * s2);
-                    c.translate(side * .004f * pw * env * s2, .008f * ph * env * s1);
-                } else if (p.pedal) {
-                    // Pedal: a base fica parada e o corpo afunda e volta.
-                    c.translate(cx, cy + ph / 2);
-                    c.rotate(p.rot);
-                    c.scale(1, 1 - .035f * env);
+            c.translate(cx, cy);
+            c.rotate(p.rot);
+            boolean shaded = false;
+            if (sp.moving()) {
+                float hx = (p.cx - .5f) * pw, hy = (p.cy - .5f) * ph;  // eixo do pedestal: centro da peça
+                if (p.pedal) {
+                    c.translate(0, ph / 2);
+                    c.scale(1, 1 - .035f * sp.z);
                     c.translate(0, -ph / 2);
                 } else {
-                    // Tambor: a pele afunda, o conjunto estremece no suporte e volta com um repique.
-                    float press = (float) Math.cos(w * 7.5f);
-                    c.translate(cx, cy);
-                    c.rotate(p.rot + side * .9f * env * (float) Math.sin(w * 5.2f));
-                    float k = 1 - .04f * env * press;
-                    c.scale(k, k);
-                    c.translate(0, .006f * ph * env * press);
+                    // Rotação 3D de verdade (com perspectiva) em torno do ponto de apoio.
+                    camera.save();
+                    camera.setLocation(0, 0, -Math.max(4f, pw * 1.6f / 72f));
+                    camera.rotateX(sp.ax);
+                    camera.rotateY(sp.ay);
+                    camera.getMatrix(camM);
+                    camera.restore();
+                    camM.preTranslate(-hx, -hy);
+                    camM.postTranslate(hx, hy);
+                    c.concat(camM);
+                    c.rotate(sp.yaw, hx, hy);
+                    float sc = p.cymbal ? 1 + .012f * sp.z : 1 - .035f * sp.z;
+                    c.scale(sc, sc, hx, hy);
+                    shaded = true;
                 }
-            } else {
-                c.translate(cx, cy);
-                c.rotate(p.rot);
+                animating = true;
             }
             rect.set(-pw / 2, -ph / 2, pw / 2, ph / 2);
+            if (shaded) {  // a luz do estúdio vem de cima: lado que desce escurece um pouco, o que sobe clareia
+                int g = Math.max(-26, Math.min(26, (int) (sp.ax * 1.6f + sp.ay * 1.0f)));
+                photoPaint.setColorFilter(new LightingColorFilter(0xFFFFFFFF, Color.rgb(Math.max(0, g), Math.max(0, g), Math.max(0, g))));
+                if (g < 0) photoPaint.setColorFilter(new LightingColorFilter(Color.rgb(255 + g, 255 + g, 255 + g), 0));
+            }
             c.drawBitmap(p.bmp, null, rect, photoPaint);
+            photoPaint.setColorFilter(null);
             c.restore();
         }
         if (animating) postInvalidateOnAnimation();
