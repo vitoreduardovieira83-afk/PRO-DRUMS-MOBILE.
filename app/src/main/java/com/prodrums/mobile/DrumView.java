@@ -23,10 +23,10 @@ public final class DrumView extends View {
         {.765f, .180f, .270f}, {.880f, .530f, .290f}, {.365f, .088f, .125f}};
     // Raios proporcionais aos pratos reais: hi-hat 14", crash 18" e 20", ride 22" (o maior prato do kit).
     /** Ordem de desenho, de baixo para cima. O toque vale para a peça de cima. */
-    private static final int[] BASE_ORDER = {Pads.KICK, Pads.TOM1, Pads.TOM2, Pads.FLOOR, Pads.CRASH1, Pads.CRASH2,
-            Pads.RIDE, Pads.BELL, Pads.HH_OPEN, Pads.HH_CLOSED, Pads.SNARE};
-    private static final int[] EXTRA_ORDER = {Pads.KICK, Pads.TOM1, Pads.TOM2, Pads.FLOOR, Pads.CRASH1, Pads.CRASH2,
-            Pads.RIDE, Pads.BELL, Pads.HH_OPEN, Pads.HH_CLOSED, Pads.SNARE, Pads.HH_PEDAL};
+    private static final int[] BASE_ORDER = {Pads.KICK, Pads.TOM1, Pads.TOM2, Pads.FLOOR, Pads.CRASH2,
+            Pads.RIDE, Pads.HH_OPEN, Pads.HH_CLOSED, Pads.SNARE, Pads.CRASH1, Pads.BELL};
+    private static final int[] EXTRA_ORDER = {Pads.KICK, Pads.TOM1, Pads.TOM2, Pads.FLOOR, Pads.CRASH2,
+            Pads.RIDE, Pads.HH_OPEN, Pads.HH_CLOSED, Pads.SNARE, Pads.HH_PEDAL, Pads.CRASH1, Pads.BELL};
     /** Posição das peças extras do Piseiro (paisagem): um sino no centro e um pedal no canto. */
     private static final float[][] EXTRA_LAND = {{.529f, .478f, .105f}, {.062f, .125f, .098f}};  // [0] sem uso
     private int[] ORDER = BASE_ORDER;
@@ -73,7 +73,7 @@ public final class DrumView extends View {
         setSoundEffectsEnabled(false);
     }
 
-    private String key() { return (getWidth() > getHeight() ? "land7." : "port7.") + kit + "."; }
+    private String key() { return (getWidth() > getHeight() ? "land8." : "port8.") + kit + "."; }
 
     /** Faixas laterais ocupadas pela câmera: o cenário cobre tudo, as peças não. */
     void setSafeArea(int left, int right) {
@@ -463,10 +463,15 @@ public final class DrumView extends View {
     private int padAt(float x, float y) {
         if (photo != null) return photoAt(x, y);
         // Primeiro a peça visível sob o dedo; fora de todas, a mais próxima.
+        // O crash 1 é desenhado na frente; o toque no corpo dele (70% do raio) vale para ele, e a borda cede ao chimbal e à caixa.
+        if (Math.hypot(x - pos[Pads.BELL][0], y - pos[Pads.BELL][1]) <= pos[Pads.BELL][2]) return Pads.BELL;
+        if (Math.hypot(x - pos[Pads.CRASH1][0], y - pos[Pads.CRASH1][1]) <= pos[Pads.CRASH1][2] * .7f) return Pads.CRASH1;
         for (int k = ORDER.length - 1; k >= 0; k--) {
             int i = ORDER[k];
+            if (i == Pads.CRASH1 || i == Pads.BELL) continue;
             if (Math.hypot(x - pos[i][0], y - pos[i][1]) <= pos[i][2]) return i;
         }
+        if (Math.hypot(x - pos[Pads.CRASH1][0], y - pos[Pads.CRASH1][1]) <= pos[Pads.CRASH1][2]) return Pads.CRASH1;
         int best = -1;
         float bestD = 1.15f;
         for (int i : ORDER) {
