@@ -23,10 +23,10 @@ public final class DrumView extends View {
         {.765f, .180f, .270f}, {.880f, .530f, .290f}, {.350f, .092f, .125f}};
     // Raios proporcionais aos pratos reais: hi-hat 14", crash 18" e 20", ride 22" (o maior prato do kit).
     /** Ordem de desenho, de baixo para cima. O toque vale para a peça de cima. */
-    private static final int[] BASE_ORDER = {Pads.KICK, Pads.TOM1, Pads.TOM2, Pads.FLOOR, Pads.CRASH1, Pads.CRASH2,
-            Pads.RIDE, Pads.BELL, Pads.HH_OPEN, Pads.HH_CLOSED, Pads.SNARE};
-    private static final int[] EXTRA_ORDER = {Pads.KICK, Pads.TOM1, Pads.TOM2, Pads.FLOOR, Pads.CRASH1, Pads.CRASH2,
-            Pads.RIDE, Pads.BELL, Pads.HH_OPEN, Pads.HH_CLOSED, Pads.SNARE, Pads.HH_PEDAL};
+    private static final int[] BASE_ORDER = {Pads.KICK, Pads.TOM1, Pads.TOM2, Pads.FLOOR, Pads.CRASH2,
+            Pads.RIDE, Pads.BELL, Pads.HH_OPEN, Pads.HH_CLOSED, Pads.SNARE, Pads.CRASH1};
+    private static final int[] EXTRA_ORDER = {Pads.KICK, Pads.TOM1, Pads.TOM2, Pads.FLOOR, Pads.CRASH2,
+            Pads.RIDE, Pads.BELL, Pads.HH_OPEN, Pads.HH_CLOSED, Pads.SNARE, Pads.HH_PEDAL, Pads.CRASH1};
     /** Posição das peças extras do Piseiro (paisagem): um sino no centro e um pedal no canto. */
     private static final float[][] EXTRA_LAND = {{.529f, .478f, .105f}, {.062f, .125f, .098f}};  // [0] sem uso
     private int[] ORDER = BASE_ORDER;
