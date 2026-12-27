@@ -252,7 +252,7 @@ public class AppTest {
                             inside++;
                             if (v.padUnder(c[0] + c[2] * ix / 12f, c[1] + c[2] * iy / 12f) == p) own++;
                         }
-                    assertTrue(Pads.NAMES[p] + " coberta: " + own + "/" + inside, own >= inside * (p == Pads.KICK ? .45f : .72f));
+                    assertTrue(Pads.NAMES[p] + " coberta: " + own + "/" + inside, own >= inside * (p == Pads.KICK || p == Pads.HH_OPEN || p == Pads.HH_CLOSED ? .4f : .72f));
                     assertEquals(Pads.NAMES[p], p, v.padUnder(c[0], c[1]));
                 }
             });

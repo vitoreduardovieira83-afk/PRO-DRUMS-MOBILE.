@@ -12,14 +12,14 @@ public final class DrumView extends View {
     // x, y (fração da tela) e raio (fração da unidade) de cada peça, na ordem de Pads.
     private static final float[][] PORTRAIT = {
         {.590f, .844f, .273f}, {.465f, .554f, .249f}, {.355f, .313f, .205f}, {.761f, .306f, .229f}, {.783f, .681f, .215f},
-        {.181f, .465f, .180f}, {.218f, .682f, .214f}, {.170f, .882f, .155f}, {.227f, .131f, .224f},
+        {.200f, .615f, .200f}, {.200f, .575f, .200f}, {.170f, .882f, .155f}, {.227f, .131f, .224f},
         {.802f, .118f, .198f}, {.781f, .496f, .205f}, {.505f, .100f, .135f}};
     // Posições padrão (x, y em fração da tela; raio em fração da altura). Estilo kit real visto de cima:
     // chimbais à esquerda, crash no alto à esquerda, toms no alto, caixa à esquerda do centro,
     // pedal do bumbo no meio, surdo grande à direita, china e ride na direita.
     private static final float[][] LANDSCAPE = {
         {.515f, .725f, .215f}, {.405f, .665f, .215f}, {.445f, .235f, .180f}, {.595f, .235f, .180f}, {.635f, .700f, .225f},
-        {.105f, .440f, .235f}, {.125f, .780f, .215f}, {.215f, .850f, .150f}, {.255f, .180f, .260f},
+        {.120f, .620f, .245f}, {.120f, .580f, .245f}, {.215f, .850f, .150f}, {.255f, .180f, .260f},
         {.765f, .180f, .270f}, {.880f, .530f, .290f}, {.365f, .088f, .125f}};
     // Raios proporcionais aos pratos reais: hi-hat 14", crash 18" e 20", ride 22" (o maior prato do kit).
     /** Ordem de desenho, de baixo para cima. O toque vale para a peça de cima. */
@@ -73,7 +73,7 @@ public final class DrumView extends View {
         setSoundEffectsEnabled(false);
     }
 
-    private String key() { return (getWidth() > getHeight() ? "land10." : "port10.") + kit + "."; }
+    private String key() { return (getWidth() > getHeight() ? "land11." : "port11.") + kit + "."; }
 
     /** Faixas laterais ocupadas pela câmera: o cenário cobre tudo, as peças não. */
     void setSafeArea(int left, int right) {
@@ -185,6 +185,7 @@ public final class DrumView extends View {
         if (physicsIdle) { lastPhysics = hitAt[pad]; physicsIdle = false; }
         kick(stdSpring[pad], physClass(pad), .8f, 0, 0);
         if (pad == Pads.KICK) pedalStroke(.8f);
+        hatPair(pad, .8f, 0, 0);
         postInvalidateOnAnimation();
     }
 
@@ -469,7 +470,13 @@ public final class DrumView extends View {
         if (Math.hypot(x - pos[Pads.CRASH1][0], y - pos[Pads.CRASH1][1]) <= pos[Pads.CRASH1][2] * .7f) return Pads.CRASH1;
         for (int k = ORDER.length - 1; k >= 0; k--) {
             int i = ORDER[k];
-            if (i == Pads.CRASH1 || i == Pads.BELL) continue;
+            if (i == Pads.CRASH1 || i == Pads.BELL || i == Pads.HH_CLOSED) continue;
+            if (i == Pads.HH_OPEN) {  // chimbal único: metade de cima = fechado, metade de baixo = aberto
+                float mid = (pos[Pads.HH_OPEN][1] + pos[Pads.HH_CLOSED][1]) / 2;
+                if (Math.hypot(x - pos[Pads.HH_CLOSED][0], y - pos[Pads.HH_CLOSED][1]) <= pos[Pads.HH_CLOSED][2]
+                        || Math.hypot(x - pos[i][0], y - pos[i][1]) <= pos[i][2]) return y < mid ? Pads.HH_CLOSED : Pads.HH_OPEN;
+                continue;
+            }
             if (Math.hypot(x - pos[i][0], y - pos[i][1]) <= pos[i][2]) return i;
         }
         if (Math.hypot(x - pos[Pads.CRASH1][0], y - pos[Pads.CRASH1][1]) <= pos[Pads.CRASH1][2]) return Pads.CRASH1;
@@ -517,7 +524,29 @@ public final class DrumView extends View {
         float hr = Math.max(1, g[1] * pos[pad][2]);
         kick(stdSpring[pad], physClass(pad), v, (x - pos[pad][0]) / hr, (y - headY) / hr);
         if (pad == Pads.KICK) pedalStroke(v);
+        hatPair(pad, v, (x - pos[pad][0]) / hr, (y - headY) / hr);
         postInvalidateOnAnimation();
+    }
+
+    private long hatOpenAt;
+
+    /** Chimbal real: ao tocar a metade aberta, o prato de cima se solta e os dois se afastam um pouco; fechado, ficam colados. */
+    private void hatPair(int pad, float v, float ux, float uy) {
+        if (pad == Pads.HH_OPEN) {
+            hatOpenAt = SystemClock.uptimeMillis();
+            stdSpring[Pads.HH_CLOSED].loose = true;
+            kick(stdSpring[Pads.HH_CLOSED], C_HAT, v * .7f, -ux, -uy);
+        } else if (pad == Pads.HH_CLOSED) {
+            hatOpenAt = 0;
+            stdSpring[Pads.HH_CLOSED].loose = false;
+        }
+    }
+
+    /** Afastamento entre os pratos do chimbal (0 = colados, 1 = máximo), logo depois de tocar o aberto. */
+    private float hatGap(long now) {
+        if (hatOpenAt == 0) return 0;
+        float t = (now - hatOpenAt) / 1000f;
+        return t > 1.6f ? 0 : Math.min(1f, t / .06f) * (float) Math.exp(-t / .35f);
     }
 
     @Override public boolean onTouchEvent(MotionEvent e) {
@@ -569,6 +598,9 @@ public final class DrumView extends View {
         for (int i : ORDER) {
             float x = pos[i][0], y = pos[i][1], r = pos[i][2];
             float half = r * PadArt.MARGIN;
+            float gap = hatGap(now);
+            if (i == Pads.HH_CLOSED) y -= gap * r * .14f;
+            else if (i == Pads.HH_OPEN) y += gap * r * .06f;
             c.save();
             c.translate(x, y);
             rect.set(-half, -half, half, half);
@@ -593,6 +625,6 @@ public final class DrumView extends View {
                 paint.setColor(0xFFFFFFFF);
             }
         }
-        if (animating) postInvalidateOnAnimation();
+        if (animating || hatGap(now) > .01f) postInvalidateOnAnimation();
     }
 }
