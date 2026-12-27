@@ -493,12 +493,13 @@ public final class DrumView extends View {
         float v;
         if (mode == 1) v = cfg.get("fixedVel", .85f);
         else if (mode == 2) v = Math.min(1, e.getSize(index) * cfg.get("sizeGain", 5f));
+        else if (pad == Pads.SNARE) v = .9f;  // pele da caixa: mesmo volume e mesmo som em toda a pele
         else v = 1 - Math.max(0, Math.min(1, (d - plateau) / span)) * .85f;
         v = (float) Math.pow(v, 1f / cfg.get("sens", 1f));
 
         int slot = Pads.PAD_SLOTS[pad][0];
-        if (pad == Pads.SNARE && d > .80f) {  // aro: metade de cima rimshot, de baixo cross-stick
-            slot = y < headY ? Pads.S_RIM : Pads.S_SIDE;
+        if (pad == Pads.SNARE && d > .80f) {  // aro: som de aro em toda a borda
+            slot = Pads.S_RIM;
             v = .85f;
         } else if (pad == Pads.HH_OPEN && d > .75f) {
             slot = Pads.S_HHH;
