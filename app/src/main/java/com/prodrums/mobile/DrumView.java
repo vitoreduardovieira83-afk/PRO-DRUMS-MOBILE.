@@ -18,9 +18,9 @@ public final class DrumView extends View {
     // chimbais à esquerda, crash no alto à esquerda, toms no alto, caixa à esquerda do centro,
     // pedal do bumbo no meio, surdo grande à direita, china e ride na direita.
     private static final float[][] LANDSCAPE = {
-        {.520f, .620f, .210f}, {.335f, .735f, .235f}, {.400f, .430f, .190f}, {.630f, .430f, .190f}, {.725f, .745f, .235f},
-        {.100f, .620f, .210f}, {.100f, .580f, .210f}, {.190f, .860f, .150f}, {.115f, .220f, .220f},
-        {.800f, .190f, .240f}, {.900f, .480f, .260f}, {.360f, .140f, .150f}};
+        {.515f, .725f, .215f}, {.405f, .665f, .215f}, {.445f, .235f, .180f}, {.595f, .235f, .180f}, {.635f, .700f, .225f},
+        {.120f, .620f, .245f}, {.120f, .580f, .245f}, {.215f, .850f, .150f}, {.255f, .180f, .260f},
+        {.765f, .180f, .270f}, {.880f, .530f, .290f}, {.365f, .088f, .125f}};
     // Raios proporcionais aos pratos reais: hi-hat 14", crash 18" e 20", ride 22" (o maior prato do kit).
     /** Ordem de desenho, de baixo para cima. O toque vale para a peça de cima. */
     private static final int[] BASE_ORDER = {Pads.KICK, Pads.TOM1, Pads.TOM2, Pads.FLOOR, Pads.CRASH2,
@@ -73,7 +73,7 @@ public final class DrumView extends View {
         setSoundEffectsEnabled(false);
     }
 
-    private String key() { return (getWidth() > getHeight() ? "land12." : "port11.") + kit + "."; }
+    private String key() { return (getWidth() > getHeight() ? "land13." : "port11.") + kit + "."; }
 
     /** Faixas laterais ocupadas pela câmera: o cenário cobre tudo, as peças não. */
     void setSafeArea(int left, int right) {
