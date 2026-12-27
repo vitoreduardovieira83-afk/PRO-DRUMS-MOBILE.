@@ -18,21 +18,21 @@ public final class DrumView extends View {
     // chimbais à esquerda, crash no alto à esquerda, toms no alto, caixa à esquerda do centro,
     // pedal do bumbo no meio, surdo grande à direita, china e ride na direita.
     private static final float[][] LANDSCAPE = {
-        {.510f, .815f, .200f}, {.345f, .650f, .225f}, {.440f, .265f, .185f}, {.590f, .265f, .185f}, {.725f, .715f, .245f},
-        {.130f, .450f, .165f}, {.145f, .775f, .155f}, {.215f, .850f, .150f}, {.245f, .215f, .205f},
-        {.745f, .205f, .225f}, {.885f, .500f, .250f}, {.540f, .470f, .105f}};
+        {.515f, .745f, .215f}, {.310f, .650f, .215f}, {.445f, .235f, .180f}, {.595f, .235f, .180f}, {.735f, .700f, .225f},
+        {.115f, .400f, .200f}, {.125f, .770f, .190f}, {.215f, .850f, .150f}, {.225f, .195f, .215f},
+        {.770f, .170f, .230f}, {.890f, .500f, .250f}, {.360f, .080f, .090f}};
     // Raios proporcionais aos pratos reais: hi-hat 14", crash 18" e 20", ride 22" (o maior prato do kit).
     /** Ordem de desenho, de baixo para cima. O toque vale para a peça de cima. */
     private static final int[] BASE_ORDER = {Pads.KICK, Pads.TOM1, Pads.TOM2, Pads.FLOOR, Pads.CRASH1, Pads.CRASH2,
-            Pads.RIDE, Pads.HH_OPEN, Pads.HH_CLOSED, Pads.SNARE};
+            Pads.RIDE, Pads.BELL, Pads.HH_OPEN, Pads.HH_CLOSED, Pads.SNARE};
     private static final int[] EXTRA_ORDER = {Pads.KICK, Pads.TOM1, Pads.TOM2, Pads.FLOOR, Pads.CRASH1, Pads.CRASH2,
-            Pads.RIDE, Pads.HH_OPEN, Pads.HH_CLOSED, Pads.SNARE, Pads.BELL, Pads.HH_PEDAL};
+            Pads.RIDE, Pads.BELL, Pads.HH_OPEN, Pads.HH_CLOSED, Pads.SNARE, Pads.HH_PEDAL};
     /** Posição das peças extras do Piseiro (paisagem): um sino no centro e um pedal no canto. */
-    private static final float[][] EXTRA_LAND = {{.529f, .478f, .105f}, {.062f, .125f, .098f}};
+    private static final float[][] EXTRA_LAND = {{.529f, .478f, .105f}, {.062f, .125f, .098f}};  // [0] sem uso
     private int[] ORDER = BASE_ORDER;
 
     /** Peças retiradas da tela. Os sons continuam disponíveis para MIDI e gravações antigas. */
-    static boolean hidden(int pad) { return pad == Pads.HH_PEDAL || pad == Pads.BELL; }
+    static boolean hidden(int pad) { return pad == Pads.HH_PEDAL; }
 
     private final Config cfg;
     private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -48,6 +48,9 @@ public final class DrumView extends View {
     private long[] photoHitAt = new long[0];
     private Spring[] spring = new Spring[0];
     private final Spring[] stdSpring = new Spring[Pads.COUNT];
+    private final Spring[] pedSpring = {new Spring(), new Spring()};  // pedal duplo: um pé de cada vez
+    private final Bitmap[] pedalArt = new Bitmap[2];
+    private int kickSide;
     {
         for (int k = 0; k < Pads.COUNT; k++) stdSpring[k] = new Spring();
         stdSpring[Pads.HH_OPEN].loose = true;
@@ -118,7 +121,6 @@ public final class DrumView extends View {
         float[][] def = getWidth() > getHeight() ? LANDSCAPE : PORTRAIT;
         if (Kits.hasExtras(kit) && getWidth() > getHeight()) {
             def = def.clone();
-            def[Pads.BELL] = EXTRA_LAND[0];
             def[Pads.HH_PEDAL] = EXTRA_LAND[1];
         }
         for (int i = 0; i < Pads.COUNT; i++) {
@@ -154,6 +156,8 @@ public final class DrumView extends View {
         Look look = Look.ALL[kit];
         scenery = PadArt.background(look, getWidth(), getHeight(), pos, Kits.hasExtras(kit));
         for (int i : ORDER) art[i] = PadArt.pad(i, look, pos[i][2], cfg.getBool("names", false));
+        pedalArt[0] = PadArt.extra("kickpedL", look, pos[Pads.KICK][2]);
+        pedalArt[1] = PadArt.extra("kickpedR", look, pos[Pads.KICK][2]);
     }
 
     /** Redesenha depois de uma mudança de aparência. */
@@ -175,12 +179,12 @@ public final class DrumView extends View {
         int pad = Pads.padOfSlot(slot);
         // MIDI pode tocar sons sem peça na tela: acende a peça correspondente.
         if (!Kits.hasExtras(kit)) {
-            if (pad == Pads.BELL) pad = Pads.RIDE;
             if (pad == Pads.HH_PEDAL) pad = Pads.HH_CLOSED;
         }
         hitAt[pad] = SystemClock.uptimeMillis();
         if (physicsIdle) { lastPhysics = hitAt[pad]; physicsIdle = false; }
         kick(stdSpring[pad], physClass(pad), .8f, 0, 0);
+        if (pad == Pads.KICK) pedalStroke(.8f);
         postInvalidateOnAnimation();
     }
 
@@ -268,7 +272,7 @@ public final class DrumView extends View {
         }
     }
 
-    private static final int C_HAT = 0, C_SPLASH = 1, C_CHINA = 2, C_CYMBAL = 3, C_PEDAL = 4, C_DRUM = 5;
+    private static final int C_HAT = 0, C_SPLASH = 1, C_CHINA = 2, C_CYMBAL = 3, C_PEDAL = 4, C_DRUM = 5, C_KICK = 6;
 
     private static int physClass(PhotoKit.Pad p) {
         if (p.hat) return C_HAT;
@@ -282,7 +286,8 @@ public final class DrumView extends View {
             case Pads.CRASH1: case Pads.RIDE: return C_CYMBAL;
             case Pads.CRASH2: return C_CHINA;
             case Pads.BELL: return C_SPLASH;
-            case Pads.KICK: case Pads.HH_PEDAL: return C_PEDAL;
+            case Pads.KICK: return C_KICK;
+            case Pads.HH_PEDAL: return C_PEDAL;
             default: return C_DRUM;
         }
     }
@@ -295,7 +300,8 @@ public final class DrumView extends View {
             case C_SPLASH: return new float[]{2.1f, .06f, 28f, 8f, .25f};
             case C_CHINA: return new float[]{1.5f, .045f, 32f, 9f, .25f};
             case C_CYMBAL: return new float[]{1.7f, .05f, 32f, 9f, .25f};    // ressoa por vários segundos
-            case C_PEDAL: return new float[]{9f, .35f, 0f, 0f, 1f};
+            case C_PEDAL: return new float[]{8f, .28f, 14f, 0f, 1f};              // pedal: a tábua desce e volta
+            case C_KICK: return new float[]{8f, .24f, 2.4f, .2f, 1.6f};          // pele do bumbo vibra
             default: return new float[]{10f, .2f, 2.6f, .25f, 1f};               // tambor: firme
         }
     }
@@ -313,6 +319,12 @@ public final class DrumView extends View {
     }
 
     private boolean physicsIdle = true;
+
+    /** Pedal duplo: cada batida do bumbo desce um pedal, alternando os pés. */
+    private void pedalStroke(float v) {
+        kickSide ^= 1;
+        kick(pedSpring[kickSide], C_PEDAL, v, 0, 1);
+    }
 
     /** Dá o impulso da batida: a borda atingida afunda e a peça passa a oscilar em dois eixos. */
     private void kick(Spring s, int cls, float v, float ux, float uy) {
@@ -340,6 +352,7 @@ public final class DrumView extends View {
             for (int i = 0; i < photo.size(); i++) any |= stepSpring(spring[i], physClass(photo.get(i)), left);
         } else {
             for (int i = 0; i < Pads.COUNT; i++) any |= stepSpring(stdSpring[i], physClass(i), left);
+            for (Spring s : pedSpring) any |= stepSpring(s, C_PEDAL, left);
         }
         physicsIdle = !any;
         return any;
@@ -374,11 +387,7 @@ public final class DrumView extends View {
         // Pratos dos kits normais ficam levemente inclinados para o baterista: elipse de quem olha de cima, sentado.
         float rest = photo != null || cls > C_CYMBAL ? 0f : cls == C_HAT ? 14f : 24f;
         if (sp.moving() || rest > 0) {
-            if (cls == C_PEDAL) {
-                c.translate(0, r.bottom);
-                c.scale(1, 1 - .035f * sp.z);
-                c.translate(0, -r.bottom);
-            } else {
+            {
                 camera.save();
                 camera.setLocation(0, 0, -Math.max(2f, r.width() * .42f / 72f));  // câmera perto: perspectiva forte
                 camera.rotateX(sp.ax + rest);
@@ -500,6 +509,7 @@ public final class DrumView extends View {
         if (physicsIdle) { lastPhysics = hitAt[pad]; physicsIdle = false; }
         float hr = Math.max(1, g[1] * pos[pad][2]);
         kick(stdSpring[pad], physClass(pad), v, (x - pos[pad][0]) / hr, (y - headY) / hr);
+        if (pad == Pads.KICK) pedalStroke(v);
         postInvalidateOnAnimation();
     }
 
@@ -557,6 +567,13 @@ public final class DrumView extends View {
             rect.set(-half, -half, half, half);
             float[] g = PadArt.head(i);
             drawSprung(c, art[i], rect, stdSpring[i], physClass(i), 0, g[0] * r);
+            if (i == Pads.KICK && pedalArt[0] != null) {  // os dois pedais ficam na frente do bumbo, cada um com a sua mola
+                for (int side = 0; side < 2; side++) {
+                    c.save();
+                    drawSprung(c, pedalArt[side], rect, pedSpring[side], C_PEDAL, 0, r * 1.3f);
+                    c.restore();
+                }
+            }
             c.restore();
             if (editing && selected == i) {  // só no modo de edição: contorno da peça escolhida
                 paint.setStyle(Paint.Style.STROKE);

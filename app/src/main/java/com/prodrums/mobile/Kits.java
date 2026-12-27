@@ -93,7 +93,6 @@ final class Kits {
             return pad < l.size() ? l.get(pad).name : "Peça " + (pad + 1);
         }
         if (hasExtras(kit)) {
-            if (pad == Pads.BELL) return "Sino";
             if (pad == Pads.HH_PEDAL) return "Pedal HH";
         }
         return Pads.NAMES[pad];

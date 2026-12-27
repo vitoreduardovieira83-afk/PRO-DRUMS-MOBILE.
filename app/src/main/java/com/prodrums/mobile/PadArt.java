@@ -67,6 +67,15 @@ final class PadArt {
         return b;
     }
 
+    /** Peça auxiliar de arte (por exemplo cada pedal do bumbo), no mesmo quadro de uma peça normal. */
+    static Bitmap extra(String piece, Look look, float r) {
+        int size = Math.max(2, (int) Math.ceil(2 * r * MARGIN));
+        Bitmap bmp = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888);
+        new Canvas(bmp).drawBitmap(source(look, piece), null, new Rect(0, 0, size, size),
+                new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG));
+        return bmp;
+    }
+
     /** Miniatura de um kit para a lista (um tambor do próprio kit). */
     static Bitmap thumb(Look look, int px) {
         if (look.photo) {

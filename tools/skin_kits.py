@@ -110,6 +110,34 @@ def fit(src, size):
 SRC5, SRC6, SRC8 = load(5), load(6), load(8)
 
 
+def anchored(src, k, ax, ay, tx, ty):
+    """Cola src (escala k) com o ponto (ax,ay) da foto em (tx,ty)."""
+    return place(src, ax, ay, k, tx, ty)
+
+
+def kick_drum(kid):
+    """Bumbo (render do proprio kit, sem o pedal antigo), de frente, com a pele no raio da peca."""
+    im = Image.open(os.path.join(ROOT, "tools/kick_src", kid + ".webp")).convert("RGBA")
+    a = np.asarray(im).copy()
+    a[345:, :, 3] = 0                       # tira o pedalzinho do render
+    im = Image.fromarray(a, "RGBA")
+    return anchored(im, 1.15 * R / 188, 257, 250, S / 2, S / 2 - .15 * R)
+
+
+def pedals():
+    """Pedal duplo (foto), na frente do bumbo; metade esquerda e direita animam separadas."""
+    src = load(1).crop((225, 0, 372, 512))
+    a = np.asarray(src)[..., 3] > 40
+    ys, xs = np.nonzero(a)
+    k = 1.35 * R / (ys.max() - ys.min())
+    full = anchored(src, k, (xs.min() + xs.max()) / 2, ys.max(), S / 2, S / 2 + 1.62 * R)
+    arr = np.asarray(full).copy()
+    left, right = arr.copy(), arr.copy()
+    left[:, S // 2:, 3] = 0
+    right[:, :S // 2, 3] = 0
+    return Image.fromarray(left, "RGBA"), Image.fromarray(right, "RGBA")
+
+
 def main():
     for idx, (kid, c1, c2) in enumerate(looks()):
         if kid == "forro":
@@ -119,15 +147,17 @@ def main():
         tom = recolor_shell(SRC5, c1, c2)
         snare = recolor_shell(SRC6, c1, c2)
         floor = recolor_shell(SRC8, c1, c2)
+        pedL, pedR = pedals()
         pieces = {
             "tom": drum(tom, 235, 228, 200),
             "snare": drum(snare, 255, 248, 204),
             "floor": drum(floor, 256, 192, 232),
-            "kick": fit(load(1).crop((225, 0, 372, 512)), 1.9 * R),  # so o pedal, sem a barra
+            "kick": kick_drum(kid),
+            "kickpedL": pedL, "kickpedR": pedR,
             "pedal": fit(load(12), 2.0 * R),
             "hat": cymbal(tone_cymbal(load(13), idx * 3 + 3)),
-            "crash": cymbal(tone_cymbal(load(14), idx * 3), -65),  # logo na horizontal
-            "crash2": cymbal(tone_cymbal(load(14), idx * 3 + 2), -50),
+            "crash": cymbal(tone_cymbal(load(13), idx * 3), -6),
+            "crash2": cymbal(tone_cymbal(load(13), idx * 3 + 2), 12),
             "ride": cymbal(tone_cymbal(load(13), idx * 3 + 1), 8),
             "bell": cymbal(tone_cymbal(load(9), idx * 3 + 4)),
         }

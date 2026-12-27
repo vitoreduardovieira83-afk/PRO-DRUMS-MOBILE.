@@ -5,7 +5,7 @@ final class Pads {
     static final int KICK = 0, SNARE = 1, TOM1 = 2, TOM2 = 3, FLOOR = 4, HH_OPEN = 5, HH_CLOSED = 6,
             HH_PEDAL = 7, CRASH1 = 8, CRASH2 = 9, RIDE = 10, BELL = 11, COUNT = 12;
     static final String[] NAMES = {"Bumbo", "Caixa", "Tom 1", "Tom 2", "Surdo", "HH Aberto",
-            "HH Fechado", "HH Pedal", "Crash 1", "Crash 2", "Ride", "Ride Bell"};
+            "HH Fechado", "HH Pedal", "Crash 1", "Crash 2", "Ride", "Splash"};
     /** Mesma ordem do enum Slot em engine.h. */
     static final String[] SLOTS = {"kick", "snare", "snare_rim", "snare_side", "tom1", "tom2", "floor",
             "hh_closed", "hh_half", "hh_open", "hh_pedal", "crash1", "crash2", "ride", "bell"};

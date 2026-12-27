@@ -192,6 +192,29 @@ def build(out, cache):
                     w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR)
                     w.writeframes((mix * scale * 32767).astype("<i2").tobytes())
             print(f"{set_name:7s} {slot:11s} {len(layers)} camadas, {len(takes)} amostras", flush=True)
+        if set_name not in BANKS:
+            make_splash(os.path.join(out, set_name))
+
+
+def make_splash(d, pitch=1.7, seconds=1.5):
+    """Splash de 10": o crash 1 do mesmo conjunto, uma oitava e meia acima, mais curto e seco (sem sample inventado)."""
+    for f in sorted(os.listdir(d)):
+        m = re.match(r"crash1-(\d+)-(\d+)\.wav$", f)
+        if not m:
+            continue
+        with wave.open(os.path.join(d, f), "rb") as w:
+            raw = np.frombuffer(w.readframes(w.getnframes()), "<i2").reshape(-1, 2).astype(np.float32) / 32768
+        idx = np.arange(0, len(raw) - 1, pitch)
+        lo = idx.astype(int)
+        frac = (idx - lo)[:, None].astype(np.float32)
+        out = raw[lo] * (1 - frac) + raw[lo + 1] * frac            # reamostra: mais agudo e mais curto
+        out = out[:int(seconds * SR)]
+        t = np.arange(len(out), dtype=np.float32) / SR
+        out *= np.exp(-t / .55)[:, None]                              # corpo seco de splash
+        out *= .8 / max(1e-6, float(np.abs(out).max())) * min(1.0, float(np.abs(raw).max()) / .75)
+        with wave.open(os.path.join(d, f"bell-{m[1]}-{m[2]}.wav"), "wb") as w:
+            w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR)
+            w.writeframes((out * 32767).clip(-32767, 32767).astype("<i2").tobytes())
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()

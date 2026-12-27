@@ -342,7 +342,7 @@ public class AppTest {
             for (int x = 0; x < v.getWidth(); x += 8)
                 for (int y = 0; y < v.getHeight(); y += 8) {
                     int p = v.padUnder(x, y);
-                    assertTrue("ainda responde: " + p, p != Pads.BELL && p != Pads.HH_PEDAL);
+                    assertTrue("ainda responde: " + p, p != Pads.HH_PEDAL);
                 }
         });
     }
@@ -418,7 +418,7 @@ public class AppTest {
             SystemClock.sleep(100);
             app.onActivity(a -> loading[0] = a.isLoading());
         }
-        for (int pad : new int[]{Pads.BELL, Pads.HH_PEDAL}) {
+        for (int pad : new int[]{Pads.HH_PEDAL}) {
             silence();
             app.onActivity(a -> {
                 float[] c = a.drumView().center(pad);
