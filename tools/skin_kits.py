@@ -91,12 +91,18 @@ def drum(src, hx, hy, rx):
 
 
 def cymbal(src, rot=0):
+    """Prato com a cupula (o ponto do pedestal) exatamente no centro da peca."""
     if rot:
         src = src.rotate(rot, resample=Image.BICUBIC, expand=True)
-    a = np.asarray(src)[..., 3] > 40
+    arr = np.asarray(src)
+    a = arr[..., 3] > 40
     ys, xs = np.nonzero(a)
     cx, cy = (xs.min() + xs.max()) / 2, (ys.min() + ys.max()) / 2
     rad = (xs.max() - xs.min()) / 2
+    red = (arr[..., 0] > 140) & (arr[..., 1] < 70) & (arr[..., 2] < 70) & a   # porca vermelha no topo da cupula
+    if red.sum() > 20:
+        ry, rx = np.nonzero(red)
+        cx, cy = rx.mean(), ry.mean() + .05 * rad
     return place(src, cx, cy, R * CYM / rad, S / 2, S / 2)
 
 
