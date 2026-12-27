@@ -130,7 +130,7 @@ final class PadArt {
     private static void stands(Canvas c, Paint p, float[][] pos, int w, int h, boolean extras) {
         float[] kick = pos[Pads.KICK];
         for (int pad = 0; pad < pos.length; pad++) {
-            if (!extras && (pad == Pads.BELL || pad == Pads.HH_PEDAL)) continue;
+            if (!extras && pad == Pads.HH_PEDAL) continue;
             float x = pos[pad][0], y = pos[pad][1], r = pos[pad][2];
             if (isCymbal(pad)) {
                 float side = x < w / 2f ? -1 : 1, foot = Math.min(h - r * .06f, y + r * 1.75f);
