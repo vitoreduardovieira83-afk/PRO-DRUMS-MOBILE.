@@ -19,14 +19,14 @@ public final class DrumView extends View {
     // pedal do bumbo no meio, surdo grande à direita, china e ride na direita.
     private static final float[][] LANDSCAPE = {
         {.515f, .725f, .215f}, {.335f, .660f, .215f}, {.445f, .235f, .180f}, {.595f, .235f, .180f}, {.700f, .700f, .225f},
-        {.125f, .460f, .235f}, {.150f, .800f, .215f}, {.215f, .850f, .150f}, {.240f, .190f, .260f},
-        {.765f, .180f, .270f}, {.880f, .530f, .290f}, {.350f, .092f, .125f}};
+        {.125f, .460f, .235f}, {.150f, .800f, .215f}, {.215f, .850f, .150f}, {.255f, .180f, .260f},
+        {.765f, .180f, .270f}, {.880f, .530f, .290f}, {.365f, .088f, .125f}};
     // Raios proporcionais aos pratos reais: hi-hat 14", crash 18" e 20", ride 22" (o maior prato do kit).
     /** Ordem de desenho, de baixo para cima. O toque vale para a peça de cima. */
-    private static final int[] BASE_ORDER = {Pads.KICK, Pads.TOM1, Pads.TOM2, Pads.FLOOR, Pads.CRASH2,
-            Pads.RIDE, Pads.BELL, Pads.HH_OPEN, Pads.HH_CLOSED, Pads.SNARE, Pads.CRASH1};
-    private static final int[] EXTRA_ORDER = {Pads.KICK, Pads.TOM1, Pads.TOM2, Pads.FLOOR, Pads.CRASH2,
-            Pads.RIDE, Pads.BELL, Pads.HH_OPEN, Pads.HH_CLOSED, Pads.SNARE, Pads.HH_PEDAL, Pads.CRASH1};
+    private static final int[] BASE_ORDER = {Pads.KICK, Pads.TOM1, Pads.TOM2, Pads.FLOOR, Pads.CRASH1, Pads.CRASH2,
+            Pads.RIDE, Pads.BELL, Pads.HH_OPEN, Pads.HH_CLOSED, Pads.SNARE};
+    private static final int[] EXTRA_ORDER = {Pads.KICK, Pads.TOM1, Pads.TOM2, Pads.FLOOR, Pads.CRASH1, Pads.CRASH2,
+            Pads.RIDE, Pads.BELL, Pads.HH_OPEN, Pads.HH_CLOSED, Pads.SNARE, Pads.HH_PEDAL};
     /** Posição das peças extras do Piseiro (paisagem): um sino no centro e um pedal no canto. */
     private static final float[][] EXTRA_LAND = {{.529f, .478f, .105f}, {.062f, .125f, .098f}};  // [0] sem uso
     private int[] ORDER = BASE_ORDER;
@@ -73,7 +73,7 @@ public final class DrumView extends View {
         setSoundEffectsEnabled(false);
     }
 
-    private String key() { return (getWidth() > getHeight() ? "land6." : "port6.") + kit + "."; }
+    private String key() { return (getWidth() > getHeight() ? "land7." : "port7.") + kit + "."; }
 
     /** Faixas laterais ocupadas pela câmera: o cenário cobre tudo, as peças não. */
     void setSafeArea(int left, int right) {
