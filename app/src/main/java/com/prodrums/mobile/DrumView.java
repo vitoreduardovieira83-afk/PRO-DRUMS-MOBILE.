@@ -18,7 +18,7 @@ public final class DrumView extends View {
     // chimbais à esquerda, crash no alto à esquerda, toms no alto, caixa à esquerda do centro,
     // pedal do bumbo no meio, surdo grande à direita, china e ride na direita.
     private static final float[][] LANDSCAPE = {
-        {.515f, .745f, .215f}, {.310f, .650f, .215f}, {.445f, .235f, .180f}, {.595f, .235f, .180f}, {.735f, .700f, .225f},
+        {.515f, .725f, .215f}, {.310f, .650f, .215f}, {.445f, .235f, .180f}, {.595f, .235f, .180f}, {.735f, .700f, .225f},
         {.115f, .400f, .200f}, {.125f, .770f, .190f}, {.215f, .850f, .150f}, {.225f, .195f, .215f},
         {.770f, .170f, .230f}, {.890f, .500f, .250f}, {.360f, .080f, .090f}};
     // Raios proporcionais aos pratos reais: hi-hat 14", crash 18" e 20", ride 22" (o maior prato do kit).

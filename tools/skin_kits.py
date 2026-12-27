@@ -121,7 +121,7 @@ def kick_drum(kid):
     a = np.asarray(im).copy()
     a[345:, :, 3] = 0                       # tira o pedalzinho do render
     im = Image.fromarray(a, "RGBA")
-    return anchored(im, 1.15 * R / 188, 257, 250, S / 2, S / 2 - .15 * R)
+    return anchored(im, 1.15 * R / 188, 257, 250, S / 2, S / 2 - .32 * R)
 
 
 def pedals():
@@ -130,7 +130,7 @@ def pedals():
     a = np.asarray(src)[..., 3] > 40
     ys, xs = np.nonzero(a)
     k = 1.35 * R / (ys.max() - ys.min())
-    full = anchored(src, k, (xs.min() + xs.max()) / 2, ys.max(), S / 2, S / 2 + 1.62 * R)
+    full = anchored(src, k, (xs.min() + xs.max()) / 2, ys.max(), S / 2, S / 2 + 1.22 * R)
     arr = np.asarray(full).copy()
     left, right = arr.copy(), arr.copy()
     left[:, S // 2:, 3] = 0
