@@ -18,7 +18,7 @@ public final class DrumView extends View {
     // chimbais à esquerda, crash no alto à esquerda, toms no alto, caixa à esquerda do centro,
     // pedal do bumbo no meio, surdo grande à direita, china e ride na direita.
     private static final float[][] LANDSCAPE = {
-        {.515f, .725f, .215f}, {.335f, .660f, .215f}, {.445f, .235f, .180f}, {.595f, .235f, .180f}, {.700f, .700f, .225f},
+        {.515f, .725f, .215f}, {.405f, .665f, .215f}, {.445f, .235f, .180f}, {.595f, .235f, .180f}, {.635f, .700f, .225f},
         {.105f, .440f, .235f}, {.125f, .780f, .215f}, {.215f, .850f, .150f}, {.255f, .180f, .260f},
         {.765f, .180f, .270f}, {.880f, .530f, .290f}, {.365f, .088f, .125f}};
     // Raios proporcionais aos pratos reais: hi-hat 14", crash 18" e 20", ride 22" (o maior prato do kit).
@@ -73,7 +73,7 @@ public final class DrumView extends View {
         setSoundEffectsEnabled(false);
     }
 
-    private String key() { return (getWidth() > getHeight() ? "land9." : "port9.") + kit + "."; }
+    private String key() { return (getWidth() > getHeight() ? "land10." : "port10.") + kit + "."; }
 
     /** Faixas laterais ocupadas pela câmera: o cenário cobre tudo, as peças não. */
     void setSafeArea(int left, int right) {
@@ -328,6 +328,7 @@ public final class DrumView extends View {
 
     /** Dá o impulso da batida: a borda atingida afunda e a peça passa a oscilar em dois eixos. */
     private void kick(Spring s, int cls, float v, float ux, float uy) {
+        if (cls == C_DRUM || cls == C_KICK) return;  // tambores e bumbo ficam parados; só pratos e pedais se mexem
         float[] m = model(cls, s.loose);
         float w = (float) (2 * Math.PI * m[0]);
         float mag = Math.min(1f, (float) Math.hypot(ux, uy));
