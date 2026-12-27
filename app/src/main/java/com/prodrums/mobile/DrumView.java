@@ -18,9 +18,10 @@ public final class DrumView extends View {
     // chimbais à esquerda, crash no alto à esquerda, toms no alto, caixa à esquerda do centro,
     // pedal do bumbo no meio, surdo grande à direita, china e ride na direita.
     private static final float[][] LANDSCAPE = {
-        {.500f, .800f, .260f}, {.360f, .640f, .245f}, {.445f, .240f, .205f}, {.610f, .240f, .205f}, {.740f, .680f, .285f},
-        {.092f, .440f, .205f}, {.102f, .790f, .195f}, {.215f, .850f, .150f}, {.250f, .200f, .220f},
-        {.770f, .150f, .190f}, {.915f, .420f, .205f}, {.540f, .470f, .105f}};
+        {.510f, .815f, .200f}, {.345f, .650f, .225f}, {.440f, .265f, .185f}, {.590f, .265f, .185f}, {.725f, .715f, .245f},
+        {.130f, .450f, .165f}, {.145f, .775f, .155f}, {.215f, .850f, .150f}, {.245f, .215f, .205f},
+        {.745f, .205f, .225f}, {.885f, .500f, .250f}, {.540f, .470f, .105f}};
+    // Raios proporcionais aos pratos reais: hi-hat 14", crash 18" e 20", ride 22" (o maior prato do kit).
     /** Ordem de desenho, de baixo para cima. O toque vale para a peça de cima. */
     private static final int[] BASE_ORDER = {Pads.KICK, Pads.TOM1, Pads.TOM2, Pads.FLOOR, Pads.CRASH1, Pads.CRASH2,
             Pads.RIDE, Pads.HH_OPEN, Pads.HH_CLOSED, Pads.SNARE};
@@ -69,7 +70,7 @@ public final class DrumView extends View {
         setSoundEffectsEnabled(false);
     }
 
-    private String key() { return (getWidth() > getHeight() ? "land4." : "port4.") + kit + "."; }
+    private String key() { return (getWidth() > getHeight() ? "land5." : "port5.") + kit + "."; }
 
     /** Faixas laterais ocupadas pela câmera: o cenário cobre tudo, as peças não. */
     void setSafeArea(int left, int right) {
@@ -370,7 +371,9 @@ public final class DrumView extends View {
     private void drawSprung(Canvas c, Bitmap bmp, RectF r, Spring sp, int cls, float hx, float hy) {
         float gx = 0, gy = 0;
         boolean shaded = false;
-        if (sp.moving()) {
+        // Pratos dos kits normais ficam levemente inclinados para o baterista: elipse de quem olha de cima, sentado.
+        float rest = photo != null || cls > C_CYMBAL ? 0f : cls == C_HAT ? 14f : 24f;
+        if (sp.moving() || rest > 0) {
             if (cls == C_PEDAL) {
                 c.translate(0, r.bottom);
                 c.scale(1, 1 - .035f * sp.z);
@@ -378,7 +381,7 @@ public final class DrumView extends View {
             } else {
                 camera.save();
                 camera.setLocation(0, 0, -Math.max(2f, r.width() * .42f / 72f));  // câmera perto: perspectiva forte
-                camera.rotateX(sp.ax);
+                camera.rotateX(sp.ax + rest);
                 camera.rotateY(sp.ay);
                 camera.getMatrix(camM);
                 camera.restore();

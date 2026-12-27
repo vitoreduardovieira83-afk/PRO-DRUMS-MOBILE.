@@ -127,7 +127,7 @@ def main():
             "pedal": fit(load(12), 2.0 * R),
             "hat": cymbal(tone_cymbal(load(13), idx * 3 + 3)),
             "crash": cymbal(tone_cymbal(load(14), idx * 3), -65),  # logo na horizontal
-            "crash2": cymbal(tone_cymbal(load(11), idx * 3 + 2)),
+            "crash2": cymbal(tone_cymbal(load(14), idx * 3 + 2), -50),
             "ride": cymbal(tone_cymbal(load(13), idx * 3 + 1), 8),
             "bell": cymbal(tone_cymbal(load(9), idx * 3 + 4)),
         }
