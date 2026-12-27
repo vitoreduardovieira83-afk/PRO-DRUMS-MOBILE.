@@ -132,7 +132,12 @@ final class PadArt {
         for (int pad = 0; pad < pos.length; pad++) {
             if (!extras && pad == Pads.HH_PEDAL) continue;
             float x = pos[pad][0], y = pos[pad][1], r = pos[pad][2];
-            if (isCymbal(pad)) {
+            if (pad == Pads.BELL) {  // o splash vai preso por um braço na haste do crash 1
+                float[] cr = pos[Pads.CRASH1];
+                float cside = cr[0] < w / 2f ? -1 : 1, px = cr[0] + cside * cr[2] * .10f, py = cr[1] + cr[2] * .75f;
+                tube(c, p, px, py, x, y + r * .25f, r * .05f);
+                tube(c, p, px - cside * cr[2] * .10f, py - cr[2] * .10f, px + cside * cr[2] * .10f, py + cr[2] * .10f, cr[2] * .07f);  // braçadeira
+            } else if (isCymbal(pad)) {
                 float side = x < w / 2f ? -1 : 1, foot = Math.min(h - r * .06f, y + r * 1.75f);
                 tube(c, p, x, y, x + side * r * .10f, foot - r * .22f, r * .055f);
                 for (int leg = -1; leg <= 1; leg += 2)
