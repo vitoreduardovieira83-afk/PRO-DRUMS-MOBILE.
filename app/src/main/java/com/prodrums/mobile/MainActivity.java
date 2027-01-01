@@ -589,6 +589,7 @@ public final class MainActivity extends Activity {
         slider(l, "Intensidade fixa", .1f, 1, cfg.get("fixedVel", .85f), v -> cfg.put("fixedVel", v));
         slider(l, "Ganho do modo área", 1, 15, cfg.get("sizeGain", 5f), v -> cfg.put("sizeGain", v));
         check(l, "Mostrar nomes das peças", cfg.getBool("names", false), on -> { cfg.put("names", on); drums.refresh(); });
+        check(l, "Mãos e baquetas ao tocar", cfg.getBool("hands", true), on -> cfg.put("hands", on));
         button(l, "Posicionar instrumentos", v -> setEditing(true));
         TextView info = new TextView(this);
         info.setText("Latência de saída estimada: " + Math.round(Engine.latencyMs()) + " ms\n"

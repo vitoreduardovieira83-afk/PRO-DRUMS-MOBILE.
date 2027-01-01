@@ -272,6 +272,21 @@ public class AppTest {
                 shot(side + k);
             }
         }
+        app.onActivity(a -> a.selectKit(2));
+        SystemClock.sleep(1500);
+        app.onActivity(a -> {  // duas batidas quase juntas: uma mão de cada lado
+            DrumView v = a.drumView();
+            long t = SystemClock.uptimeMillis();
+            for (float[] f : new float[][]{{.36f, .44f}, {.66f, .42f}}) {
+                android.view.MotionEvent e = android.view.MotionEvent.obtain(t, t, android.view.MotionEvent.ACTION_DOWN,
+                        v.getWidth() * f[0], v.getHeight() * f[1], 0);
+                v.dispatchTouchEvent(e);
+                e.recycle();
+            }
+        });
+        SystemClock.sleep(60);
+        shot("maos");
+        SystemClock.sleep(800);
         app.onActivity(a -> a.selectKit(0));
         app.onActivity(a -> find(a.getWindow().getDecorView(), "KIT").performClick());
         SystemClock.sleep(1500);

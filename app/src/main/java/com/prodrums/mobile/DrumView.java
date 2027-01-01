@@ -258,6 +258,7 @@ public final class DrumView extends View {
         else v = 1 - Math.max(0, Math.min(1, (d - plateau) / (1 - plateau))) * .85f;
         v = (float) Math.pow(v, 1f / cfg.get("sens", 1f));
         Engine.trigger(p.slot, v);
+        addTap(x, y);
         float hr = Math.max(1, p.radius * pw);
         strike(i, v, (l[2] - (p.cx - .5f) * pw) / hr, (l[3] - (p.cy - .5f) * ph) / hr);
         postInvalidateOnAnimation();
@@ -459,7 +460,7 @@ public final class DrumView extends View {
             drawSprung(c, p.bmp, rect, spring[i], physClass(p), (p.cx - .5f) * pw, (p.cy - .5f) * ph);
             c.restore();
         }
-        if (animating) postInvalidateOnAnimation();
+        if (drawHands(c, now) | animating) postInvalidateOnAnimation();
     }
 
     private int padAt(float x, float y) {
@@ -519,6 +520,7 @@ public final class DrumView extends View {
             v = .8f;
         }
         Engine.trigger(slot, v);
+        addTap(x, y);
         hitAt[pad] = SystemClock.uptimeMillis();
         if (physicsIdle) { lastPhysics = hitAt[pad]; physicsIdle = false; }
         float hr = Math.max(1, g[1] * pos[pad][2]);
@@ -625,6 +627,80 @@ public final class DrumView extends View {
                 paint.setColor(0xFFFFFFFF);
             }
         }
-        if (animating || hatGap(now) > .01f) postInvalidateOnAnimation();
+        if (drawHands(c, now) | animating | hatGap(now) > .01f) postInvalidateOnAnimation();
+    }
+
+    // ---------------------------------------------------------------- mãos e baquetas
+    private static final int TAP_MS = 420;
+    private final float[] tapX = new float[6], tapY = new float[6];
+    private final long[] tapT = new long[6];
+    private final int[] tapDir = new int[6];
+    private int tapNext, tapSide;
+    private final Paint handPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final Path handPath = new Path();
+
+    private void addTap(float x, float y) {
+        if (!cfg.getBool("hands", true)) return;
+        int k = tapNext++ % tapT.length;
+        tapX[k] = x; tapY[k] = y; tapT[k] = SystemClock.uptimeMillis();
+        tapDir[k] = (tapSide ^= 1) == 0 ? -1 : 1;  // uma mão de cada vez: esquerda vem de baixo à esquerda, direita da direita
+    }
+
+    private void stick(Canvas c, float x1, float y1, float x2, float y2, float w1, float w2, int color, int alpha) {
+        float dx = x2 - x1, dy = y2 - y1, n = (float) Math.hypot(dx, dy);
+        if (n < 1) return;
+        float nx = -dy / n, ny = dx / n;
+        handPath.reset();
+        handPath.moveTo(x1 + nx * w1, y1 + ny * w1);
+        handPath.lineTo(x2 + nx * w2, y2 + ny * w2);
+        handPath.lineTo(x2 - nx * w2, y2 - ny * w2);
+        handPath.lineTo(x1 - nx * w1, y1 - ny * w1);
+        handPath.close();
+        handPaint.setStyle(Paint.Style.FILL);
+        handPaint.setColor(color);
+        handPaint.setAlpha(alpha);
+        c.drawPath(handPath, handPaint);
+    }
+
+    /** Mãos e baquetas na hora de tocar: a baqueta desce até o ponto tocado, bate e sobe; a mão vem de baixo. */
+    private boolean drawHands(Canvas c, long now) {
+        boolean any = false;
+        float H = getHeight();
+        for (int k = 0; k < tapT.length; k++) {
+            long age = now - tapT[k];
+            if (tapT[k] == 0 || age >= TAP_MS) continue;
+            any = true;
+            float u = age / (float) TAP_MS;
+            float lift = u < .2f ? 1 - (float) Math.sin(u / .2f * Math.PI / 2) : u < .32f ? 0 : Math.min(1, (u - .32f) / .4f);
+            int alpha = (int) (255 * (u < .5f ? 1f : Math.max(0, 1 - (u - .5f) / .5f)));
+            if (alpha <= 0) continue;
+            int dir = tapDir[k];
+            float L = H * .52f;
+            float tipX = tapX[k], tipY = tapY[k] - lift * H * .07f;
+            float hx = tipX + dir * L * .30f, hy = tipY + L * .95f;     // a mão, lá embaixo
+            float ex = hx + dir * L * .16f, ey = hy + H * .55f;          // o antebraço sai da tela
+            // sombra da baqueta no instrumento
+            stick(c, tipX + H * .012f, tipY + H * .02f, hx + H * .012f, hy + H * .02f, H * .006f, H * .011f, 0xFF000000, alpha / 4);
+            // antebraço e mão
+            stick(c, hx, hy, ex, ey, H * .038f, H * .050f, 0xFFD9A07F, alpha);
+            stick(c, hx, hy, hx + (ex - hx) * .35f, hy + (ey - hy) * .35f, H * .022f, H * .034f, 0xFFEFBE9B, alpha);
+            handPaint.setColor(0xFFE8B592); handPaint.setAlpha(alpha);
+            c.save();
+            c.rotate((float) Math.toDegrees(Math.atan2(ey - hy, ex - hx)) - 90, hx, hy);
+            rect.set(hx - H * .042f, hy - H * .050f, hx + H * .042f, hy + H * .052f);
+            c.drawOval(rect, handPaint);
+            handPaint.setColor(0xFFF3C9A8); handPaint.setAlpha(alpha);
+            for (int f = 0; f < 4; f++) {  // dedos fechados em volta da baqueta
+                float fx = hx - H * .030f + f * H * .020f;
+                c.drawCircle(fx, hy - H * .040f, H * .013f, handPaint);
+            }
+            c.restore();
+            // a baqueta: madeira clara, com ponta arredondada
+            stick(c, hx, hy, tipX, tipY, H * .010f, H * .0055f, 0xFFD2A46A, alpha);
+            stick(c, hx - dir * H * .0025f, hy, tipX - dir * H * .0015f, tipY, H * .0025f, H * .0014f, 0xFFF0D3A1, alpha);
+            handPaint.setColor(0xFFB98B55); handPaint.setAlpha(alpha);
+            c.drawCircle(tipX, tipY, H * .0085f, handPaint);
+        }
+        return any;
     }
 }
