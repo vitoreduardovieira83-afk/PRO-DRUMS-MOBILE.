@@ -716,6 +716,7 @@ public final class DrumView extends View {
         return 0xFF000000 | r << 16 | g << 8 | b;
     }
 
+    private static final int CLOTH = 0xFFF3F4F7, CLOTH_SHADE = 0xFFB9BDC8, CLOTH_LIGHT = 0xFFFFFFFF;
     private static final int SKIN = 0xFFDFA27E, SKIN_LIGHT = 0xFFF0BE9C, SKIN_DARK = 0xFFA96F52;
 
     /** Baqueta levemente curva (flexiona na batida), mais grossa perto da mão. */
@@ -745,14 +746,28 @@ public final class DrumView extends View {
         float cosA = Math.max(-1, Math.min(1, (A * A + d * d - B * B) / (2 * A * d))), ang = (float) Math.acos(cosA);
         float base = (float) Math.atan2(dy, dx);
         float ex = sx + A * (float) Math.cos(base + dir * ang), ey = sy + A * (float) Math.sin(base + dir * ang);
-        capsule(c, sx, sy, ex, ey, H * .036f, H * .030f, SKIN_DARK, alpha);                       // braço (sombra)
-        capsule(c, sx + H * .004f, sy, ex + H * .004f, ey, H * .027f, H * .022f, SKIN, alpha);
-        capsule(c, sx + H * .009f, sy, ex + H * .009f, ey, H * .009f, H * .007f, SKIN_LIGHT, alpha / 2);
-        capsule(c, ex, ey, hx, hy, H * .031f, H * .019f, SKIN_DARK, alpha);                       // antebraço afinando até o pulso
-        capsule(c, ex + H * .003f, ey, hx + H * .002f, hy, H * .023f, H * .014f, SKIN, alpha);
-        capsule(c, ex + H * .008f, ey, hx + H * .004f, hy, H * .008f, H * .004f, SKIN_LIGHT, alpha / 2);
-        blob(c, ex, ey, H * .029f, H * .028f, 0, SKIN_DARK, alpha);                               // cotovelo
-        blob(c, ex, ey, H * .022f, H * .021f, 0, SKIN, alpha);
+        // moletom branco: braço (manga) com dobras no cotovelo, listra preta e punho canelado preto
+        capsule(c, sx, sy, ex, ey, H * .040f, H * .034f, CLOTH_SHADE, alpha);
+        capsule(c, sx + H * .004f, sy, ex + H * .004f, ey, H * .033f, H * .028f, CLOTH, alpha);
+        capsule(c, sx + H * .012f, sy, ex + H * .012f, ey, H * .011f, H * .009f, CLOTH_LIGHT, alpha);
+        capsule(c, ex, ey, hx, hy, H * .036f, H * .026f, CLOTH_SHADE, alpha);
+        capsule(c, ex + H * .003f, ey, hx + H * .002f, hy, H * .030f, H * .021f, CLOTH, alpha);
+        capsule(c, ex + H * .010f, ey, hx + H * .006f, hy, H * .010f, H * .007f, CLOTH_LIGHT, alpha);
+        float fx = hx - ex, fy = hy - ey, fn = (float) Math.hypot(fx, fy), nx = -fy / fn, ny = fx / fn;
+        poly(c, ex + fx * .18f - nx * H * .012f, ey + fy * .18f - ny * H * .012f, hx - fx * .16f - nx * H * .009f, hy - fy * .16f - ny * H * .009f, H * .0035f, H * .0035f, 0xFF15161A, alpha);  // listra
+        for (int i = 0; i < 4; i++) {                                                      // dobras do tecido perto do cotovelo
+            float u = .03f + i * .045f;
+            float cx0 = ex + fx * u, cy0 = ey + fy * u;
+            poly(c, cx0 - nx * H * .028f, cy0 - ny * H * .028f, cx0 + nx * H * .024f, cy0 + ny * H * .024f + H * .006f, H * .0025f, H * .0025f, 0x33000000, alpha);
+        }
+        blob(c, ex, ey, H * .034f, H * .033f, 0, CLOTH_SHADE, alpha);
+        blob(c, ex, ey, H * .028f, H * .027f, 0, CLOTH, alpha);
+        float cx1 = hx - fx / fn * H * .045f, cy1 = hy - fy / fn * H * .045f;              // punho de malha preta
+        capsule(c, cx1, cy1, hx + fx / fn * H * .012f, hy + fy / fn * H * .012f, H * .027f, H * .027f, 0xFF16171B, alpha);
+        for (int i = 0; i < 5; i++) {
+            float t = cx1 + fx / fn * H * (.004f + i * .0115f), u2 = cy1 + fy / fn * H * (.004f + i * .0115f);
+            poly(c, t - nx * H * .025f, u2 - ny * H * .025f, t + nx * H * .025f, u2 + ny * H * .025f, H * .0012f, H * .0012f, 0xFF3A3C44, alpha);
+        }
     }
 
     /** Mão fechada em volta da baqueta: palma, quatro dedos enrolados com juntas e o polegar por cima. */
@@ -762,15 +777,20 @@ public final class DrumView extends View {
         c.save();
         c.translate(hx, hy);
         c.rotate(deg);
+        capsule(c, 0, u * .62f, 0, u * .95f, u * .22f, u * .24f, SKIN_DARK, alpha);      // pulso saindo do punho
+        capsule(c, u * .01f, u * .62f, u * .01f, u * .95f, u * .18f, u * .20f, SKIN, alpha);
         blob(c, 0, u * .25f, u * .40f, u * .52f, 0, SKIN_DARK, alpha);                  // palma (sombra)
         blob(c, 0, u * .22f, u * .36f, u * .48f, 0, SKIN, alpha);                       // palma
         blob(c, -dir * u * .12f, u * .05f, u * .18f, u * .30f, 0, SKIN_LIGHT, alpha / 2);
+        poly(c, -dir * u * .22f, u * .16f, dir * u * .10f, u * .32f, u * .012f, u * .012f, SKIN_DARK, alpha);   // linha da palma
+        blob(c, -dir * u * .22f, u * .42f, u * .16f, u * .12f, 0, SKIN_LIGHT, alpha / 2);                       // base do polegar
         for (int f = 0; f < 4; f++) {                                                  // dedos enrolados sobre a baqueta
             float fy = -u * .26f + f * u * .17f, len = u * (f == 0 ? .30f : f == 3 ? .26f : .32f);
             float x0 = -dir * u * .30f, x1 = dir * len;
             capsule(c, x0, fy, x1, fy, u * .085f, u * .075f, SKIN_DARK, alpha);
             capsule(c, x0, fy - u * .008f, x1, fy - u * .008f, u * .070f, u * .062f, SKIN, alpha);
             blob(c, x0 + dir * u * .10f, fy - u * .03f, u * .045f, u * .035f, 0, SKIN_LIGHT, alpha);   // junta
+            poly(c, dir * len * .55f, fy - u * .06f, dir * len * .55f, fy + u * .06f, u * .008f, u * .008f, SKIN_DARK, alpha);  // dobra do dedo
             blob(c, x1, fy, u * .050f, u * .060f, 0, 0xFFF3D2BB, alpha);                               // unha
         }
         capsule(c, dir * u * .22f, u * .30f, dir * u * .04f, -u * .42f, u * .095f, u * .070f, SKIN_DARK, alpha);   // polegar
@@ -786,13 +806,21 @@ public final class DrumView extends View {
         c.translate(fx, fy + press * r * .05f);
         c.rotate(side == 0 ? -4 : 4);
         c.scale(sc, sc);
-        // calça (só um pedaço, some para baixo)
+        // calça de moletom branca: barra larga que desce do tornozelo e some para baixo, com listra preta e punho canelado
         handPaint.setStyle(Paint.Style.FILL);
-        handPaint.setShader(new android.graphics.LinearGradient(0, .28f, 0, 1.05f, 0xFF3A465E, 0x003A465E, android.graphics.Shader.TileMode.CLAMP));
+        handPaint.setShader(new android.graphics.LinearGradient(0, .30f, 0, 1.10f, 0xFFF3F4F7, 0x00F3F4F7, android.graphics.Shader.TileMode.CLAMP));
         handPaint.setAlpha(alpha);
-        rect.set(-.16f, .24f, .16f, 1.05f);
+        rect.set(-.19f, .30f, .19f, 1.10f);
         c.drawRoundRect(rect, .07f, .07f, handPaint);
+        handPaint.setShader(new android.graphics.LinearGradient(0, .30f, 0, .95f, 0xFF14151A, 0x0014151A, android.graphics.Shader.TileMode.CLAMP));
+        handPaint.setAlpha(alpha);
+        rect.set(.10f, .32f, .125f, .95f);
+        c.drawRect(rect, handPaint);                                                       // listra preta lateral
+        handPaint.setShader(new android.graphics.LinearGradient(-.19f, 0, .19f, 0, 0x22000000, 0x00000000, android.graphics.Shader.TileMode.CLAMP));
+        rect.set(-.19f, .32f, .19f, .95f);
+        c.drawRect(rect, handPaint);                                                       // sombra de dobra
         handPaint.setShader(null);
+        for (int i = 0; i < 3; i++) poly(c, -.17f, .42f + i * .12f, .17f, .44f + i * .12f, .003f, .003f, 0x22000000, alpha);  // dobras do tecido
         blob(c, .02f, .04f, .21f, .45f, 0, 0x66000000, alpha / 2);                       // sombra no pedal
         // sola branca (contorno externo)
         shoePath(1f);
@@ -807,7 +835,7 @@ public final class DrumView extends View {
         // biqueira e detalhes
         blob(c, 0, -.31f, .11f, .10f, 0, 0xFFF2F3F5, alpha);                              // biqueira branca
         blob(c, 0, -.30f, .095f, .08f, 0, 0xFF3A4156, alpha);
-        poly(c, -.13f, -.17f, .13f, -.17f, .008f, .008f, 0xFFD64B3B, alpha);              // faixa vermelha
+        poly(c, -.13f, -.17f, .13f, -.17f, .008f, .008f, 0xFFF2F3F5, alpha);              // faixa branca
         blob(c, 0, .03f, .08f, .21f, 0, 0xFF2A3042, alpha);                               // língua
         for (int i = 0; i < 5; i++) {                                                     // cadarço branco, bem visível
             float ly = -.13f + i * .075f;
@@ -815,9 +843,9 @@ public final class DrumView extends View {
             blob(c, -.095f, ly, .014f, .014f, 0, 0xFFFFFFFF, alpha);
             blob(c, .095f, ly, .014f, .014f, 0, 0xFFFFFFFF, alpha);
         }
-        blob(c, 0, .26f, .085f, .060f, 0, 0xFF12141B, alpha);                             // boca do cano
-        blob(c, 0, .275f, .070f, .040f, 0, 0xFFE9EAEE, alpha);                            // meia
-        poly(c, -.08f, .35f, .08f, .35f, .030f, .030f, 0xFFD64B3B, alpha);                // tira do calcanhar
+        capsule(c, -.13f, .23f, .13f, .23f, .045f, .045f, 0xFF16171B, alpha);             // punho canelado preto da calça
+        for (int i = 0; i < 9; i++) poly(c, -.12f + i * .03f, .19f, -.12f + i * .03f, .27f, .0018f, .0018f, 0xFF3A3C44, alpha);
+        poly(c, -.08f, .35f, .08f, .35f, .030f, .030f, 0xFFF2F3F5, alpha);                // tira do calcanhar
         c.restore();
     }
 
