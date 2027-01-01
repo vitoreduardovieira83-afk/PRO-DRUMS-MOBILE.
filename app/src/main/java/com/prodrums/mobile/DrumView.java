@@ -656,6 +656,7 @@ public final class DrumView extends View {
     private void addTap(float x, float y) {
         if (!cfg.getBool("hands", true)) return;
         int h = tapSide ^= 1;
+        android.util.Log.d("PDTEST", "tap mao " + h + " em " + x + "," + y);
         long now = SystemClock.uptimeMillis();
         boolean live = hHit[h] != 0 && now - hHit[h] < HAND_HOLD_MS;
         float cx = hToX[h] + (hFromX[h] - hToX[h]) * 0, cy = hToY[h];
@@ -671,6 +672,7 @@ public final class DrumView extends View {
     /** O pé aperta o pedal: desce, bate e volta. (x, y) = onde fica a tábua do pedal. */
     private void addFoot(float x, float y, float r, int side) {
         if (!cfg.getBool("hands", true)) return;
+        android.util.Log.d("PDTEST", "pe " + side + " em " + x + "," + y + " r=" + r + " view=" + getWidth() + "x" + getHeight());
         fX[side] = x; fY[side] = y; fR[side] = r; fHit[side] = SystemClock.uptimeMillis();
     }
 
