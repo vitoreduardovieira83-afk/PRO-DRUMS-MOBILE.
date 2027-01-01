@@ -608,6 +608,26 @@ public final class MainActivity extends Activity {
                 .setNegativeButton("Cancelar", null).show();
     }
 
+    /** Tamanho de cada peça do kit: um controle por peça; o chimbal é um só (os dois pratos juntos). */
+    private void sizeDialog() {
+        if (drums.isPhotoKit()) { toast("O kit de fotos tem tamanhos fixos"); return; }
+        LinearLayout l = panel();
+        for (int pad = 0; pad < Pads.COUNT; pad++) {
+            if (pad == Pads.HH_CLOSED || (pad == Pads.HH_PEDAL && !Kits.hasExtras(kit))) continue;
+            final int pd = pad;
+            String name = pad == Pads.HH_OPEN ? "Chimbal" : Pads.NAMES[pad];
+            slider(l, "Tamanho: " + name, .07f, .35f, drums.radiusOf(pad), v -> {
+                drums.setRadius(pd, v);
+                if (pd == Pads.HH_OPEN) drums.setRadius(Pads.HH_CLOSED, v);
+            });
+        }
+        button(l, "Restaurar tamanhos e posições", v -> { drums.resetLayout(); toast("Layout restaurado"); });
+        AlertDialog d = new AlertDialog.Builder(this).setTitle("Tamanho das peças").setView(scroll(l))
+                .setPositiveButton("OK", null).create();
+        d.setOnDismissListener(x -> drums.refresh());
+        d.show();
+    }
+
     private ScrollView scroll(View content) {
         ScrollView s = new ScrollView(this);
         s.addView(content);
@@ -626,6 +646,7 @@ public final class MainActivity extends Activity {
         slider(l, "Intensidade fixa", .1f, 1, cfg.get("fixedVel", .85f), v -> cfg.put("fixedVel", v));
         slider(l, "Ganho do modo área", 1, 15, cfg.get("sizeGain", 5f), v -> cfg.put("sizeGain", v));
         check(l, "Mostrar nomes das peças", cfg.getBool("names", false), on -> { cfg.put("names", on); drums.refresh(); });
+        button(l, "Tamanho das peças", v -> sizeDialog());
         button(l, "Som: compressor, EQ e sala", v -> soundDialog());
         check(l, "Mãos e baquetas ao tocar", cfg.getBool("hands", true), on -> cfg.put("hands", on));
         button(l, "Posicionar instrumentos", v -> setEditing(true));

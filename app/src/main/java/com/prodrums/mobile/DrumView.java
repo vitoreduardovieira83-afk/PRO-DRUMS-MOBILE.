@@ -143,6 +143,15 @@ public final class DrumView extends View {
         relayout();
     }
 
+    /** Tamanho da peça em fração da unidade de tela (o mesmo valor que o modo de posicionar usa). */
+    float radiusOf(int pad) { return pos[pad][2] / unit(); }
+
+    void setRadius(int pad, float r) {
+        cfg.put(key() + pad + ".r", Math.max(.07f, Math.min(.35f, r)));
+    }
+
+    boolean isPhotoKit() { return photo != null; }
+
     void resize(float factor) {
         if (selected < 0) return;
         float r = Math.max(.07f, Math.min(.35f, pos[selected][2] * factor / unit()));
@@ -258,7 +267,7 @@ public final class DrumView extends View {
         else v = 1 - Math.max(0, Math.min(1, (d - plateau) / (1 - plateau))) * .85f;
         v = (float) Math.pow(v, 1f / cfg.get("sens", 1f));
         Engine.trigger(p.slot, v);
-        addTap(x, y);
+        if (p.kick) addFoot(x, Math.min(getHeight() * .82f, y + p.h * dh * .35f), p.h * dh * .28f, tapSide ^= 1); else addTap(x, y);
         float hr = Math.max(1, p.radius * pw);
         strike(i, v, (l[2] - (p.cx - .5f) * pw) / hr, (l[3] - (p.cy - .5f) * ph) / hr);
         postInvalidateOnAnimation();
@@ -326,6 +335,7 @@ public final class DrumView extends View {
     private void pedalStroke(float v) {
         kickSide ^= 1;
         kick(pedSpring[kickSide], C_PEDAL, v, 0, 1);
+        if (photo == null) addFoot(pos[Pads.KICK][0] + (kickSide == 0 ? -1 : 1) * pos[Pads.KICK][2] * .16f, pos[Pads.KICK][1] + pos[Pads.KICK][2] * 1.02f, pos[Pads.KICK][2] * .95f, kickSide);
     }
 
     /** Dá o impulso da batida: a borda atingida afunda e a peça passa a oscilar em dois eixos. */
@@ -520,7 +530,7 @@ public final class DrumView extends View {
             v = .8f;
         }
         Engine.trigger(slot, v);
-        addTap(x, y);
+        if (pad != Pads.KICK) addTap(x, y);
         hitAt[pad] = SystemClock.uptimeMillis();
         if (physicsIdle) { lastPhysics = hitAt[pad]; physicsIdle = false; }
         float hr = Math.max(1, g[1] * pos[pad][2]);
@@ -630,24 +640,41 @@ public final class DrumView extends View {
         if (drawHands(c, now) | animating | hatGap(now) > .01f) postInvalidateOnAnimation();
     }
 
-    // ---------------------------------------------------------------- mãos e baquetas
-    private static final int TAP_MS = 420;
+    // ---------------------------------------------------------------- mãos, baquetas e pé
     static boolean freezeHands;  // só nos testes: congela a animação no instante da batida para fotografar
-    private final float[] tapX = new float[6], tapY = new float[6];
-    private final long[] tapT = new long[6];
-    private final int[] tapDir = new int[6];
-    private int tapNext, tapSide;
+    private static final int HAND_HOLD_MS = 1100, HAND_FADE_MS = 400;
+    // Duas mãos que ficam no ar e se movem de um tambor para o outro (não somem e voltam a cada batida).
+    private final float[] hFromX = new float[2], hFromY = new float[2], hToX = new float[2], hToY = new float[2];
+    private final long[] hMove = new long[2], hHit = new long[2];
+    private int tapSide;
+    // Dois pés: cada um aperta o seu pedal do bumbo.
+    private final float[] fX = new float[2], fY = new float[2], fR = new float[2];
+    private final long[] fHit = new long[2];
     private final Paint handPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Path handPath = new Path();
 
     private void addTap(float x, float y) {
         if (!cfg.getBool("hands", true)) return;
-        int k = tapNext++ % tapT.length;
-        tapX[k] = x; tapY[k] = y; tapT[k] = SystemClock.uptimeMillis();
-        tapDir[k] = (tapSide ^= 1) == 0 ? -1 : 1;  // uma mão de cada vez: esquerda vem de baixo à esquerda, direita da direita
+        int h = tapSide ^= 1;
+        long now = SystemClock.uptimeMillis();
+        boolean live = hHit[h] != 0 && now - hHit[h] < HAND_HOLD_MS;
+        float cx = hToX[h] + (hFromX[h] - hToX[h]) * 0, cy = hToY[h];
+        hFromX[h] = live ? handTipX(h, now) : x;
+        hFromY[h] = live ? handTipY(h, now) : y;
+        hToX[h] = x; hToY[h] = y; hMove[h] = now; hHit[h] = now;
     }
 
-    private void stick(Canvas c, float x1, float y1, float x2, float y2, float w1, float w2, int color, int alpha) {
+    private float ease(float t) { t = Math.max(0, Math.min(1, t)); return 1 - (1 - t) * (1 - t); }
+    private float handTipX(int h, long now) { return hFromX[h] + (hToX[h] - hFromX[h]) * ease((now - hMove[h]) / 70f); }
+    private float handTipY(int h, long now) { return hFromY[h] + (hToY[h] - hFromY[h]) * ease((now - hMove[h]) / 70f); }
+
+    /** O pé aperta o pedal: desce, bate e volta. (x, y) = onde fica a tábua do pedal. */
+    private void addFoot(float x, float y, float r, int side) {
+        if (!cfg.getBool("hands", true)) return;
+        fX[side] = x; fY[side] = y; fR[side] = r; fHit[side] = SystemClock.uptimeMillis();
+    }
+
+    private void poly(Canvas c, float x1, float y1, float x2, float y2, float w1, float w2, int color, int alpha) {
         float dx = x2 - x1, dy = y2 - y1, n = (float) Math.hypot(dx, dy);
         if (n < 1) return;
         float nx = -dy / n, ny = dx / n;
@@ -658,49 +685,91 @@ public final class DrumView extends View {
         handPath.lineTo(x1 - nx * w1, y1 - ny * w1);
         handPath.close();
         handPaint.setStyle(Paint.Style.FILL);
+        handPaint.setShader(null);
         handPaint.setColor(color);
         handPaint.setAlpha(alpha);
         c.drawPath(handPath, handPaint);
     }
 
-    /** Mãos e baquetas na hora de tocar: a baqueta desce até o ponto tocado, bate e sobe; a mão vem de baixo. */
+    private void blob(Canvas c, float cx, float cy, float rx, float ry, float deg, int color, int alpha) {
+        c.save();
+        c.rotate(deg, cx, cy);
+        rect.set(cx - rx, cy - ry, cx + rx, cy + ry);
+        handPaint.setStyle(Paint.Style.FILL);
+        handPaint.setShader(null);
+        handPaint.setColor(color);
+        handPaint.setAlpha(alpha);
+        c.drawOval(rect, handPaint);
+        c.restore();
+    }
+
+    private static final int SKIN = 0xFFE3AA86, SKIN_LIGHT = 0xFFF2C6A5, SKIN_DARK = 0xFFB9805F, SLEEVE = 0xFF2B3140, SLEEVE_LIGHT = 0xFF414A5E;
+
+    /** Braço visto de cima: manga escura, antebraço afinando até o pulso e a mão fechada em volta da baqueta. */
+    private void arm(Canvas c, float hx, float hy, float ex, float ey, float H, int alpha) {
+        float dx = ex - hx, dy = ey - hy, n = (float) Math.hypot(dx, dy), ux = dx / n, uy = dy / n;
+        float deg = (float) Math.toDegrees(Math.atan2(dy, dx)) - 90;
+        float sx = hx + dx * .40f, sy = hy + dy * .40f;  // onde começa a manga
+        poly(c, hx, hy, sx, sy, H * .026f, H * .040f, SKIN_DARK, alpha);                       // antebraço (sombra)
+        poly(c, hx + H * .004f, hy, sx + H * .004f, sy, H * .019f, H * .033f, SKIN, alpha);    // antebraço
+        poly(c, hx + H * .006f, hy, sx + H * .006f, sy, H * .008f, H * .015f, SKIN_LIGHT, alpha);  // brilho
+        poly(c, sx, sy, ex, ey, H * .046f, H * .066f, SLEEVE, alpha);                          // manga
+        poly(c, sx, sy, ex, ey, H * .016f, H * .030f, SLEEVE_LIGHT, alpha / 2);
+        blob(c, sx, sy, H * .046f, H * .010f, deg + 90, SLEEVE_LIGHT, alpha);                  // boca da manga
+        // mão: palma, dedos fechados e polegar por cima
+        blob(c, hx, hy, H * .036f, H * .040f, deg, SKIN_DARK, alpha);
+        blob(c, hx, hy - H * .002f, H * .033f, H * .037f, deg, SKIN, alpha);
+        for (int f = 0; f < 4; f++) {
+            float off = (f - 1.5f) * H * .0165f;
+            blob(c, hx + off * (float) Math.cos(Math.toRadians(deg)) - uy * 0, hy + off * (float) Math.sin(Math.toRadians(deg)) - H * .030f,
+                    H * .0085f, H * .014f, deg, SKIN_LIGHT, alpha);
+        }
+        blob(c, hx + H * .017f * (ux < 0 ? -1 : 1) * 0 + H * .022f, hy - H * .012f, H * .010f, H * .020f, deg + 25, SKIN_LIGHT, alpha);
+    }
+
+    /** Mãos e baquetas: cada mão segue o último tambor tocado, desce na batida e fica no ar esperando a próxima. */
     private boolean drawHands(Canvas c, long now) {
         boolean any = false;
         float H = getHeight();
-        for (int k = 0; k < tapT.length; k++) {
-            long age = freezeHands && tapT[k] != 0 ? (long) (TAP_MS * .3f) : now - tapT[k];
-            if (tapT[k] == 0 || age >= TAP_MS) continue;
+        for (int h = 0; h < 2; h++) {
+            if (hHit[h] == 0) continue;
+            long idle = freezeHands ? 0 : now - hHit[h];
+            if (idle >= HAND_HOLD_MS + HAND_FADE_MS) continue;
             any = true;
-            float u = age / (float) TAP_MS;
-            float lift = u < .2f ? 1 - (float) Math.sin(u / .2f * Math.PI / 2) : u < .32f ? 0 : Math.min(1, (u - .32f) / .4f);
-            int alpha = (int) (255 * (u < .5f ? 1f : Math.max(0, 1 - (u - .5f) / .5f)));
-            if (alpha <= 0) continue;
-            int dir = tapDir[k];
+            int alpha = (int) (255 * (idle < HAND_HOLD_MS ? 1f : 1 - (idle - HAND_HOLD_MS) / (float) HAND_FADE_MS));
+            float age = freezeHands ? 40 : idle;
+            float lift = age < 40 ? .5f * (1 - age / 40f) : age < 160 ? .6f * (age - 40) / 120f : .6f;
+            float tx = freezeHands ? hToX[h] : handTipX(h, now), ty = (freezeHands ? hToY[h] : handTipY(h, now)) - lift * H * .075f;
+            int dir = h == 0 ? -1 : 1;
             float L = H * .52f;
-            float tipX = tapX[k], tipY = tapY[k] - lift * H * .07f;
-            float hx = tipX + dir * L * .30f, hy = tipY + L * .95f;     // a mão, lá embaixo
-            float ex = hx + dir * L * .16f, ey = hy + H * .55f;          // o antebraço sai da tela
-            // sombra da baqueta no instrumento
-            stick(c, tipX + H * .012f, tipY + H * .02f, hx + H * .012f, hy + H * .02f, H * .006f, H * .011f, 0xFF000000, alpha / 4);
-            // antebraço e mão
-            stick(c, hx, hy, ex, ey, H * .038f, H * .050f, 0xFFD9A07F, alpha);
-            stick(c, hx, hy, hx + (ex - hx) * .35f, hy + (ey - hy) * .35f, H * .022f, H * .034f, 0xFFEFBE9B, alpha);
-            handPaint.setColor(0xFFE8B592); handPaint.setAlpha(alpha);
-            c.save();
-            c.rotate((float) Math.toDegrees(Math.atan2(ey - hy, ex - hx)) - 90, hx, hy);
-            rect.set(hx - H * .042f, hy - H * .050f, hx + H * .042f, hy + H * .052f);
-            c.drawOval(rect, handPaint);
-            handPaint.setColor(0xFFF3C9A8); handPaint.setAlpha(alpha);
-            for (int f = 0; f < 4; f++) {  // dedos fechados em volta da baqueta
-                float fx = hx - H * .030f + f * H * .020f;
-                c.drawCircle(fx, hy - H * .040f, H * .013f, handPaint);
-            }
-            c.restore();
-            // a baqueta: madeira clara, com ponta arredondada
-            stick(c, hx, hy, tipX, tipY, H * .010f, H * .0055f, 0xFFD2A46A, alpha);
-            stick(c, hx - dir * H * .0025f, hy, tipX - dir * H * .0015f, tipY, H * .0025f, H * .0014f, 0xFFF0D3A1, alpha);
-            handPaint.setColor(0xFFB98B55); handPaint.setAlpha(alpha);
-            c.drawCircle(tipX, tipY, H * .0085f, handPaint);
+            float hx = tx + dir * L * .30f, hy = ty + L * .95f;
+            float ex = hx + dir * L * .12f, ey = hy + H * .60f;
+            poly(c, tx + H * .012f, ty + H * .02f, hx + H * .012f, hy + H * .02f, H * .006f, H * .011f, 0xFF000000, alpha / 4);
+            arm(c, hx, hy, ex, ey, H, alpha);
+            // baqueta por cima da mão: madeira, brilho e ponta
+            poly(c, hx - dir * H * .01f, hy - H * .01f, tx, ty, H * .0105f, H * .0055f, 0xFFCF9F62, alpha);
+            poly(c, hx - dir * H * .01f, hy - H * .01f, tx, ty, H * .0035f, H * .0018f, 0xFFF3D9AA, alpha);
+            blob(c, tx, ty, H * .0085f, H * .0085f, 0, 0xFFB98B55, alpha);
+        }
+        // pés no bumbo
+        for (int sd = 0; sd < 2; sd++) {
+            if (fHit[sd] == 0) continue;
+            long idle = freezeHands ? 0 : now - fHit[sd];
+            if (idle >= HAND_HOLD_MS + HAND_FADE_MS) continue;
+            any = true;
+            int alpha = (int) (255 * (idle < HAND_HOLD_MS ? 1f : 1 - (idle - HAND_HOLD_MS) / (float) HAND_FADE_MS));
+            float age = freezeHands ? 50 : idle;
+            float press = age < 60 ? age / 60f : age < 220 ? 1 - (age - 60) / 160f : 0;
+            float r = fR[sd], fx = fX[sd], fy = fY[sd] + press * r * .10f;
+            float sc = 1 - press * .05f;
+            // perna (calça) vindo de baixo, com o tênis em cima da tábua do pedal
+            poly(c, fx, fy + r * .30f, fx + (sd == 0 ? -1 : 1) * r * .10f, fy + H, r * .16f, r * .22f, 0xFF2F3748, alpha);
+            poly(c, fx, fy + r * .30f, fx + (sd == 0 ? -1 : 1) * r * .10f, fy + H, r * .06f, r * .12f, 0xFF465069, alpha / 2);
+            blob(c, fx, fy + r * .10f, r * .20f * sc, r * .34f * sc, 0, 0xFF15171C, alpha);          // sola/sombra
+            blob(c, fx, fy + r * .06f, r * .18f * sc, r * .31f * sc, 0, 0xFF2A2E38, alpha);          // tênis
+            blob(c, fx, fy - r * .08f, r * .12f * sc, r * .14f * sc, 0, 0xFF3A4050, alpha);          // bico
+            poly(c, fx - r * .09f, fy + r * .02f, fx + r * .09f, fy + r * .02f, r * .012f, r * .012f, 0xFFE8ECF2, alpha);  // cadarço
+            poly(c, fx - r * .08f, fy + r * .10f, fx + r * .08f, fy + r * .10f, r * .012f, r * .012f, 0xFFE8ECF2, alpha);
         }
         return any;
     }

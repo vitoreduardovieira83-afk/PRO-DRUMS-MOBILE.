@@ -288,6 +288,18 @@ public class AppTest {
         SystemClock.sleep(300);
         shot("maos");
         DrumView.freezeHands = false;
+        app.onActivity(a -> {  // batida no bumbo: perna e pé no pedal
+            DrumView v = a.drumView();
+            long t = SystemClock.uptimeMillis();
+            android.view.MotionEvent e = android.view.MotionEvent.obtain(t, t, android.view.MotionEvent.ACTION_DOWN,
+                    v.getWidth() * .52f, v.getHeight() * .66f, 0);
+            v.dispatchTouchEvent(e);
+            e.recycle();
+        });
+        DrumView.freezeHands = true;
+        SystemClock.sleep(300);
+        shot("pe");
+        DrumView.freezeHands = false;
         SystemClock.sleep(800);
         app.onActivity(a -> a.selectKit(0));
         app.onActivity(a -> find(a.getWindow().getDecorView(), "KIT").performClick());
