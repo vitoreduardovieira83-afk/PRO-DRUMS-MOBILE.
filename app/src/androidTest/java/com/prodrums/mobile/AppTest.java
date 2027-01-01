@@ -118,6 +118,10 @@ public class AppTest {
                         0, 0, 1, 1, 0, 0, 0, 0);
                 v.dispatchTouchEvent(e);
                 e.recycle();
+                android.view.MotionEvent up = android.view.MotionEvent.obtain(t, t + 5, android.view.MotionEvent.ACTION_UP,
+                        v.getWidth() * f[0], v.getHeight() * f[1], 0);
+                v.dispatchTouchEvent(up);
+                up.recycle();
             }
         });
         SystemClock.sleep(150);
