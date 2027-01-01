@@ -277,7 +277,7 @@ public class AppTest {
         app.onActivity(a -> {  // duas batidas quase juntas: uma mão de cada lado
             DrumView v = a.drumView();
             long t = SystemClock.uptimeMillis();
-            for (float[] f : new float[][]{{.36f, .44f}, {.66f, .42f}}) {
+            for (float[] f : new float[][]{{v.center(Pads.SNARE)[0] / v.getWidth(), v.center(Pads.SNARE)[1] / v.getHeight()}, {v.center(Pads.TOM2)[0] / v.getWidth(), v.center(Pads.TOM2)[1] / v.getHeight()}}) {
                 android.view.MotionEvent e = android.view.MotionEvent.obtain(t, t, android.view.MotionEvent.ACTION_DOWN,
                         v.getWidth() * f[0], v.getHeight() * f[1], 0);
                 v.dispatchTouchEvent(e);
