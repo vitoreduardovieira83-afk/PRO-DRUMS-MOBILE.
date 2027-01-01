@@ -632,6 +632,7 @@ public final class DrumView extends View {
 
     // ---------------------------------------------------------------- mãos e baquetas
     private static final int TAP_MS = 420;
+    static boolean freezeHands;  // só nos testes: congela a animação no instante da batida para fotografar
     private final float[] tapX = new float[6], tapY = new float[6];
     private final long[] tapT = new long[6];
     private final int[] tapDir = new int[6];
@@ -667,7 +668,7 @@ public final class DrumView extends View {
         boolean any = false;
         float H = getHeight();
         for (int k = 0; k < tapT.length; k++) {
-            long age = now - tapT[k];
+            long age = freezeHands && tapT[k] != 0 ? (long) (TAP_MS * .3f) : now - tapT[k];
             if (tapT[k] == 0 || age >= TAP_MS) continue;
             any = true;
             float u = age / (float) TAP_MS;

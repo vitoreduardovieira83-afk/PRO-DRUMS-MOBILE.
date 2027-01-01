@@ -577,6 +577,43 @@ public final class MainActivity extends Activity {
         show(Kits.padName(k, pad) + " — " + Kits.ALL[k].name, l);
     }
 
+    /** Refino do som: compressor, EQ de três bandas e sala, aplicados aos samples ao recarregar o kit. */
+    private void soundDialog() {
+        LinearLayout l = panel();
+        TextView info = new TextView(this);
+        info.setText("Escolha um preset ou ajuste à mão e toque em Aplicar. O kit é recarregado com o novo som.");
+        info.setTextColor(0xFFB8BDC7);
+        l.addView(info);
+        LinearLayout[] holder = {null};
+        Runnable[] rebuild = {null};
+        rebuild[0] = () -> {
+            l.removeAllViews();
+            l.addView(info);
+            for (int i = 0; i < Fx.PRESET_NAMES.length; i++) {
+                final int pi = i;
+                button(l, "Preset: " + Fx.PRESET_NAMES[i], v -> {
+                    for (int j = 0; j < Fx.KEYS.length; j++) cfg.put(Fx.KEYS[j], Fx.PRESETS[pi][j]);
+                    rebuild[0].run();
+                });
+            }
+            slider(l, "Compressor", 0, 1, cfg.get("fx.comp", 0f), v -> cfg.put("fx.comp", v));
+            slider(l, "Graves (dB)", -6, 6, cfg.get("fx.low", 0f), v -> cfg.put("fx.low", v));
+            slider(l, "Presença (dB)", -6, 6, cfg.get("fx.mid", 0f), v -> cfg.put("fx.mid", v));
+            slider(l, "Brilho (dB)", -6, 6, cfg.get("fx.air", 0f), v -> cfg.put("fx.air", v));
+            slider(l, "Sala", 0, 1, cfg.get("fx.room", 0f), v -> cfg.put("fx.room", v));
+        };
+        rebuild[0].run();
+        new AlertDialog.Builder(this).setTitle("Som").setView(scroll(l))
+                .setPositiveButton("Aplicar", (d, w) -> { loadKit(); toast("Som aplicado"); })
+                .setNegativeButton("Cancelar", null).show();
+    }
+
+    private ScrollView scroll(View content) {
+        ScrollView s = new ScrollView(this);
+        s.addView(content);
+        return s;
+    }
+
     private void settingsDialog() {
         LinearLayout l = panel();
         slider(l, "Sensibilidade", .5f, 2, cfg.get("sens", 1f), v -> cfg.put("sens", v));
@@ -589,6 +626,7 @@ public final class MainActivity extends Activity {
         slider(l, "Intensidade fixa", .1f, 1, cfg.get("fixedVel", .85f), v -> cfg.put("fixedVel", v));
         slider(l, "Ganho do modo área", 1, 15, cfg.get("sizeGain", 5f), v -> cfg.put("sizeGain", v));
         check(l, "Mostrar nomes das peças", cfg.getBool("names", false), on -> { cfg.put("names", on); drums.refresh(); });
+        button(l, "Som: compressor, EQ e sala", v -> soundDialog());
         check(l, "Mãos e baquetas ao tocar", cfg.getBool("hands", true), on -> cfg.put("hands", on));
         button(l, "Posicionar instrumentos", v -> setEditing(true));
         TextView info = new TextView(this);

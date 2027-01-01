@@ -284,8 +284,10 @@ public class AppTest {
                 e.recycle();
             }
         });
-        SystemClock.sleep(60);
+        DrumView.freezeHands = true;
+        SystemClock.sleep(300);
         shot("maos");
+        DrumView.freezeHands = false;
         SystemClock.sleep(800);
         app.onActivity(a -> a.selectKit(0));
         app.onActivity(a -> find(a.getWindow().getDecorView(), "KIT").performClick());

@@ -114,7 +114,7 @@ final class Kits {
 
     /** Carrega o kit na memória. Chamar sempre do mesmo thread de fundo. */
     static void load(Context ctx, int kit, Config cfg) throws IOException {
-        if (isPhoto(kit)) { loadPhoto(ctx, kit); return; }
+        if (isPhoto(kit)) { loadPhoto(ctx, kit, cfg); return; }
         Engine.beginBank();
         for (int slot = 0; slot < Pads.SLOTS.length; slot++) {
             File[] own = customDir(ctx, kit, slot).listFiles();
@@ -122,7 +122,7 @@ final class Kits {
                 Arrays.sort(own);
                 for (int i = 0; i < own.length; i++)
                     try (InputStream in = new java.io.FileInputStream(own[i])) {
-                        Engine.addSample(slot, i, Wav.read(in), 48000);
+                        Engine.addSample(slot, i, Fx.apply(cfg, Wav.read(in)), 48000);
                     }
                 continue;
             }
@@ -136,7 +136,7 @@ final class Kits {
                 if (!f.startsWith(prefix)) continue;
                 int layer = Integer.parseInt(f.substring(prefix.length(), f.indexOf('-', prefix.length())));
                 try (InputStream in = ctx.getAssets().open(dir + "/" + f)) {
-                    Engine.addSample(slot, layer, Wav.read(in), 48000);
+                    Engine.addSample(slot, layer, Fx.apply(cfg, Wav.read(in)), 48000);
                 }
             }
         }
@@ -144,7 +144,7 @@ final class Kits {
     }
 
     /** Um som por peça: o arquivo de cada foto toca no slot do motor que o layout indica. */
-    private static void loadPhoto(Context ctx, int kit) throws IOException {
+    private static void loadPhoto(Context ctx, int kit, Config cfg) throws IOException {
         Engine.beginBank();
         String id = PhotoKit.id(kit);
         for (PhotoKit.Pad p : PhotoKit.pads(ctx, id)) {
@@ -153,12 +153,12 @@ final class Kits {
                 Arrays.sort(own);
                 for (int i = 0; i < own.length; i++)
                     try (InputStream in = new java.io.FileInputStream(own[i])) {
-                        Engine.addSample(p.slot, i, Wav.read(in), 48000);
+                        Engine.addSample(p.slot, i, Fx.apply(cfg, Wav.read(in)), 48000);
                     }
                 continue;
             }
             try (InputStream in = ctx.getAssets().open("photokits/" + id + "/" + p.file + ".wav")) {
-                Engine.addSample(p.slot, 0, Wav.read(in), 48000);
+                Engine.addSample(p.slot, 0, Fx.apply(cfg, Wav.read(in)), 48000);
             }
         }
         Engine.commitBank();
