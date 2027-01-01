@@ -295,10 +295,13 @@ public class AppTest {
         app.onActivity(a -> {  // batida no bumbo: perna e pé no pedal
             DrumView v = a.drumView();
             long t = SystemClock.uptimeMillis();
-            android.view.MotionEvent e = android.view.MotionEvent.obtain(t, t, android.view.MotionEvent.ACTION_DOWN,
-                    v.getWidth() * .505f, v.getHeight() * .80f, 0);
+            float kx = v.center(Pads.KICK)[0], ky = v.center(Pads.KICK)[1];
+            android.view.MotionEvent e = android.view.MotionEvent.obtain(t, t, android.view.MotionEvent.ACTION_DOWN, kx, ky, 0);
             v.dispatchTouchEvent(e);
             e.recycle();
+            android.view.MotionEvent up = android.view.MotionEvent.obtain(t, t + 5, android.view.MotionEvent.ACTION_UP, kx, ky, 0);
+            v.dispatchTouchEvent(up);
+            up.recycle();
         });
         DrumView.freezeHands = true;
         SystemClock.sleep(300);
