@@ -741,9 +741,9 @@ public final class DrumView extends View {
             float lift = age < 40 ? .5f * (1 - age / 40f) : age < 160 ? .6f * (age - 40) / 120f : .6f;
             float tx = freezeHands ? hToX[h] : handTipX(h, now), ty = (freezeHands ? hToY[h] : handTipY(h, now)) - lift * H * .075f;
             int dir = h == 0 ? -1 : 1;
-            float L = H * .52f;
+            float L = H * .36f;
             float hx = tx + dir * L * .30f, hy = ty + L * .95f;
-            float ex = hx + dir * L * .12f, ey = hy + H * .60f;
+            float ex = hx + dir * L * .16f, ey = hy + H * .60f;
             poly(c, tx + H * .012f, ty + H * .02f, hx + H * .012f, hy + H * .02f, H * .006f, H * .011f, 0xFF000000, alpha / 4);
             arm(c, hx, hy, ex, ey, H, alpha);
             // baqueta por cima da mão: madeira, brilho e ponta

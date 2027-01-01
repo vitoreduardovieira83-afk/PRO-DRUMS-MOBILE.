@@ -292,7 +292,7 @@ public class AppTest {
             DrumView v = a.drumView();
             long t = SystemClock.uptimeMillis();
             android.view.MotionEvent e = android.view.MotionEvent.obtain(t, t, android.view.MotionEvent.ACTION_DOWN,
-                    v.getWidth() * .52f, v.getHeight() * .66f, 0);
+                    v.getWidth() * .505f, v.getHeight() * .80f, 0);
             v.dispatchTouchEvent(e);
             e.recycle();
         });
