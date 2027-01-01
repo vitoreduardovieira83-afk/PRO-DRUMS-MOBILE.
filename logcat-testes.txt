@@ -1,0 +1,90 @@
+--------- beginning of main
+--------- beginning of system
+--------- beginning of kernel
+01-01 20:32:10.276  1586  1586 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+01-01 20:32:11.151  1586  1586 D AndroidRuntime: Shutting down VM
+01-01 20:32:32.672  2447  2447 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 20:32:32.673  2447  2447 I AndroidRuntime: Using default boot image
+01-01 20:32:32.673  2447  2447 I AndroidRuntime: Leaving lock profiling enabled
+01-01 20:32:32.716  2447  2447 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+01-01 20:32:32.981  2459  2479 I TestRunner: run started: 25 tests
+01-01 20:32:32.982  2459  2479 I TestRunner: started: kitDeFotosToqueEmCadaPecaSoa(com.prodrums.mobile.AppTest)
+01-01 20:33:07.001  2459  2479 I TestRunner: finished: kitDeFotosToqueEmCadaPecaSoa(com.prodrums.mobile.AppTest)
+01-01 20:33:07.004  2459  2479 I TestRunner: started: fotografaCadaKit(com.prodrums.mobile.AppTest)
+01-01 20:34:28.242  2459  2479 I TestRunner: finished: fotografaCadaKit(com.prodrums.mobile.AppTest)
+01-01 20:34:28.257  2459  2479 I TestRunner: started: exportaMidi(com.prodrums.mobile.AppTest)
+01-01 20:34:32.791  2459  2479 I TestRunner: finished: exportaMidi(com.prodrums.mobile.AppTest)
+01-01 20:34:32.792  2459  2479 I TestRunner: started: kitDeFotosTemTodosOsArquivos(com.prodrums.mobile.AppTest)
+01-01 20:34:36.054  2459  2479 I TestRunner: finished: kitDeFotosTemTodosOsArquivos(com.prodrums.mobile.AppTest)
+01-01 20:34:36.165  2459  2479 I TestRunner: started: cadaPecaTemAreaDeToqueNaPaisagem(com.prodrums.mobile.AppTest)
+01-01 20:34:41.440  2459  2479 I TestRunner: finished: cadaPecaTemAreaDeToqueNaPaisagem(com.prodrums.mobile.AppTest)
+01-01 20:34:41.445  2459  2479 I TestRunner: started: cadaKitGuardaSuaPropriaMistura(com.prodrums.mobile.AppTest)
+01-01 20:34:44.288  2459  2479 I TestRunner: finished: cadaKitGuardaSuaPropriaMistura(com.prodrums.mobile.AppTest)
+01-01 20:34:44.295  2459  2479 I TestRunner: started: piseiroTemSinoEPedalExtras(com.prodrums.mobile.AppTest)
+01-01 20:34:50.348  2459  2479 I TestRunner: finished: piseiroTemSinoEPedalExtras(com.prodrums.mobile.AppTest)
+01-01 20:34:50.366  2459  2479 I TestRunner: started: importaSampleProprio(com.prodrums.mobile.AppTest)
+01-01 20:34:53.979  2459  2479 I TestRunner: finished: importaSampleProprio(com.prodrums.mobile.AppTest)
+01-01 20:34:53.984  2459  2479 I TestRunner: started: kitDeFotosCabeNaTelaEGuardaMistura(com.prodrums.mobile.AppTest)
+01-01 20:34:58.028  2459  2479 I TestRunner: finished: kitDeFotosCabeNaTelaEGuardaMistura(com.prodrums.mobile.AppTest)
+01-01 20:34:58.029  2459  2479 I TestRunner: started: todosOsKitsTemSomDiferente(com.prodrums.mobile.AppTest)
+01-01 20:35:00.879  2459  2479 I TestRunner: finished: todosOsKitsTemSomDiferente(com.prodrums.mobile.AppTest)
+01-01 20:35:00.880  2459  2479 I TestRunner: started: rajadaDeBatidasNaoDerruba(com.prodrums.mobile.AppTest)
+01-01 20:35:05.045  2459  2479 I TestRunner: finished: rajadaDeBatidasNaoDerruba(com.prodrums.mobile.AppTest)
+01-01 20:35:05.049  2459  2479 I TestRunner: started: sinoEPedalForamRetiradosDaTela(com.prodrums.mobile.AppTest)
+01-01 20:35:07.903  2459  2479 I TestRunner: finished: sinoEPedalForamRetiradosDaTela(com.prodrums.mobile.AppTest)
+01-01 20:35:07.905  2459  2479 I TestRunner: started: botoesAbremSemErro(com.prodrums.mobile.AppTest)
+01-01 20:35:17.963  2459  2479 I TestRunner: finished: botoesAbremSemErro(com.prodrums.mobile.AppTest)
+01-01 20:35:17.964  2459  2479 I TestRunner: started: multitouchTocaQuatroPecasJuntas(com.prodrums.mobile.AppTest)
+01-01 20:35:28.555  2459  2479 I TestRunner: finished: multitouchTocaQuatroPecasJuntas(com.prodrums.mobile.AppTest)
+01-01 20:35:28.557  2459  2479 I TestRunner: started: cadaPecaRestanteSoaAoToque(com.prodrums.mobile.AppTest)
+01-01 20:37:23.115  2459  2479 I TestRunner: finished: cadaPecaRestanteSoaAoToque(com.prodrums.mobile.AppTest)
+01-01 20:37:23.116  2459  2479 I TestRunner: started: mostraATelaDeAbertura(com.prodrums.mobile.AppTest)
+01-01 20:37:27.378  2459  2479 I TestRunner: finished: mostraATelaDeAbertura(com.prodrums.mobile.AppTest)
+01-01 20:37:27.379  2459  2479 I TestRunner: started: gravaEReproduz(com.prodrums.mobile.AppTest)
+01-01 20:37:33.145  2459  2479 I TestRunner: finished: gravaEReproduz(com.prodrums.mobile.AppTest)
+01-01 20:37:33.145  2459  2479 I TestRunner: started: botoesVisiveisEPecasInteirasNaPaisagem(com.prodrums.mobile.AppTest)
+01-01 20:37:38.684  2459  2479 I TestRunner: finished: botoesVisiveisEPecasInteirasNaPaisagem(com.prodrums.mobile.AppTest)
+01-01 20:37:38.688  2459  2479 I TestRunner: started: abreEmPaisagemOcupandoALargura(com.prodrums.mobile.AppTest)
+01-01 20:37:42.704  2459  2479 I TestRunner: finished: abreEmPaisagemOcupandoALargura(com.prodrums.mobile.AppTest)
+01-01 20:37:42.713  2459  2479 I TestRunner: started: todosOsKitsSoamEmTodasAsPecas(com.prodrums.mobile.AppTest)
+01-01 20:37:45.162  2459  2479 I PDTEST  : Acoustic Studio: carregado em 80 ms
+01-01 20:37:53.004  2459  2479 I PDTEST  : Gospel Drums: carregado em 138 ms
+01-01 20:38:00.812  2459  2479 I PDTEST  : Rock: carregado em 103 ms
+01-01 20:38:08.621  2459  2479 I PDTEST  : Metal: carregado em 104 ms
+01-01 20:38:16.468  2459  2479 I PDTEST  : Jazz: carregado em 143 ms
+01-01 20:38:24.254  2459  2479 I PDTEST  : Funk: carregado em 81 ms
+01-01 20:38:32.060  2459  2479 I PDTEST  : Electronic: carregado em 101 ms
+01-01 20:38:39.874  2459  2479 I PDTEST  : Vintage: carregado em 110 ms
+01-01 20:38:47.672  2459  2479 I PDTEST  : Reggaeton: carregado em 93 ms
+01-01 20:38:55.471  2459  2479 I PDTEST  : Trap: carregado em 94 ms
+01-01 20:39:03.274  2459  2479 I PDTEST  : Boom Bap: carregado em 98 ms
+01-01 20:39:11.071  2459  2479 I PDTEST  : Lo-Fi: carregado em 92 ms
+01-01 20:39:18.863  2459  2479 I PDTEST  : Neo Soul: carregado em 88 ms
+01-01 20:39:26.671  2459  2479 I PDTEST  : Pop: carregado em 103 ms
+01-01 20:39:34.478  2459  2479 I PDTEST  : Punk: carregado em 102 ms
+01-01 20:39:42.276  2459  2479 I PDTEST  : Indie: carregado em 93 ms
+01-01 20:39:50.076  2459  2479 I PDTEST  : Blues: carregado em 95 ms
+01-01 20:39:57.867  2459  2479 I PDTEST  : Country: carregado em 86 ms
+01-01 20:40:05.659  2459  2479 I PDTEST  : Afrobeat: carregado em 87 ms
+01-01 20:40:13.464  2459  2479 I PDTEST  : Samba: carregado em 100 ms
+01-01 20:40:21.261  2459  2479 I PDTEST  : Fusion: carregado em 94 ms
+01-01 20:40:29.059  2459  2479 I PDTEST  : Progressive: carregado em 93 ms
+01-01 20:40:36.859  2459  2479 I PDTEST  : Hard Rock: carregado em 96 ms
+01-01 20:40:44.660  2459  2479 I PDTEST  : Brush Jazz: carregado em 96 ms
+01-01 20:40:52.469  2459  2479 I PDTEST  : Cinema: carregado em 104 ms
+01-01 20:41:00.256  2459  2479 I PDTEST  : Worship: carregado em 84 ms
+01-01 20:41:08.046  2459  2479 I PDTEST  : Piseiro: carregado em 85 ms
+01-01 20:41:15.764  2459  2479 I PDTEST  : Forró Vumbora: carregado em 14 ms
+01-01 20:41:23.456  2459  2479 I TestRunner: finished: todosOsKitsSoamEmTodasAsPecas(com.prodrums.mobile.AppTest)
+01-01 20:41:23.457  2459  2479 I TestRunner: started: todasAsImagensDosKitsExistem(com.prodrums.mobile.AppTest)
+01-01 20:41:27.367  2459  2479 I TestRunner: finished: todasAsImagensDosKitsExistem(com.prodrums.mobile.AppTest)
+01-01 20:41:27.368  2459  2479 I TestRunner: started: posicaoEAjustesSaoSalvos(com.prodrums.mobile.AppTest)
+01-01 20:41:30.352  2459  2479 I TestRunner: finished: posicaoEAjustesSaoSalvos(com.prodrums.mobile.AppTest)
+01-01 20:41:30.390  2459  2479 I TestRunner: started: notasMidiVaoParaAsPecasCertas(com.prodrums.mobile.AppTest)
+01-01 20:41:33.267  2459  2479 I TestRunner: finished: notasMidiVaoParaAsPecasCertas(com.prodrums.mobile.AppTest)
+01-01 20:41:33.268  2459  2479 I TestRunner: started: metronomoSoa(com.prodrums.mobile.AppTest)
+01-01 20:41:36.881  2459  2479 I TestRunner: finished: metronomoSoa(com.prodrums.mobile.AppTest)
+01-01 20:41:36.885  2459  2479 I TestRunner: started: intensidadeMudaOVolume(com.prodrums.mobile.AppTest)
+01-01 20:41:40.835  2459  2479 I TestRunner: finished: intensidadeMudaOVolume(com.prodrums.mobile.AppTest)
+01-01 20:41:40.836  2459  2479 I TestRunner: run finished: 25 tests, 0 failed, 0 ignored
+01-01 20:41:41.061  2447  2447 D AndroidRuntime: Shutting down VM

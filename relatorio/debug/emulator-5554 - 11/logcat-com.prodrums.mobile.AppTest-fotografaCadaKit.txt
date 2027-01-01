@@ -1,0 +1,883 @@
+01-01 20:33:07.004  2459  2479 I TestRunner: started: fotografaCadaKit(com.prodrums.mobile.AppTest)
+01-01 20:33:07.016   298   325 D goldfish-address-space: claimShared: Ask to claim region [0x3fbddd000 0x3fbe69000]
+01-01 20:33:07.021  2459  2479 W Settings: Setting always_finish_activities has moved from android.provider.Settings.System to android.provider.Settings.Global, returning read-only value.
+01-01 20:33:07.023  2522  2522 I Choreographer: Skipped 34 frames!  The application may be doing too much work on its main thread.
+01-01 20:33:07.027   508   544 D EventSequenceValidator: inc AccIntentStartedEvents to 1
+01-01 20:33:07.027   508   544 D EventSequenceValidator: inc AccIntentStartedEvents to 2
+01-01 20:33:07.032   508   544 D EventSequenceValidator: dec AccIntentStartedEvents to 1
+01-01 20:33:07.041   298   325 D goldfish-address-space: claimShared: Ask to claim region [0x3fbe69000 0x3fbe70000]
+01-01 20:33:07.042   343   998 W ServiceManager: Permission failure: android.permission.ACCESS_SURFACE_FLINGER from uid=10131 pid=2522
+01-01 20:33:07.042   343   998 D PermissionCache: checking android.permission.ACCESS_SURFACE_FLINGER for uid=10131 => denied (179 us)
+01-01 20:33:07.042   343   355 W ServiceManager: Permission failure: android.permission.ACCESS_SURFACE_FLINGER from uid=10131 pid=2522
+01-01 20:33:07.042   343   355 D PermissionCache: checking android.permission.ACCESS_SURFACE_FLINGER for uid=10131 => denied (271 us)
+01-01 20:33:07.044   714  1395 D HostConnection: HostConnection::get() New Host Connection established 0x761aaf4c8790, tid 1395
+01-01 20:33:07.048   714  1395 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0
+01-01 20:33:07.049   714  1395 D EGL_emulation: eglCreateContext: 0x761a9f575300: maj 3 min 0 rcv 3
+01-01 20:33:07.050   714  1395 D EGL_emulation: eglMakeCurrent: 0x761a9f575300: ver 3 0 (tinfo 0x761a3f53cee0) (first time)
+01-01 20:33:07.095   714   730 I ndroid.systemu: NativeAlloc concurrent copying GC freed 72410(3505KB) AllocSpace objects, 18(360KB) LOS objects, 49% free, 7696KB/15MB, paused 21us total 392.941ms
+01-01 20:33:07.106   508  2357 W InputReader: Device virtio_input_multi_touch_10 is associated with display ADISPLAY_ID_NONE.
+01-01 20:33:07.106   508  2357 W InputReader: Device virtio_input_multi_touch_7 is associated with display ADISPLAY_ID_NONE.
+01-01 20:33:07.106   508  2357 W InputReader: Device virtio_input_multi_touch_4 is associated with display ADISPLAY_ID_NONE.
+01-01 20:33:07.107   508  2357 W InputReader: Device virtio_input_multi_touch_5 is associated with display ADISPLAY_ID_NONE.
+01-01 20:33:07.114   508  2357 W InputReader: Device virtio_input_multi_touch_2 is associated with display ADISPLAY_ID_NONE.
+01-01 20:33:07.114   508  2357 W InputReader: Device virtio_input_multi_touch_6 is associated with display ADISPLAY_ID_NONE.
+01-01 20:33:07.114   508  2357 W InputReader: Device virtio_input_multi_touch_8 is associated with display ADISPLAY_ID_NONE.
+01-01 20:33:07.114   508  2357 W InputReader: Device virtio_input_multi_touch_9 is associated with display ADISPLAY_ID_NONE.
+01-01 20:33:07.114   508  2357 W InputReader: Device virtio_input_multi_touch_3 is associated with display ADISPLAY_ID_NONE.
+01-01 20:33:07.114   508  2357 W InputReader: Device virtio_input_multi_touch_11 is associated with display ADISPLAY_ID_NONE.
+01-01 20:33:07.115   508  2357 W InputReader: Device virtio_input_multi_touch_10 is associated with display ADISPLAY_ID_NONE.
+01-01 20:33:07.115   508  2357 W InputReader: Device virtio_input_multi_touch_7 is associated with display ADISPLAY_ID_NONE.
+01-01 20:33:07.115   508  2357 W InputReader: Device virtio_input_multi_touch_4 is associated with display ADISPLAY_ID_NONE.
+01-01 20:33:07.115   508  2357 W InputReader: Device virtio_input_multi_touch_5 is associated with display ADISPLAY_ID_NONE.
+01-01 20:33:07.115   508  2357 W InputReader: Device virtio_input_multi_touch_2 is associated with display ADISPLAY_ID_NONE.
+01-01 20:33:07.115   508  2357 W InputReader: Device virtio_input_multi_touch_6 is associated with display ADISPLAY_ID_NONE.
+01-01 20:33:07.115   508  2357 W InputReader: Device virtio_input_multi_touch_8 is associated with display ADISPLAY_ID_NONE.
+01-01 20:33:07.115   508  2357 W InputReader: Device virtio_input_multi_touch_9 is associated with display ADISPLAY_ID_NONE.
+01-01 20:33:07.115   508  2357 W InputReader: Device virtio_input_multi_touch_3 is associated with display ADISPLAY_ID_NONE.
+01-01 20:33:07.115   508  2357 W InputReader: Device virtio_input_multi_touch_11 is associated with display ADISPLAY_ID_NONE.
+01-01 20:33:07.147  2459  2459 D LifecycleMonitor: Lifecycle status change: com.prodrums.mobile.MainActivity@636e9b5 in: PRE_ON_CREATE
+01-01 20:33:07.147  2459  2459 V ActivityScenario: Activity lifecycle changed event received but ignored because the reported transition was not ON_CREATE while the last known transition was PRE_ON_CREATE
+01-01 20:33:07.148   343   343 E Layer   : [Surface(name=d65cf03 NavigationBar0)/@0x102174f - animation-leash#0] No local sync point found
+01-01 20:33:07.149   508   549 D ArtManagerInternalImpl: /data/misc/iorapd/com.prodrums.mobile.test/0/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity/compiled_traces/compiled_trace.pb doesn't exist
+01-01 20:33:07.206   298   325 D goldfish-address-space: claimShared: Ask to claim region [0x3faaf4000 0x3fb498000]
+01-01 20:33:07.215   508   545 I Choreographer: Skipped 43 frames!  The application may be doing too much work on its main thread.
+01-01 20:33:07.220   298   331 D goldfish-address-space: claimShared: Ask to claim region [0x3f8000000 0x3f89a4000]
+01-01 20:33:07.265   508   549 I ActivityTaskManager: Displayed com.prodrums.mobile.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity: +828ms
+01-01 20:33:07.278  2459  2459 D LifecycleMonitor: Lifecycle status change: com.prodrums.mobile.MainActivity@636e9b5 in: CREATED
+01-01 20:33:07.278  2459  2459 V ActivityScenario: Update currentActivityStage to CREATED, currentActivity=com.prodrums.mobile.MainActivity@636e9b5
+01-01 20:33:07.279  2459  2459 D LifecycleMonitor: Lifecycle status change: com.prodrums.mobile.MainActivity@636e9b5 in: STARTED
+01-01 20:33:07.279  2459  2459 V ActivityScenario: Update currentActivityStage to STARTED, currentActivity=com.prodrums.mobile.MainActivity@636e9b5
+01-01 20:33:07.292  2459  2459 I AAudio  : AAudioStreamBuilder_openStream() called ----------------------------------------
+01-01 20:33:07.292  2459  2459 I AudioStreamBuilder: rate   =      0, channels  = 2, format   = 5, sharing = EX, dir = OUTPUT
+01-01 20:33:07.292  2459  2459 I AudioStreamBuilder: device =      0, sessionId = -1, perfMode = 12, callback: ON with frames = 0
+01-01 20:33:07.292  2459  2459 I AudioStreamBuilder: usage  =      0, contentType = 0, inputPreset = 0, allowedCapturePolicy = 0
+01-01 20:33:07.292  2459  2459 I AudioStreamBuilder: privacy sensitive = false
+01-01 20:33:07.292  2459  2459 D AudioStreamBuilder: build() EXCLUSIVE sharing mode not supported. Use SHARED.
+01-01 20:33:07.292  2459  2459 D prodrums.mobil: PlayerBase::PlayerBase()
+01-01 20:33:07.292  2459  2459 D AudioStreamTrack: open(), request notificationFrames = -8, frameCount = 0
+01-01 20:33:07.293   358  2542 W AudioFlinger: createTrack_l(): mismatch between requested flags (00000104) and output flags (00000002)
+01-01 20:33:07.311   358  2542 D AudioFlinger: Client defaulted notificationFrames to 882 for frameCount 1956
+01-01 20:33:07.336   358  2542 D AF::TrackHandle: OpPlayAudio: track:56 usage:1 not muted
+01-01 20:33:07.394   298   325 D goldfish-address-space: claimShared: Ask to claim region [0x3f89a4000 0x3f9348000]
+01-01 20:33:07.407  2459  2459 D AudioTrack: createTrack_l(0): AUDIO_OUTPUT_FLAG_FAST denied by server; frameCount 0 -> 1956
+01-01 20:33:07.408  2459  2459 W AudioStreamTrack: open() sampleRate changed from 0 to 44100
+01-01 20:33:07.412  2459  2459 D AAudioStream: setState(s#2) from 0 to 2
+01-01 20:33:07.412  2459  2459 W AudioStreamTrack: open() flags changed from 0x00000104 to 0x00000000
+01-01 20:33:07.412  2459  2459 W AudioStreamTrack: open() perfMode changed from 12 to 10
+01-01 20:33:07.418   508  2081 I system_server: oneway function results will be dropped but finished with status OK and parcel size 4
+01-01 20:33:07.418   508  2081 I system_server: oneway function results will be dropped but finished with status OK and parcel size 4
+01-01 20:33:07.422  2459  2459 I AAudio  : AAudioStreamBuilder_openStream() returns 0 = AAUDIO_OK for s#2 ----------------
+01-01 20:33:07.422  2459  2459 D AAudio  : AAudioStream_requestStart(s#2) called --------------
+01-01 20:33:07.422  2459  2459 D AAudioStream: setState(s#2) from 2 to 3
+01-01 20:33:07.422   358   440 W APM::AudioPolicyEngine: getDevicesForStrategy() unknown strategy: -1
+01-01 20:33:07.422   358   440 W APM::AudioPolicyEngine: getDevicesForStrategy() unknown strategy: -1
+01-01 20:33:07.437   508  2081 I system_server: oneway function results will be dropped but finished with status OK and parcel size 4
+01-01 20:33:07.438   298   325 D goldfish-address-space: claimShared: Ask to claim region [0x3fc9a4000 0x3fd348000]
+01-01 20:33:07.438  2459  2459 D prodrums.mobil: PlayerBase::start() from IPlayer
+01-01 20:33:07.438  2459  2459 D AAudio  : AAudioStream_requestStart(s#2) returned 0 ---------
+01-01 20:33:07.439  2459  2459 D LifecycleMonitor: Lifecycle status change: com.prodrums.mobile.MainActivity@636e9b5 in: RESUMED
+01-01 20:33:07.439  2459  2459 V ActivityScenario: Update currentActivityStage to RESUMED, currentActivity=com.prodrums.mobile.MainActivity@636e9b5
+01-01 20:33:07.455  2459  2477 D AudioStreamLegacy: onAudioDeviceUpdate() devId 2 => 2
+01-01 20:33:07.458  2459  2552 D AAudioStream: setState(s#2) from 3 to 4
+01-01 20:33:07.459   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(11)
+01-01 20:33:07.460  2459  2473 W System  : A resource failed to call release.
+01-01 20:33:07.461  2459  2473 W System  : A resource failed to call dispose.
+01-01 20:33:07.466   298   331 D goldfish-address-space: claimShared: Ask to claim region [0x3fbfde000 0x3fbfe5000]
+01-01 20:33:07.568   298   325 D goldfish-address-space: claimShared: Ask to claim region [0x3fbfe5000 0x3fbfec000]
+01-01 20:33:07.569   298   331 D goldfish-address-space: claimShared: Ask to claim region [0x3fd348000 0x3fdcec000]
+01-01 20:33:07.571   343   343 E Layer   : [d65cf03 NavigationBar0#0] No local sync point found
+01-01 20:33:07.571   343   343 E Layer   : [NavigationBar0#0] No local sync point found
+01-01 20:33:07.576   298   331 D goldfish-address-space: claimShared: Ask to claim region [0x3fbe70000 0x3fbe77000]
+01-01 20:33:07.584   298   325 D goldfish-address-space: claimShared: Ask to claim region [0x3fdcec000 0x3fe690000]
+01-01 20:33:07.621   298   298 D goldfish-address-space: claimShared: Ask to claim region [0x3f4000000 0x3f49a4000]
+01-01 20:33:07.639   298  2553 D goldfish-address-space: claimShared: Ask to claim region [0x3f49a4000 0x3f5348000]
+01-01 20:33:07.650   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(5)
+01-01 20:33:07.654   298  2553 D goldfish-address-space: claimShared: Ask to claim region [0x3f5348000 0x3f53d4000]
+01-01 20:33:07.669   714  1161 I OpenGLRenderer: Davey! duration=929ms; Flags=1, IntendedVsync=84088346382, Vsync=84355013038, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=84361265014, AnimationStart=84361265615, PerformTraversalsStart=84361361377, DrawStart=84376939565, SyncQueued=84996677251, SyncStart=84998639551, IssueDrawCommandsStart=84998803505, SwapBuffers=85003026020, FrameCompleted=85019359112, DequeueBufferDuration=15125183, QueueBufferDuration=170724, GpuCompleted=0,
+01-01 20:33:07.686   714   714 D StatusBar: disable<e i a s b h r c s > disable2<q i n >
+01-01 20:33:07.700   298  2553 D goldfish-address-space: claimShared: Ask to claim region [0x3f53d4000 0x3f5d78000]
+01-01 20:33:07.753   714  1161 I OpenGLRenderer: Davey! duration=1009ms; Flags=1, IntendedVsync=84088346382, Vsync=84355013038, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=84361265014, AnimationStart=84361265615, PerformTraversalsStart=84361361377, DrawStart=85080640236, SyncQueued=85080833534, SyncStart=85086410195, IssueDrawCommandsStart=85096909272, SwapBuffers=85102955071, FrameCompleted=85103506131, DequeueBufferDuration=38868, QueueBufferDuration=143594, GpuCompleted=0,
+01-01 20:33:07.758   714   714 I Choreographer: Skipped 44 frames!  The application may be doing too much work on its main thread.
+01-01 20:33:07.760   298  2553 D goldfish-address-space: claimShared: Ask to claim region [0x3f5348000 0x3f53d4000]
+01-01 20:33:07.771   298  2553 D goldfish-address-space: claimShared: Ask to claim region [0x3f5d78000 0x3f5e04000]
+01-01 20:33:07.781   714  1161 I OpenGLRenderer: Davey! duration=758ms; Flags=1, IntendedVsync=84371724030, Vsync=85105057334, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=85109061400, AnimationStart=85109061811, PerformTraversalsStart=85109067769, DrawStart=85118561350, SyncQueued=85118747497, SyncStart=85119581379, IssueDrawCommandsStart=85119617923, SwapBuffers=85120277034, FrameCompleted=85131175546, DequeueBufferDuration=7697768, QueueBufferDuration=80770, GpuCompleted=0,
+01-01 20:33:07.795   298  2553 D goldfish-address-space: claimShared: Ask to claim region [0x3f5e04000 0x3f5eb4000]
+01-01 20:33:07.797   508  2554 D libEGL  : loaded /vendor/lib64/egl/libEGL_emulation.so
+01-01 20:33:07.798   508  2554 D libEGL  : loaded /vendor/lib64/egl/libGLESv1_CM_emulation.so
+01-01 20:33:07.799   508  2554 D libEGL  : loaded /vendor/lib64/egl/libGLESv2_emulation.so
+01-01 20:33:07.818   298  2553 D goldfish-address-space: claimShared: Ask to claim region [0x3f5eb4000 0x3f5f64000]
+01-01 20:33:07.819   714  1161 I OpenGLRenderer: Davey! duration=787ms; Flags=1, IntendedVsync=84371724030, Vsync=85105057334, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=85109061400, AnimationStart=85109061811, PerformTraversalsStart=85109067769, DrawStart=85156402255, SyncQueued=85156538678, SyncStart=85166162202, IssueDrawCommandsStart=85166211315, SwapBuffers=85167121650, FrameCompleted=85169298591, DequeueBufferDuration=1033869, QueueBufferDuration=753211, GpuCompleted=0,
+01-01 20:33:07.825   508   544 W InputReader: Device virtio_input_multi_touch_10 is associated with display ADISPLAY_ID_NONE.
+01-01 20:33:07.825   508   544 W InputReader: Device virtio_input_multi_touch_7 is associated with display ADISPLAY_ID_NONE.
+01-01 20:33:07.825   508   544 W InputReader: Device virtio_input_multi_touch_4 is associated with display ADISPLAY_ID_NONE.
+01-01 20:33:07.825   508   544 W InputReader: Device virtio_input_multi_touch_5 is associated with display ADISPLAY_ID_NONE.
+01-01 20:33:07.825   508   544 W InputReader: Device virtio_input_multi_touch_2 is associated with display ADISPLAY_ID_NONE.
+01-01 20:33:07.825   508   544 W InputReader: Device virtio_input_multi_touch_6 is associated with display ADISPLAY_ID_NONE.
+01-01 20:33:07.825   508   544 W InputReader: Device virtio_input_multi_touch_8 is associated with display ADISPLAY_ID_NONE.
+01-01 20:33:07.825   508   544 W InputReader: Device virtio_input_multi_touch_9 is associated with display ADISPLAY_ID_NONE.
+01-01 20:33:07.825   508   544 W InputReader: Device virtio_input_multi_touch_3 is associated with display ADISPLAY_ID_NONE.
+01-01 20:33:07.825   508   544 W InputReader: Device virtio_input_multi_touch_11 is associated with display ADISPLAY_ID_NONE.
+01-01 20:33:07.866   508   544 I InputManager-JNI: Viewport [0] to add: local:8141241408256768, isActive: true
+01-01 20:33:07.866   508   598 I InputReader: Reconfiguring input devices, changes=DISPLAY_INFO |
+01-01 20:33:07.866   508   598 I InputReader: Touch device 'virtio_input_multi_touch_10' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+01-01 20:33:07.866   508   598 I InputReader: Touch device 'virtio_input_multi_touch_7' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+01-01 20:33:07.866   508   598 I InputReader: Touch device 'virtio_input_multi_touch_4' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+01-01 20:33:07.866   508   598 I InputReader: Touch device 'virtio_input_multi_touch_5' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+01-01 20:33:07.866   508   598 I InputReader: Touch device 'virtio_input_multi_touch_2' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+01-01 20:33:07.866   508   598 I InputReader: Device reconfigured: id=7, name='virtio_input_multi_touch_1', size 1080x2340, orientation 1, mode 1, display id 0
+01-01 20:33:07.867   508   598 I InputReader: Touch device 'virtio_input_multi_touch_6' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+01-01 20:33:07.867   508   598 I InputReader: Touch device 'virtio_input_multi_touch_8' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+01-01 20:33:07.867   508   598 I InputReader: Touch device 'virtio_input_multi_touch_9' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+01-01 20:33:07.867   508   598 I InputReader: Touch device 'virtio_input_multi_touch_3' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+01-01 20:33:07.867   508   598 I InputReader: Touch device 'virtio_input_multi_touch_11' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+01-01 20:33:07.877   298  2553 D goldfish-address-space: claimShared: Ask to claim region [0x3f5f64000 0x3f6908000]
+01-01 20:33:07.952   508  2554 D HostConnection: HostConnection::get() New Host Connection established 0x761aaf4d3dd0, tid 2554
+01-01 20:33:07.987   298  2553 D goldfish-address-space: claimShared: Ask to claim region [0x3f5d78000 0x3f5e04000]
+01-01 20:33:08.022   298  2553 D goldfish-address-space: claimShared: Ask to claim region [0x3f6908000 0x3f690f000]
+01-01 20:33:08.030   508  2554 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0
+01-01 20:33:08.035   714   730 I ndroid.systemu: NativeAlloc concurrent copying GC freed 15060(727KB) AllocSpace objects, 0(0B) LOS objects, 49% free, 7535KB/14MB, paused 15us total 212.002ms
+01-01 20:33:08.040   162   162 I hwservicemanager: getTransport: Cannot find entry android.hardware.configstore@1.0::ISurfaceFlingerConfigs/default in either framework or device manifest.
+01-01 20:33:08.041   508  2554 D EGL_emulation: eglCreateContext: 0x761a9f4edf70: maj 3 min 0 rcv 3
+01-01 20:33:08.042   508  2554 D EGL_emulation: eglMakeCurrent: 0x761a9f4edf70: ver 3 0 (tinfo 0x761a3f60ea90) (first time)
+01-01 20:33:08.048   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(12)
+01-01 20:33:08.100  2459  2471 I prodrums.mobil: Background concurrent copying GC freed 1154(89KB) AllocSpace objects, 31(9852KB) LOS objects, 49% free, 12MB/24MB, paused 16us total 355.067ms
+01-01 20:33:08.155   298  2553 D goldfish-address-space: claimShared: Ask to claim region [0x3f690f000 0x3f6916000]
+01-01 20:33:08.349   298  2553 D goldfish-address-space: claimShared: Ask to claim region [0x3f6916000 0x3f691d000]
+01-01 20:33:08.432   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(20)
+01-01 20:33:08.432  2459  2489 I OpenGLRenderer: Davey! duration=902ms; Flags=1, IntendedVsync=84838318342, Vsync=84838318342, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=84854550180, AnimationStart=84854551762, PerformTraversalsStart=84854552063, DrawStart=85409306433, SyncQueued=85411449703, SyncStart=85453281899, IssueDrawCommandsStart=85560751093, SwapBuffers=85705233569, FrameCompleted=85782908315, DequeueBufferDuration=27767360, QueueBufferDuration=4972962, GpuCompleted=83301638361,
+01-01 20:33:08.433  2459  2459 I Choreographer: Skipped 52 frames!  The application may be doing too much work on its main thread.
+01-01 20:33:08.439   508   545 I Choreographer: Skipped 33 frames!  The application may be doing too much work on its main thread.
+01-01 20:33:08.439   298  2553 D goldfish-address-space: claimShared: Ask to claim region [0x3f691d000 0x3f72c1000]
+01-01 20:33:08.487  2459  2489 I OpenGLRenderer: Davey! duration=932ms; Flags=0, IntendedVsync=84904948366, Vsync=85771614998, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=85783596039, AnimationStart=85783596349, PerformTraversalsStart=85783634726, DrawStart=85783736287, SyncQueued=85785393594, SyncStart=85785664517, IssueDrawCommandsStart=85785714011, SwapBuffers=85835599053, FrameCompleted=85837478451, DequeueBufferDuration=197835, QueueBufferDuration=304843, GpuCompleted=83388657025,
+01-01 20:33:08.491   508   544 D EventSequenceValidator: dec AccIntentStartedEvents to 0
+01-01 20:33:08.495   508   549 D ArtManagerInternalImpl: /data/misc/iorapd/com.prodrums.mobile/43/com.prodrums.mobile.MainActivity/compiled_traces/compiled_trace.pb doesn't exist
+01-01 20:33:08.496   508   549 I ActivityTaskManager: Displayed com.prodrums.mobile/.MainActivity: +1s463ms
+01-01 20:33:08.506  2459  2471 I prodrums.mobil: Background young concurrent copying GC freed 513(55KB) AllocSpace objects, 79(19MB) LOS objects, 20% free, 19MB/24MB, paused 12us total 117.698ms
+01-01 20:33:08.512   298  2553 D goldfish-address-space: claimShared: Ask to claim region [0x3f72c1000 0x3f72c8000]
+01-01 20:33:08.526   298  2553 D goldfish-address-space: claimShared: Ask to claim region [0x3f4000000 0x3f49a4000]
+01-01 20:33:08.557   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(33)
+01-01 20:33:08.685  2459  2471 I prodrums.mobil: Background concurrent copying GC freed 1726(104KB) AllocSpace objects, 79(30MB) LOS objects, 49% free, 7938KB/15MB, paused 12.451ms total 109.158ms
+01-01 20:33:08.784   298  2553 D goldfish-address-space: claimShared: Ask to claim region [0x3f72c8000 0x3f7c6c000]
+01-01 20:33:08.845   508   545 I Choreographer: Skipped 57 frames!  The application may be doing too much work on its main thread.
+01-01 20:33:08.878   298  2553 D goldfish-address-space: claimShared: Ask to claim region [0x3f7c6c000 0x3f7cf8000]
+01-01 20:33:08.879   714  1161 I OpenGLRenderer: Davey! duration=1049ms; Flags=1, IntendedVsync=85171650330, Vsync=85254983660, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=85262904029, AnimationStart=85262904409, PerformTraversalsStart=85262904590, DrawStart=85371799726, SyncQueued=86147295111, SyncStart=86155308618, IssueDrawCommandsStart=86155409879, SwapBuffers=86226434537, FrameCompleted=86229473430, DequeueBufferDuration=991085, QueueBufferDuration=957425, GpuCompleted=0,
+01-01 20:33:08.883   298  2553 D goldfish-address-space: claimShared: Ask to claim region [0x3f7cf8000 0x3f7e44000]
+01-01 20:33:08.888   298  2553 D goldfish-address-space: claimShared: Ask to claim region [0x3f7e44000 0x3f7f90000]
+01-01 20:33:08.900  2459  2471 I prodrums.mobil: Background concurrent copying GC freed 526(85KB) AllocSpace objects, 43(26MB) LOS objects, 49% free, 16MB/32MB, paused 3.310ms total 137.534ms
+01-01 20:33:08.905   714  1161 I OpenGLRenderer: Davey! duration=1083ms; Flags=1, IntendedVsync=85171650330, Vsync=85254983660, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=85262904029, AnimationStart=85262904409, PerformTraversalsStart=85262904590, DrawStart=86235837683, SyncQueued=86235951292, SyncStart=86236541741, IssueDrawCommandsStart=86236593087, SwapBuffers=86237842216, FrameCompleted=86256026643, DequeueBufferDuration=10969979, QueueBufferDuration=62543, GpuCompleted=0,
+01-01 20:33:08.908   714   714 D StatusBar: disable<e i a s b h r c s > disable2<q i n >
+01-01 20:33:08.924   714   714 I Choreographer: Skipped 60 frames!  The application may be doing too much work on its main thread.
+01-01 20:33:08.939   298  2553 D goldfish-address-space: claimShared: Ask to claim region [0x3f7c6c000 0x3f7cf8000]
+01-01 20:33:08.965   298   298 D goldfish-address-space: claimShared: Ask to claim region [0x3f49a4000 0x3f5348000]
+01-01 20:33:08.994   298  2553 D goldfish-address-space: claimShared: Ask to claim region [0x3f691d000 0x3f69a9000]
+01-01 20:33:08.996   714  1161 I OpenGLRenderer: Davey! duration=1074ms; Flags=1, IntendedVsync=85271659840, Vsync=86271659800, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=86274642142, AnimationStart=86274642703, PerformTraversalsStart=86274884893, DrawStart=86341381651, SyncQueued=86341515039, SyncStart=86342003086, IssueDrawCommandsStart=86342027352, SwapBuffers=86342659162, FrameCompleted=86346158341, DequeueBufferDuration=815454, QueueBufferDuration=234078, GpuCompleted=0,
+01-01 20:33:09.006   298  2553 D goldfish-address-space: claimShared: Ask to claim region [0x3f7e44000 0x3f7ef4000]
+01-01 20:33:09.018   298  2553 D goldfish-address-space: claimShared: Ask to claim region [0x3f7ef4000 0x3f7fa4000]
+01-01 20:33:09.029   508   518 I system_server: NativeAlloc concurrent copying GC freed 105206(5583KB) AllocSpace objects, 19(1200KB) LOS objects, 49% free, 9386KB/18MB, paused 25us total 137.406ms
+01-01 20:33:09.174   714  1161 I OpenGLRenderer: Davey! duration=1252ms; Flags=1, IntendedVsync=85271659840, Vsync=86271659800, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=86274642142, AnimationStart=86274642703, PerformTraversalsStart=86274884893, DrawStart=86359705105, SyncQueued=86359801328, SyncStart=86360258048, IssueDrawCommandsStart=86360309945, SwapBuffers=86367185779, FrameCompleted=86524608587, DequeueBufferDuration=129786442, QueueBufferDuration=115642, GpuCompleted=0,
+01-01 20:33:09.184   714   714 D StatusBar: disable<e i a s b h r c s > disable2<q i n >
+01-01 20:33:09.233   298  2553 D goldfish-address-space: claimShared: Ask to claim region [0x3f7cf8000 0x3f7da8000]
+01-01 20:33:09.255   298  2553 D goldfish-address-space: claimShared: Ask to claim region [0x3f5d78000 0x3f5e04000]
+01-01 20:33:09.351   508  2554 D HostConnection: HostConnection::get() New Host Connection established 0x761aaf4d3dd0, tid 2554
+01-01 20:33:09.353   508  2554 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0
+01-01 20:33:09.355   508  2554 D EGL_emulation: eglCreateContext: 0x761a9f5625e0: maj 3 min 0 rcv 3
+01-01 20:33:09.356   508  2554 D EGL_emulation: eglMakeCurrent: 0x761a9f5625e0: ver 3 0 (tinfo 0x761a3f60ea90) (first time)
+01-01 20:33:10.424   508   536 I system_server: oneway function results will be dropped but finished with status OK and parcel size 4
+01-01 20:33:11.271   400   400 I perfetto: probes_producer.cc:329  Producer stop (id=5)
+01-01 20:33:11.272   410   410 I perfetto: ng_service_impl.cc:1948 Tracing session 5 ended, total sessions:0
+01-01 20:33:11.273   400   400 I perfetto: ftrace_procfs.cc:183    disabled ftrace
+01-01 20:33:11.350  2522  2538 W System  : A resource failed to call dispose.
+01-01 20:33:11.403  1414  1908 I Dialer  : OmtpVvmCarrierCfgHlpr - OmtpEvent:CONFIG_STATUS_SMS_TIME_OUT
+01-01 20:33:11.403  1414  1414 I Dialer  : RetryPolicy - discarding deferred status: configuration_state=4
+01-01 20:33:11.404  1414  1414 I Dialer  : VvmTaskExecutor - no more tasks, stopping service if no task are added in 5000 millis
+01-01 20:33:11.405  1414  1414 I Dialer  : VvmTaskReceiver - task received
+01-01 20:33:11.405  1414  1414 I Dialer  : VvmTaskReceiver - TaskExecutor already running
+01-01 20:33:11.405  1414  1414 I Dialer  : Task.createTask - create task:com.android.voicemail.impl.ActivationTask
+01-01 20:33:11.405  1414  1414 I Dialer  : RetryPolicy - retry #1 for com.android.voicemail.impl.ActivationTask@eaaa71a queued, executing in 5000
+01-01 20:33:11.405  1414  1414 I Dialer  : VvmTaskExecutor - com.android.voicemail.impl.ActivationTask@eaaa71a added
+01-01 20:33:11.405  1414  1414 I Dialer  : VvmTaskExecutor - minimal wait time:5000
+01-01 20:33:11.405  1414  1414 I Dialer  : VvmTaskExecutor - sleep for 5000 millis
+01-01 20:33:13.636  2459  2557 V UiAutomation: Init UiAutomation@245f7df[id=1, flags=0]
+01-01 20:33:13.683   298  2553 D goldfish-address-space: claimShared: Ask to claim region [0x3f5eb4000 0x3f6858000]
+01-01 20:33:13.726   162   162 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device manifest.
+01-01 20:33:13.727  2558  2558 I Gralloc4: mapper 4.x is not supported
+01-01 20:33:13.730  2558  2558 D HostConnection: createUnique: call
+01-01 20:33:13.731  2558  2558 D HostConnection: HostConnection::get() New Host Connection established 0x7a788d33c050, tid 2558
+01-01 20:33:13.731  2558  2558 D goldfish-address-space: allocate: Ask for block of size 0x100
+01-01 20:33:13.731  2558  2558 D goldfish-address-space: allocate: ioctl allocate returned offset 0x3f3ffe000 size 0x2000
+01-01 20:33:13.744  2558  2558 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0
+01-01 20:33:14.401  2565  2567 I cmd     : oneway function results will be dropped but finished with status OK and parcel size 4
+01-01 20:33:14.400  1445  1445 W com.android.providers.media.module: type=1400 audit(0.0:48): avc: denied { search } for comm=4173796E635461736B202331 name="tmp" dev="dm-5" ino=65538 scontext=u:r:mediaprovider_app:s0:c125,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.android.providers.media.module
+01-01 20:33:14.402  1445  1961 I MediaProvider: Begin Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///data/local/tmp/kit-h0.png flg=0x1400010 cmp=com.android.providers.media.module/com.android.providers.media.MediaService }
+01-01 20:33:14.400  1445  1445 W com.android.providers.media.module: type=1400 audit(0.0:49): avc: denied { getattr } for comm=4173796E635461736B202331 path="/data/local/tmp" dev="dm-5" ino=65538 scontext=u:r:mediaprovider_app:s0:c125,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.android.providers.media.module
+01-01 20:33:14.421  1445  1961 W ModernMediaScanner: Failed to visit /data/local/tmp/kit-h0.png: java.nio.file.AccessDeniedException: /data/local/tmp/kit-h0.png
+01-01 20:33:14.422  1445  1961 I MediaProvider: Scanned internal due to REASON_DEMAND, found 0 items in 19ms, 0 inserts 0 updates 0 deletes
+01-01 20:33:14.423  1445  1961 I MediaProvider: End Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///data/local/tmp/kit-h0.png flg=0x1400010 cmp=com.android.providers.media.module/com.android.providers.media.MediaService }
+01-01 20:33:14.400  1445  1445 W com.android.providers.media.module: type=1400 audit(0.0:50): avc: denied { search } for comm=4173796E635461736B202331 name="tmp" dev="dm-5" ino=65538 scontext=u:r:mediaprovider_app:s0:c125,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.android.providers.media.module
+01-01 20:33:16.067   298  2553 D goldfish-address-space: claimShared: Ask to claim region [0x3f5eb4000 0x3f6858000]
+01-01 20:33:16.077   162   162 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device manifest.
+01-01 20:33:16.078  2568  2568 I Gralloc4: mapper 4.x is not supported
+01-01 20:33:16.083  2568  2568 D HostConnection: createUnique: call
+01-01 20:33:16.084  2568  2568 D HostConnection: HostConnection::get() New Host Connection established 0x7bded54a92d0, tid 2568
+01-01 20:33:16.084  2568  2568 D goldfish-address-space: allocate: Ask for block of size 0x100
+01-01 20:33:16.084  2568  2568 D goldfish-address-space: allocate: ioctl allocate returned offset 0x3f3ffe000 size 0x2000
+01-01 20:33:16.093  2568  2568 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0
+01-01 20:33:16.443  1414  1908 I Dialer  : VvmTaskExecutor - executing task com.android.voicemail.impl.ActivationTask@eaaa71a
+01-01 20:33:16.444  1414  1908 I Dialer  : PreOMigrationHandler - ComponentInfo{com.android.phone/com.android.services.telephony.TelephonyConnectionService}, ***, UserHandle{0} already migrated
+01-01 20:33:16.458  1607  1651 I VoicemailNotifier: receivers for android.intent.action.PROVIDER_CHANGED :[]
+01-01 20:33:16.459  1414  1908 I Dialer  : VvmActivationTask - VVM content provider configured - vvm_type_cvvm
+01-01 20:33:16.459  1414  1908 I Dialer  : OmtpVvmCarrierCfgHlpr - OmtpEvent:CONFIG_ACTIVATING
+01-01 20:33:16.461  1607  1651 I VoicemailNotifier: receivers for android.intent.action.PROVIDER_CHANGED :[]
+01-01 20:33:16.466  1034  1313 D SmsNumberUtils: enter filterDestAddr. destAddr="[BajqU4K5_YhSYbs-7QUn0dOwcmI]"
+01-01 20:33:16.468  1034  1313 D SmsNumberUtils: destAddr is not formatted.
+01-01 20:33:16.468  1034  1313 D SmsNumberUtils: leave filterDestAddr, new destAddr="[BajqU4K5_YhSYbs-7QUn0dOwcmI]"
+01-01 20:33:16.759  1445  1961 I MediaProvider: Begin Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///data/local/tmp/kit-h1.png flg=0x1400010 cmp=com.android.providers.media.module/com.android.providers.media.MediaService }
+01-01 20:33:16.756  1445  1445 W com.android.providers.media.module: type=1400 audit(0.0:54): avc: denied { search } for comm=4173796E635461736B202331 name="tmp" dev="dm-5" ino=65538 scontext=u:r:mediaprovider_app:s0:c125,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.android.providers.media.module
+01-01 20:33:16.779  1445  1961 W ModernMediaScanner: Failed to visit /data/local/tmp/kit-h1.png: java.nio.file.AccessDeniedException: /data/local/tmp/kit-h1.png
+01-01 20:33:16.780  1445  1961 I MediaProvider: Scanned internal due to REASON_DEMAND, found 0 items in 20ms, 0 inserts 0 updates 0 deletes
+01-01 20:33:16.781  1445  1961 I MediaProvider: End Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///data/local/tmp/kit-h1.png flg=0x1400010 cmp=com.android.providers.media.module/com.android.providers.media.MediaService }
+01-01 20:33:16.756  1445  1445 W com.android.providers.media.module: type=1400 audit(0.0:55): avc: denied { getattr } for comm=4173796E635461736B202331 path="/data/local/tmp" dev="dm-5" ino=65538 scontext=u:r:mediaprovider_app:s0:c125,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.android.providers.media.module
+01-01 20:33:18.415   298  2553 D goldfish-address-space: claimShared: Ask to claim region [0x3f5eb4000 0x3f6858000]
+01-01 20:33:18.423   162   162 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device manifest.
+01-01 20:33:18.423  2576  2576 I Gralloc4: mapper 4.x is not supported
+01-01 20:33:18.428  2576  2576 D HostConnection: createUnique: call
+01-01 20:33:18.429  2576  2576 D HostConnection: HostConnection::get() New Host Connection established 0x7f01d6d40a50, tid 2576
+01-01 20:33:18.429  2576  2576 D goldfish-address-space: allocate: Ask for block of size 0x100
+01-01 20:33:18.429  2576  2576 D goldfish-address-space: allocate: ioctl allocate returned offset 0x3f3ffe000 size 0x2000
+01-01 20:33:18.442  2576  2576 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0
+01-01 20:33:19.065  2581  2583 I cmd     : oneway function results will be dropped but finished with status OK and parcel size 4
+01-01 20:33:19.066  1445  1961 I MediaProvider: Begin Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///data/local/tmp/kit-h2.png flg=0x1400010 cmp=com.android.providers.media.module/com.android.providers.media.MediaService }
+01-01 20:33:19.060  1445  1445 W com.android.providers.media.module: type=1400 audit(0.0:60): avc: denied { search } for comm=4173796E635461736B202331 name="tmp" dev="dm-5" ino=65538 scontext=u:r:mediaprovider_app:s0:c125,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.android.providers.media.module
+01-01 20:33:19.089  1445  1961 W ModernMediaScanner: Failed to visit /data/local/tmp/kit-h2.png: java.nio.file.AccessDeniedException: /data/local/tmp/kit-h2.png
+01-01 20:33:19.090  1445  1961 I MediaProvider: Scanned internal due to REASON_DEMAND, found 0 items in 15ms, 0 inserts 0 updates 0 deletes
+01-01 20:33:19.091  1445  1961 I MediaProvider: End Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///data/local/tmp/kit-h2.png flg=0x1400010 cmp=com.android.providers.media.module/com.android.providers.media.MediaService }
+01-01 20:33:19.068  1445  1445 W com.android.providers.media.module: type=1400 audit(0.0:61): avc: denied { getattr } for comm=4173796E635461736B202331 path="/data/local/tmp" dev="dm-5" ino=65538 scontext=u:r:mediaprovider_app:s0:c125,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.android.providers.media.module
+01-01 20:33:19.072  1445  1445 W com.android.providers.media.module: type=1400 audit(0.0:62): avc: denied { search } for comm=4173796E635461736B202331 name="tmp" dev="dm-5" ino=65538 scontext=u:r:mediaprovider_app:s0:c125,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.android.providers.media.module
+01-01 20:33:20.724   298  2553 D goldfish-address-space: claimShared: Ask to claim region [0x3f5eb4000 0x3f6858000]
+01-01 20:33:20.731   162   162 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device manifest.
+01-01 20:33:20.731  2584  2584 I Gralloc4: mapper 4.x is not supported
+01-01 20:33:20.735  2584  2584 D HostConnection: createUnique: call
+01-01 20:33:20.736  2584  2584 D HostConnection: HostConnection::get() New Host Connection established 0x75c431008290, tid 2584
+01-01 20:33:20.737  2584  2584 D goldfish-address-space: allocate: Ask for block of size 0x100
+01-01 20:33:20.737  2584  2584 D goldfish-address-space: allocate: ioctl allocate returned offset 0x3f3ffe000 size 0x2000
+01-01 20:33:20.748  2584  2584 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0
+01-01 20:33:21.368  2589  2591 I cmd     : oneway function results will be dropped but finished with status OK and parcel size 4
+01-01 20:33:21.369  1445  1961 I MediaProvider: Begin Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///data/local/tmp/kit-h3.png flg=0x1400010 cmp=com.android.providers.media.module/com.android.providers.media.MediaService }
+01-01 20:33:21.364  1445  1445 W com.android.providers.media.module: type=1400 audit(0.0:66): avc: denied { search } for comm=4173796E635461736B202331 name="tmp" dev="dm-5" ino=65538 scontext=u:r:mediaprovider_app:s0:c125,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.android.providers.media.module
+01-01 20:33:21.391  1445  1961 W ModernMediaScanner: Failed to visit /data/local/tmp/kit-h3.png: java.nio.file.AccessDeniedException: /data/local/tmp/kit-h3.png
+01-01 20:33:21.397  1445  1961 I MediaProvider: Scanned internal due to REASON_DEMAND, found 0 items in 27ms, 0 inserts 0 updates 0 deletes
+01-01 20:33:21.401  1445  1961 I MediaProvider: End Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///data/local/tmp/kit-h3.png flg=0x1400010 cmp=com.android.providers.media.module/com.android.providers.media.MediaService }
+01-01 20:33:21.364  1445  1445 W com.android.providers.media.module: type=1400 audit(0.0:68): avc: denied { search } for comm=4173796E635461736B202331 name="tmp" dev="dm-5" ino=65538 scontext=u:r:mediaprovider_app:s0:c125,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.android.providers.media.module
+01-01 20:33:23.021   298  2553 D goldfish-address-space: claimShared: Ask to claim region [0x3f5eb4000 0x3f6858000]
+01-01 20:33:23.029   162   162 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device manifest.
+01-01 20:33:23.030  2592  2592 I Gralloc4: mapper 4.x is not supported
+01-01 20:33:23.035  2592  2592 D HostConnection: createUnique: call
+01-01 20:33:23.036  2592  2592 D HostConnection: HostConnection::get() New Host Connection established 0x71ccbc48a0d0, tid 2592
+01-01 20:33:23.037  2592  2592 D goldfish-address-space: allocate: Ask for block of size 0x100
+01-01 20:33:23.037  2592  2592 D goldfish-address-space: allocate: ioctl allocate returned offset 0x3f3ffe000 size 0x2000
+01-01 20:33:23.051  2592  2592 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0
+01-01 20:33:23.698  2597  2599 I cmd     : oneway function results will be dropped but finished with status OK and parcel size 4
+01-01 20:33:23.699  1445  1961 I MediaProvider: Begin Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///data/local/tmp/kit-h4.png flg=0x1400010 cmp=com.android.providers.media.module/com.android.providers.media.MediaService }
+01-01 20:33:23.696  1445  1445 W com.android.providers.media.module: type=1400 audit(0.0:72): avc: denied { search } for comm=4173796E635461736B202331 name="tmp" dev="dm-5" ino=65538 scontext=u:r:mediaprovider_app:s0:c125,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.android.providers.media.module
+01-01 20:33:23.710  1445  1961 W ModernMediaScanner: Failed to visit /data/local/tmp/kit-h4.png: java.nio.file.AccessDeniedException: /data/local/tmp/kit-h4.png
+01-01 20:33:23.711  1445  1961 I MediaProvider: Scanned internal due to REASON_DEMAND, found 0 items in 11ms, 0 inserts 0 updates 0 deletes
+01-01 20:33:23.712  1445  1961 I MediaProvider: End Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///data/local/tmp/kit-h4.png flg=0x1400010 cmp=com.android.providers.media.module/com.android.providers.media.MediaService }
+01-01 20:33:23.696  1445  1445 W com.android.providers.media.module: type=1400 audit(0.0:73): avc: denied { getattr } for comm=4173796E635461736B202331 path="/data/local/tmp" dev="dm-5" ino=65538 scontext=u:r:mediaprovider_app:s0:c125,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.android.providers.media.module
+01-01 20:33:23.987   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:33:25.341   298  2553 D goldfish-address-space: claimShared: Ask to claim region [0x3f5eb4000 0x3f6858000]
+01-01 20:33:25.345   162   162 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device manifest.
+01-01 20:33:25.346  2600  2600 I Gralloc4: mapper 4.x is not supported
+01-01 20:33:25.349  2600  2600 D HostConnection: createUnique: call
+01-01 20:33:25.350  2600  2600 D HostConnection: HostConnection::get() New Host Connection established 0x77c01f8cd290, tid 2600
+01-01 20:33:25.350  2600  2600 D goldfish-address-space: allocate: Ask for block of size 0x100
+01-01 20:33:25.350  2600  2600 D goldfish-address-space: allocate: ioctl allocate returned offset 0x3f3ffe000 size 0x2000
+01-01 20:33:25.366  2600  2600 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0
+01-01 20:33:26.014  2605  2607 I cmd     : oneway function results will be dropped but finished with status OK and parcel size 4
+01-01 20:33:26.015  1445  1961 I MediaProvider: Begin Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///data/local/tmp/kit-h5.png flg=0x1400010 cmp=com.android.providers.media.module/com.android.providers.media.MediaService }
+01-01 20:33:26.032  1445  1961 W ModernMediaScanner: Failed to visit /data/local/tmp/kit-h5.png: java.nio.file.AccessDeniedException: /data/local/tmp/kit-h5.png
+01-01 20:33:26.033  1445  1961 I MediaProvider: Scanned internal due to REASON_DEMAND, found 0 items in 10ms, 0 inserts 0 updates 0 deletes
+01-01 20:33:26.034  1445  1961 I MediaProvider: End Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///data/local/tmp/kit-h5.png flg=0x1400010 cmp=com.android.providers.media.module/com.android.providers.media.MediaService }
+01-01 20:33:26.012  1445  1445 W com.android.providers.media.module: type=1400 audit(0.0:78): avc: denied { search } for comm=4173796E635461736B202331 name="tmp" dev="dm-5" ino=65538 scontext=u:r:mediaprovider_app:s0:c125,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.android.providers.media.module
+01-01 20:33:26.020  1445  1445 W com.android.providers.media.module: type=1400 audit(0.0:79): avc: denied { getattr } for comm=4173796E635461736B202331 path="/data/local/tmp" dev="dm-5" ino=65538 scontext=u:r:mediaprovider_app:s0:c125,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.android.providers.media.module
+01-01 20:33:27.670   298  2553 D goldfish-address-space: claimShared: Ask to claim region [0x3f5eb4000 0x3f6858000]
+01-01 20:33:27.679   162   162 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device manifest.
+01-01 20:33:27.679  2608  2608 I Gralloc4: mapper 4.x is not supported
+01-01 20:33:27.683  2608  2608 D HostConnection: createUnique: call
+01-01 20:33:27.683  2608  2608 D HostConnection: HostConnection::get() New Host Connection established 0x7ddd1fafe0d0, tid 2608
+01-01 20:33:27.684  2608  2608 D goldfish-address-space: allocate: Ask for block of size 0x100
+01-01 20:33:27.684  2608  2608 D goldfish-address-space: allocate: ioctl allocate returned offset 0x3f3ffe000 size 0x2000
+01-01 20:33:27.696  2608  2608 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0
+01-01 20:33:28.353  2613  2615 I cmd     : oneway function results will be dropped but finished with status OK and parcel size 4
+01-01 20:33:28.354  1445  1961 I MediaProvider: Begin Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///data/local/tmp/kit-h6.png flg=0x1400010 cmp=com.android.providers.media.module/com.android.providers.media.MediaService }
+01-01 20:33:28.348  1445  1445 W com.android.providers.media.module: type=1400 audit(0.0:84): avc: denied { search } for comm=4173796E635461736B202331 name="tmp" dev="dm-5" ino=65538 scontext=u:r:mediaprovider_app:s0:c125,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.android.providers.media.module
+01-01 20:33:28.373  1445  1961 W ModernMediaScanner: Failed to visit /data/local/tmp/kit-h6.png: java.nio.file.AccessDeniedException: /data/local/tmp/kit-h6.png
+01-01 20:33:28.374  1445  1961 I MediaProvider: Scanned internal due to REASON_DEMAND, found 0 items in 14ms, 0 inserts 0 updates 0 deletes
+01-01 20:33:28.375  1445  1961 I MediaProvider: End Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///data/local/tmp/kit-h6.png flg=0x1400010 cmp=com.android.providers.media.module/com.android.providers.media.MediaService }
+01-01 20:33:28.356  1445  1445 W com.android.providers.media.module: type=1400 audit(0.0:85): avc: denied { getattr } for comm=4173796E635461736B202331 path="/data/local/tmp" dev="dm-5" ino=65538 scontext=u:r:mediaprovider_app:s0:c125,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.android.providers.media.module
+01-01 20:33:30.008   298  2553 D goldfish-address-space: claimShared: Ask to claim region [0x3f5eb4000 0x3f6858000]
+01-01 20:33:30.015   162   162 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device manifest.
+01-01 20:33:30.015  2616  2616 I Gralloc4: mapper 4.x is not supported
+01-01 20:33:30.021  2616  2616 D HostConnection: createUnique: call
+01-01 20:33:30.021  2616  2616 D HostConnection: HostConnection::get() New Host Connection established 0x7444f9b39610, tid 2616
+01-01 20:33:30.022  2616  2616 D goldfish-address-space: allocate: Ask for block of size 0x100
+01-01 20:33:30.022  2616  2616 D goldfish-address-space: allocate: ioctl allocate returned offset 0x3f3ffe000 size 0x2000
+01-01 20:33:30.031  2616  2616 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0
+01-01 20:33:30.683  2621  2623 I cmd     : oneway function results will be dropped but finished with status OK and parcel size 4
+01-01 20:33:30.684  1445  1961 I MediaProvider: Begin Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///data/local/tmp/kit-h7.png flg=0x1400010 cmp=com.android.providers.media.module/com.android.providers.media.MediaService }
+01-01 20:33:30.680  1445  1445 W com.android.providers.media.module: type=1400 audit(0.0:90): avc: denied { search } for comm=4173796E635461736B202331 name="tmp" dev="dm-5" ino=65538 scontext=u:r:mediaprovider_app:s0:c125,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.android.providers.media.module
+01-01 20:33:30.702  1445  1961 W ModernMediaScanner: Failed to visit /data/local/tmp/kit-h7.png: java.nio.file.AccessDeniedException: /data/local/tmp/kit-h7.png
+01-01 20:33:30.706  1445  1961 I MediaProvider: Scanned internal due to REASON_DEMAND, found 0 items in 15ms, 0 inserts 0 updates 0 deletes
+01-01 20:33:30.706  1445  1961 I MediaProvider: End Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///data/local/tmp/kit-h7.png flg=0x1400010 cmp=com.android.providers.media.module/com.android.providers.media.MediaService }
+01-01 20:33:30.680  1445  1445 W com.android.providers.media.module: type=1400 audit(0.0:92): avc: denied { search } for comm=4173796E635461736B202331 name="tmp" dev="dm-5" ino=65538 scontext=u:r:mediaprovider_app:s0:c125,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.android.providers.media.module
+01-01 20:33:30.688  1445  1445 I chatty  : uid=10125(com.android.providers.media.module) identical 1 line
+01-01 20:33:30.688  1445  1445 W com.android.providers.media.module: type=1400 audit(0.0:94): avc: denied { search } for comm=4173796E635461736B202331 name="tmp" dev="dm-5" ino=65538 scontext=u:r:mediaprovider_app:s0:c125,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.android.providers.media.module
+01-01 20:33:32.341   298  2553 D goldfish-address-space: claimShared: Ask to claim region [0x3f5eb4000 0x3f6858000]
+01-01 20:33:32.349   162   162 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device manifest.
+01-01 20:33:32.349  2624  2624 I Gralloc4: mapper 4.x is not supported
+01-01 20:33:32.356  2624  2624 D HostConnection: createUnique: call
+01-01 20:33:32.356  2624  2624 D HostConnection: HostConnection::get() New Host Connection established 0x7cbd5b19f950, tid 2624
+01-01 20:33:32.357  2624  2624 D goldfish-address-space: allocate: Ask for block of size 0x100
+01-01 20:33:32.357  2624  2624 D goldfish-address-space: allocate: ioctl allocate returned offset 0x3f3ffe000 size 0x2000
+01-01 20:33:32.367  2624  2624 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0
+01-01 20:33:33.019  2629  2631 I cmd     : oneway function results will be dropped but finished with status OK and parcel size 4
+01-01 20:33:33.019  1445  1961 I MediaProvider: Begin Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///data/local/tmp/kit-h8.png flg=0x1400010 cmp=com.android.providers.media.module/com.android.providers.media.MediaService }
+01-01 20:33:33.016  1445  1445 W com.android.providers.media.module: type=1400 audit(0.0:96): avc: denied { search } for comm=4173796E635461736B202331 name="tmp" dev="dm-5" ino=65538 scontext=u:r:mediaprovider_app:s0:c125,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.android.providers.media.module
+01-01 20:33:33.040  1445  1961 W ModernMediaScanner: Failed to visit /data/local/tmp/kit-h8.png: java.nio.file.AccessDeniedException: /data/local/tmp/kit-h8.png
+01-01 20:33:33.041  1445  1961 I MediaProvider: Scanned internal due to REASON_DEMAND, found 0 items in 21ms, 0 inserts 0 updates 0 deletes
+01-01 20:33:33.042  1445  1961 I MediaProvider: End Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///data/local/tmp/kit-h8.png flg=0x1400010 cmp=com.android.providers.media.module/com.android.providers.media.MediaService }
+01-01 20:33:33.016  1445  1445 W com.android.providers.media.module: type=1400 audit(0.0:98): avc: denied { search } for comm=4173796E635461736B202331 name="tmp" dev="dm-5" ino=65538 scontext=u:r:mediaprovider_app:s0:c125,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.android.providers.media.module
+01-01 20:33:34.685   298  2553 D goldfish-address-space: claimShared: Ask to claim region [0x3f5eb4000 0x3f6858000]
+01-01 20:33:34.689   162   162 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device manifest.
+01-01 20:33:34.690  2632  2632 I Gralloc4: mapper 4.x is not supported
+01-01 20:33:34.695  2632  2632 D HostConnection: createUnique: call
+01-01 20:33:34.695  2632  2632 D HostConnection: HostConnection::get() New Host Connection established 0x7f74ac5a2310, tid 2632
+01-01 20:33:34.695  2632  2632 D goldfish-address-space: allocate: Ask for block of size 0x100
+01-01 20:33:34.696  2632  2632 D goldfish-address-space: allocate: ioctl allocate returned offset 0x3f3ffe000 size 0x2000
+01-01 20:33:34.707  2632  2632 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0
+01-01 20:33:35.332  2637  2639 I cmd     : oneway function results will be dropped but finished with status OK and parcel size 4
+01-01 20:33:35.332  1445  1961 I MediaProvider: Begin Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///data/local/tmp/kit-h9.png flg=0x1400010 cmp=com.android.providers.media.module/com.android.providers.media.MediaService }
+01-01 20:33:35.328  1445  1445 W com.android.providers.media.module: type=1400 audit(0.0:102): avc: denied { search } for comm=4173796E635461736B202331 name="tmp" dev="dm-5" ino=65538 scontext=u:r:mediaprovider_app:s0:c125,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.android.providers.media.module
+01-01 20:33:35.401  1445  1961 W ModernMediaScanner: Failed to visit /data/local/tmp/kit-h9.png: java.nio.file.AccessDeniedException: /data/local/tmp/kit-h9.png
+01-01 20:33:35.402  1445  1961 I MediaProvider: Scanned internal due to REASON_DEMAND, found 0 items in 69ms, 0 inserts 0 updates 0 deletes
+01-01 20:33:35.402   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(4)
+01-01 20:33:35.404  1445  1961 I MediaProvider: End Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///data/local/tmp/kit-h9.png flg=0x1400010 cmp=com.android.providers.media.module/com.android.providers.media.MediaService }
+01-01 20:33:36.976   298  2553 D goldfish-address-space: claimShared: Ask to claim region [0x3f5eb4000 0x3f6858000]
+01-01 20:33:36.984   162   162 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device manifest.
+01-01 20:33:36.985  2640  2640 I Gralloc4: mapper 4.x is not supported
+01-01 20:33:36.989  2640  2640 D HostConnection: createUnique: call
+01-01 20:33:36.989  2640  2640 D HostConnection: HostConnection::get() New Host Connection established 0x7ce7b8b672d0, tid 2640
+01-01 20:33:36.990  2640  2640 D goldfish-address-space: allocate: Ask for block of size 0x100
+01-01 20:33:36.990  2640  2640 D goldfish-address-space: allocate: ioctl allocate returned offset 0x3f3ffe000 size 0x2000
+01-01 20:33:37.002  2640  2640 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0
+01-01 20:33:37.627  2645  2647 I cmd     : oneway function results will be dropped but finished with status OK and parcel size 4
+01-01 20:33:37.628  1445  1961 I MediaProvider: Begin Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///data/local/tmp/kit-h10.png flg=0x1400010 cmp=com.android.providers.media.module/com.android.providers.media.MediaService }
+01-01 20:33:37.624  1445  1445 W com.android.providers.media.module: type=1400 audit(0.0:108): avc: denied { search } for comm=4173796E635461736B202331 name="tmp" dev="dm-5" ino=65538 scontext=u:r:mediaprovider_app:s0:c125,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.android.providers.media.module
+01-01 20:33:37.652  1445  1961 W ModernMediaScanner: Failed to visit /data/local/tmp/kit-h10.png: java.nio.file.AccessDeniedException: /data/local/tmp/kit-h10.png
+01-01 20:33:37.653  1445  1961 I MediaProvider: Scanned internal due to REASON_DEMAND, found 0 items in 24ms, 0 inserts 0 updates 0 deletes
+01-01 20:33:37.654  1445  1961 I MediaProvider: End Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///data/local/tmp/kit-h10.png flg=0x1400010 cmp=com.android.providers.media.module/com.android.providers.media.MediaService }
+01-01 20:33:37.624  1445  1445 W com.android.providers.media.module: type=1400 audit(0.0:110): avc: denied { search } for comm=4173796E635461736B202331 name="tmp" dev="dm-5" ino=65538 scontext=u:r:mediaprovider_app:s0:c125,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.android.providers.media.module
+01-01 20:33:39.283   298  2553 D goldfish-address-space: claimShared: Ask to claim region [0x3f5eb4000 0x3f6858000]
+01-01 20:33:39.291   162   162 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device manifest.
+01-01 20:33:39.293  2648  2648 I Gralloc4: mapper 4.x is not supported
+01-01 20:33:39.298  2648  2648 D HostConnection: createUnique: call
+01-01 20:33:39.298  2648  2648 D HostConnection: HostConnection::get() New Host Connection established 0x726cea09c290, tid 2648
+01-01 20:33:39.298  2648  2648 D goldfish-address-space: allocate: Ask for block of size 0x100
+01-01 20:33:39.299  2648  2648 D goldfish-address-space: allocate: ioctl allocate returned offset 0x3f3ffe000 size 0x2000
+01-01 20:33:39.312  2648  2648 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0
+01-01 20:33:39.947  2653  2655 I cmd     : oneway function results will be dropped but finished with status OK and parcel size 4
+01-01 20:33:39.944  1445  1445 W com.android.providers.media.module: type=1400 audit(0.0:114): avc: denied { search } for comm=4173796E635461736B202331 name="tmp" dev="dm-5" ino=65538 scontext=u:r:mediaprovider_app:s0:c125,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.android.providers.media.module
+01-01 20:33:39.948  1445  1961 I MediaProvider: Begin Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///data/local/tmp/kit-h11.png flg=0x1400010 cmp=com.android.providers.media.module/com.android.providers.media.MediaService }
+01-01 20:33:39.944  1445  1445 W com.android.providers.media.module: type=1400 audit(0.0:115): avc: denied { getattr } for comm=4173796E635461736B202331 path="/data/local/tmp" dev="dm-5" ino=65538 scontext=u:r:mediaprovider_app:s0:c125,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.android.providers.media.module
+01-01 20:33:39.977  1445  1961 W ModernMediaScanner: Failed to visit /data/local/tmp/kit-h11.png: java.nio.file.AccessDeniedException: /data/local/tmp/kit-h11.png
+01-01 20:33:39.978  1445  1961 I MediaProvider: Scanned internal due to REASON_DEMAND, found 0 items in 29ms, 0 inserts 0 updates 0 deletes
+01-01 20:33:39.979  1445  1961 I MediaProvider: End Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///data/local/tmp/kit-h11.png flg=0x1400010 cmp=com.android.providers.media.module/com.android.providers.media.MediaService }
+01-01 20:33:39.944  1445  1445 W com.android.providers.media.module: type=1400 audit(0.0:116): avc: denied { search } for comm=4173796E635461736B202331 name="tmp" dev="dm-5" ino=65538 scontext=u:r:mediaprovider_app:s0:c125,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.android.providers.media.module
+01-01 20:33:41.624   298  2553 D goldfish-address-space: claimShared: Ask to claim region [0x3f5eb4000 0x3f6858000]
+01-01 20:33:41.633   162   162 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device manifest.
+01-01 20:33:41.633  2656  2656 I Gralloc4: mapper 4.x is not supported
+01-01 20:33:41.638  2656  2656 D HostConnection: createUnique: call
+01-01 20:33:41.639  2656  2656 D HostConnection: HostConnection::get() New Host Connection established 0x708036ad0290, tid 2656
+01-01 20:33:41.639  2656  2656 D goldfish-address-space: allocate: Ask for block of size 0x100
+01-01 20:33:41.639  2656  2656 D goldfish-address-space: allocate: ioctl allocate returned offset 0x3f3ffe000 size 0x2000
+01-01 20:33:41.648  2656  2656 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0
+01-01 20:33:42.334  2661  2663 I cmd     : oneway function results will be dropped but finished with status OK and parcel size 4
+01-01 20:33:42.335  1445  1961 I MediaProvider: Begin Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///data/local/tmp/kit-h12.png flg=0x1400010 cmp=com.android.providers.media.module/com.android.providers.media.MediaService }
+01-01 20:33:42.332  1445  1445 W com.android.providers.media.module: type=1400 audit(0.0:120): avc: denied { search } for comm=4173796E635461736B202331 name="tmp" dev="dm-5" ino=65538 scontext=u:r:mediaprovider_app:s0:c125,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.android.providers.media.module
+01-01 20:33:42.355   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:33:42.357  1445  1961 W ModernMediaScanner: Failed to visit /data/local/tmp/kit-h12.png: java.nio.file.AccessDeniedException: /data/local/tmp/kit-h12.png
+01-01 20:33:42.332  1445  1445 W com.android.providers.media.module: type=1400 audit(0.0:121): avc: denied { getattr } for comm=4173796E635461736B202331 path="/data/local/tmp" dev="dm-5" ino=65538 scontext=u:r:mediaprovider_app:s0:c125,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.android.providers.media.module
+01-01 20:33:42.423  1445  1961 I MediaProvider: Scanned internal due to REASON_DEMAND, found 0 items in 87ms, 0 inserts 0 updates 0 deletes
+01-01 20:33:42.424  1445  1961 I MediaProvider: End Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///data/local/tmp/kit-h12.png flg=0x1400010 cmp=com.android.providers.media.module/com.android.providers.media.MediaService }
+01-01 20:33:42.620   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:33:42.891   508  2039 D WifiNl80211Manager: Scan result ready event
+01-01 20:33:42.891   508  2039 D WifiNative: Scan result ready event
+01-01 20:33:43.998   298  2553 D goldfish-address-space: claimShared: Ask to claim region [0x3f5eb4000 0x3f6858000]
+01-01 20:33:44.002   162   162 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device manifest.
+01-01 20:33:44.002  2664  2664 I Gralloc4: mapper 4.x is not supported
+01-01 20:33:44.009  2664  2664 D HostConnection: createUnique: call
+01-01 20:33:44.010  2664  2664 D HostConnection: HostConnection::get() New Host Connection established 0x7e67df053f90, tid 2664
+01-01 20:33:44.010  2664  2664 D goldfish-address-space: allocate: Ask for block of size 0x100
+01-01 20:33:44.010  2664  2664 D goldfish-address-space: allocate: ioctl allocate returned offset 0x3f3ffe000 size 0x2000
+01-01 20:33:44.024  2664  2664 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0
+01-01 20:33:44.646  2669  2671 I cmd     : oneway function results will be dropped but finished with status OK and parcel size 4
+01-01 20:33:44.647  1445  1961 I MediaProvider: Begin Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///data/local/tmp/kit-h13.png flg=0x1400010 cmp=com.android.providers.media.module/com.android.providers.media.MediaService }
+01-01 20:33:44.644  1445  1445 W com.android.providers.media.module: type=1400 audit(0.0:126): avc: denied { search } for comm=4173796E635461736B202331 name="tmp" dev="dm-5" ino=65538 scontext=u:r:mediaprovider_app:s0:c125,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.android.providers.media.module
+01-01 20:33:44.673  1445  1961 W ModernMediaScanner: Failed to visit /data/local/tmp/kit-h13.png: java.nio.file.AccessDeniedException: /data/local/tmp/kit-h13.png
+01-01 20:33:44.673  1445  1961 I MediaProvider: Scanned internal due to REASON_DEMAND, found 0 items in 26ms, 0 inserts 0 updates 0 deletes
+01-01 20:33:44.674  1445  1961 I MediaProvider: End Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///data/local/tmp/kit-h13.png flg=0x1400010 cmp=com.android.providers.media.module/com.android.providers.media.MediaService }
+01-01 20:33:44.644  1445  1445 W com.android.providers.media.module: type=1400 audit(0.0:128): avc: denied { search } for comm=4173796E635461736B202331 name="tmp" dev="dm-5" ino=65538 scontext=u:r:mediaprovider_app:s0:c125,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.android.providers.media.module
+01-01 20:33:46.307   298  2553 D goldfish-address-space: claimShared: Ask to claim region [0x3f5eb4000 0x3f6858000]
+01-01 20:33:46.313   162   162 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device manifest.
+01-01 20:33:46.314  2672  2672 I Gralloc4: mapper 4.x is not supported
+01-01 20:33:46.317  2672  2672 D HostConnection: createUnique: call
+01-01 20:33:46.319  2672  2672 D HostConnection: HostConnection::get() New Host Connection established 0x7732acb25190, tid 2672
+01-01 20:33:46.319  2672  2672 D goldfish-address-space: allocate: Ask for block of size 0x100
+01-01 20:33:46.319  2672  2672 D goldfish-address-space: allocate: ioctl allocate returned offset 0x3f3ffe000 size 0x2000
+01-01 20:33:46.332  2672  2672 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0
+01-01 20:33:46.961  2677  2679 I cmd     : oneway function results will be dropped but finished with status OK and parcel size 4
+01-01 20:33:46.961  1445  1961 I MediaProvider: Begin Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///data/local/tmp/kit-h14.png flg=0x1400010 cmp=com.android.providers.media.module/com.android.providers.media.MediaService }
+01-01 20:33:46.956  1445  1445 W com.android.providers.media.module: type=1400 audit(0.0:132): avc: denied { search } for comm=4173796E635461736B202331 name="tmp" dev="dm-5" ino=65538 scontext=u:r:mediaprovider_app:s0:c125,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.android.providers.media.module
+01-01 20:33:46.980  1445  1961 W ModernMediaScanner: Failed to visit /data/local/tmp/kit-h14.png: java.nio.file.AccessDeniedException: /data/local/tmp/kit-h14.png
+01-01 20:33:46.981  1445  1961 I MediaProvider: Scanned internal due to REASON_DEMAND, found 0 items in 19ms, 0 inserts 0 updates 0 deletes
+01-01 20:33:46.981  1445  1961 I MediaProvider: End Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///data/local/tmp/kit-h14.png flg=0x1400010 cmp=com.android.providers.media.module/com.android.providers.media.MediaService }
+01-01 20:33:46.956  1445  1445 W com.android.providers.media.module: type=1400 audit(0.0:134): avc: denied { search } for comm=4173796E635461736B202331 name="tmp" dev="dm-5" ino=65538 scontext=u:r:mediaprovider_app:s0:c125,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.android.providers.media.module
+01-01 20:33:46.960  1445  1445 I chatty  : uid=10125(com.android.providers.media.module) identical 1 line
+01-01 20:33:46.960  1445  1445 W com.android.providers.media.module: type=1400 audit(0.0:136): avc: denied { search } for comm=4173796E635461736B202331 name="tmp" dev="dm-5" ino=65538 scontext=u:r:mediaprovider_app:s0:c125,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.android.providers.media.module
+01-01 20:33:48.616   298  2553 D goldfish-address-space: claimShared: Ask to claim region [0x3f5eb4000 0x3f6858000]
+01-01 20:33:48.621   162   162 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device manifest.
+01-01 20:33:48.621  2680  2680 I Gralloc4: mapper 4.x is not supported
+01-01 20:33:48.624  2680  2680 D HostConnection: createUnique: call
+01-01 20:33:48.626  2680  2680 D HostConnection: HostConnection::get() New Host Connection established 0x72e95eb247d0, tid 2680
+01-01 20:33:48.626  2680  2680 D goldfish-address-space: allocate: Ask for block of size 0x100
+01-01 20:33:48.626  2680  2680 D goldfish-address-space: allocate: ioctl allocate returned offset 0x3f3ffe000 size 0x2000
+01-01 20:33:48.639  2680  2680 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0
+01-01 20:33:49.292  2685  2687 I cmd     : oneway function results will be dropped but finished with status OK and parcel size 4
+01-01 20:33:49.293  1445  1961 I MediaProvider: Begin Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///data/local/tmp/kit-h15.png flg=0x1400010 cmp=com.android.providers.media.module/com.android.providers.media.MediaService }
+01-01 20:33:49.306  1445  1961 W ModernMediaScanner: Failed to visit /data/local/tmp/kit-h15.png: java.nio.file.AccessDeniedException: /data/local/tmp/kit-h15.png
+01-01 20:33:49.307  1445  1961 I MediaProvider: Scanned internal due to REASON_DEMAND, found 0 items in 5ms, 0 inserts 0 updates 0 deletes
+01-01 20:33:49.308  1445  1961 I MediaProvider: End Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///data/local/tmp/kit-h15.png flg=0x1400010 cmp=com.android.providers.media.module/com.android.providers.media.MediaService }
+01-01 20:33:49.288  1445  1445 W com.android.providers.media.module: type=1400 audit(0.0:138): avc: denied { search } for comm=4173796E635461736B202331 name="tmp" dev="dm-5" ino=65538 scontext=u:r:mediaprovider_app:s0:c125,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.android.providers.media.module
+01-01 20:33:49.296  1445  1445 W com.android.providers.media.module: type=1400 audit(0.0:139): avc: denied { getattr } for comm=4173796E635461736B202331 path="/data/local/tmp" dev="dm-5" ino=65538 scontext=u:r:mediaprovider_app:s0:c125,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.android.providers.media.module
+01-01 20:33:50.929   298  2553 D goldfish-address-space: claimShared: Ask to claim region [0x3f5eb4000 0x3f6858000]
+01-01 20:33:50.937   162   162 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device manifest.
+01-01 20:33:50.938  2688  2688 I Gralloc4: mapper 4.x is not supported
+01-01 20:33:50.942  2688  2688 D HostConnection: createUnique: call
+01-01 20:33:50.942  2688  2688 D HostConnection: HostConnection::get() New Host Connection established 0x710545085e50, tid 2688
+01-01 20:33:50.942  2688  2688 D goldfish-address-space: allocate: Ask for block of size 0x100
+01-01 20:33:50.942  2688  2688 D goldfish-address-space: allocate: ioctl allocate returned offset 0x3f3ffe000 size 0x2000
+01-01 20:33:50.953  2688  2688 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0
+01-01 20:33:51.593  2693  2695 I cmd     : oneway function results will be dropped but finished with status OK and parcel size 4
+01-01 20:33:51.594  1445  1961 I MediaProvider: Begin Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///data/local/tmp/kit-h16.png flg=0x1400010 cmp=com.android.providers.media.module/com.android.providers.media.MediaService }
+01-01 20:33:51.592  1445  1445 W com.android.providers.media.module: type=1400 audit(0.0:144): avc: denied { search } for comm=4173796E635461736B202331 name="tmp" dev="dm-5" ino=65538 scontext=u:r:mediaprovider_app:s0:c125,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.android.providers.media.module
+01-01 20:33:51.619  1445  1961 W ModernMediaScanner: Failed to visit /data/local/tmp/kit-h16.png: java.nio.file.AccessDeniedException: /data/local/tmp/kit-h16.png
+01-01 20:33:51.619  1445  1961 I MediaProvider: Scanned internal due to REASON_DEMAND, found 0 items in 24ms, 0 inserts 0 updates 0 deletes
+01-01 20:33:51.620  1445  1961 I MediaProvider: End Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///data/local/tmp/kit-h16.png flg=0x1400010 cmp=com.android.providers.media.module/com.android.providers.media.MediaService }
+01-01 20:33:51.592  1445  1445 W com.android.providers.media.module: type=1400 audit(0.0:146): avc: denied { search } for comm=4173796E635461736B202331 name="tmp" dev="dm-5" ino=65538 scontext=u:r:mediaprovider_app:s0:c125,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.android.providers.media.module
+01-01 20:33:51.878  2459  2471 I prodrums.mobil: Background concurrent copying GC freed 2990(201KB) AllocSpace objects, 295(77MB) LOS objects, 23% free, 77MB/101MB, paused 13us total 158.637ms
+01-01 20:33:53.241   298  2553 D goldfish-address-space: claimShared: Ask to claim region [0x3f5eb4000 0x3f6858000]
+01-01 20:33:53.250   162   162 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device manifest.
+01-01 20:33:53.250  2696  2696 I Gralloc4: mapper 4.x is not supported
+01-01 20:33:53.255  2696  2696 D HostConnection: createUnique: call
+01-01 20:33:53.256  2696  2696 D HostConnection: HostConnection::get() New Host Connection established 0x74fd0e306710, tid 2696
+01-01 20:33:53.256  2696  2696 D goldfish-address-space: allocate: Ask for block of size 0x100
+01-01 20:33:53.256  2696  2696 D goldfish-address-space: allocate: ioctl allocate returned offset 0x3f3ffe000 size 0x2000
+01-01 20:33:53.269  2696  2696 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0
+01-01 20:33:53.907  2701  2703 I cmd     : oneway function results will be dropped but finished with status OK and parcel size 4
+01-01 20:33:53.904  1445  1445 W com.android.providers.media.module: type=1400 audit(0.0:150): avc: denied { search } for comm=4173796E635461736B202331 name="tmp" dev="dm-5" ino=65538 scontext=u:r:mediaprovider_app:s0:c125,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.android.providers.media.module
+01-01 20:33:53.908  1445  1961 I MediaProvider: Begin Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///data/local/tmp/kit-h17.png flg=0x1400010 cmp=com.android.providers.media.module/com.android.providers.media.MediaService }
+01-01 20:33:53.904  1445  1445 W com.android.providers.media.module: type=1400 audit(0.0:151): avc: denied { getattr } for comm=4173796E635461736B202331 path="/data/local/tmp" dev="dm-5" ino=65538 scontext=u:r:mediaprovider_app:s0:c125,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.android.providers.media.module
+01-01 20:33:53.931  1445  1961 W ModernMediaScanner: Failed to visit /data/local/tmp/kit-h17.png: java.nio.file.AccessDeniedException: /data/local/tmp/kit-h17.png
+01-01 20:33:53.932  1445  1961 I MediaProvider: Scanned internal due to REASON_DEMAND, found 0 items in 23ms, 0 inserts 0 updates 0 deletes
+01-01 20:33:53.933  1445  1961 I MediaProvider: End Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///data/local/tmp/kit-h17.png flg=0x1400010 cmp=com.android.providers.media.module/com.android.providers.media.MediaService }
+01-01 20:33:53.904  1445  1445 W com.android.providers.media.module: type=1400 audit(0.0:152): avc: denied { search } for comm=4173796E635461736B202331 name="tmp" dev="dm-5" ino=65538 scontext=u:r:mediaprovider_app:s0:c125,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.android.providers.media.module
+01-01 20:33:54.270  2459  2478 I prodrums.mobil: Waiting for a blocking GC ProfileSaver
+01-01 20:33:54.280  2459  2478 I prodrums.mobil: WaitForGcToComplete blocked ProfileSaver on HeapTrim for 9.600ms
+01-01 20:33:55.569   298  2553 D goldfish-address-space: claimShared: Ask to claim region [0x3f5eb4000 0x3f6858000]
+01-01 20:33:55.580   162   162 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device manifest.
+01-01 20:33:55.581  2704  2704 I Gralloc4: mapper 4.x is not supported
+01-01 20:33:55.586  2704  2704 D HostConnection: createUnique: call
+01-01 20:33:55.586  2704  2704 D HostConnection: HostConnection::get() New Host Connection established 0x7be4cb693410, tid 2704
+01-01 20:33:55.586  2704  2704 D goldfish-address-space: allocate: Ask for block of size 0x100
+01-01 20:33:55.586  2704  2704 D goldfish-address-space: allocate: ioctl allocate returned offset 0x3f3ffe000 size 0x2000
+01-01 20:33:55.596  2704  2704 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0
+01-01 20:33:56.254  2709  2711 I cmd     : oneway function results will be dropped but finished with status OK and parcel size 4
+01-01 20:33:56.255  1445  1961 I MediaProvider: Begin Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///data/local/tmp/kit-h18.png flg=0x1400010 cmp=com.android.providers.media.module/com.android.providers.media.MediaService }
+01-01 20:33:56.265   481   481 E wifi_forwarder: qemu_pipe_open_ns:62: Could not connect to the 'pipe:qemud:wififorward' service: Invalid argument
+01-01 20:33:56.265   481   481 E wifi_forwarder: RemoteConnection failed to initialize: RemoteConnection failed to open pipe
+01-01 20:33:56.267  1445  1961 W ModernMediaScanner: Failed to visit /data/local/tmp/kit-h18.png: java.nio.file.AccessDeniedException: /data/local/tmp/kit-h18.png
+01-01 20:33:56.267  1445  1961 I MediaProvider: Scanned internal due to REASON_DEMAND, found 0 items in 4ms, 0 inserts 0 updates 0 deletes
+01-01 20:33:56.252  1445  1445 W com.android.providers.media.module: type=1400 audit(0.0:156): avc: denied { search } for comm=4173796E635461736B202331 name="tmp" dev="dm-5" ino=65538 scontext=u:r:mediaprovider_app:s0:c125,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.android.providers.media.module
+01-01 20:33:56.260  1445  1445 W com.android.providers.media.module: type=1400 audit(0.0:157): avc: denied { getattr } for comm=4173796E635461736B202331 path="/data/local/tmp" dev="dm-5" ino=65538 scontext=u:r:mediaprovider_app:s0:c125,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.android.providers.media.module
+01-01 20:33:56.284   477   477 E netmgr  : qemu_pipe_open_ns:62: Could not connect to the 'pipe:qemud:network' service: Invalid argument
+01-01 20:33:56.284   477   477 E netmgr  : Failed to open QEMU pipe 'qemud:network': Invalid argument
+01-01 20:33:56.260  1445  1445 W com.android.providers.media.module: type=1400 audit(0.0:158): avc: denied { search } for comm=4173796E635461736B202331 name="tmp" dev="dm-5" ino=65538 scontext=u:r:mediaprovider_app:s0:c125,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.android.providers.media.module
+01-01 20:33:56.318  1445  1961 I MediaProvider: End Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///data/local/tmp/kit-h18.png flg=0x1400010 cmp=com.android.providers.media.module/com.android.providers.media.MediaService }
+01-01 20:33:57.900   298  2553 D goldfish-address-space: claimShared: Ask to claim region [0x3f5eb4000 0x3f6858000]
+01-01 20:33:57.905   162   162 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device manifest.
+01-01 20:33:57.905  2712  2712 I Gralloc4: mapper 4.x is not supported
+01-01 20:33:57.910  2712  2712 D HostConnection: createUnique: call
+01-01 20:33:57.912  2712  2712 D HostConnection: HostConnection::get() New Host Connection established 0x75826bd24010, tid 2712
+01-01 20:33:57.913  2712  2712 D goldfish-address-space: allocate: Ask for block of size 0x100
+01-01 20:33:57.913  2712  2712 D goldfish-address-space: allocate: ioctl allocate returned offset 0x3f3ffe000 size 0x2000
+01-01 20:33:57.923  2712  2712 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0
+01-01 20:33:58.560  1445  1961 I MediaProvider: Begin Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///data/local/tmp/kit-h19.png flg=0x1400010 cmp=com.android.providers.media.module/com.android.providers.media.MediaService }
+01-01 20:33:58.573  1445  1961 W ModernMediaScanner: Failed to visit /data/local/tmp/kit-h19.png: java.nio.file.AccessDeniedException: /data/local/tmp/kit-h19.png
+01-01 20:33:58.574  1445  1961 I MediaProvider: Scanned internal due to REASON_DEMAND, found 0 items in 6ms, 0 inserts 0 updates 0 deletes
+01-01 20:33:58.575  1445  1961 I MediaProvider: End Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///data/local/tmp/kit-h19.png flg=0x1400010 cmp=com.android.providers.media.module/com.android.providers.media.MediaService }
+01-01 20:33:58.556  1445  1445 W com.android.providers.media.module: type=1400 audit(0.0:162): avc: denied { search } for comm=4173796E635461736B202331 name="tmp" dev="dm-5" ino=65538 scontext=u:r:mediaprovider_app:s0:c125,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.android.providers.media.module
+01-01 20:33:58.564  1445  1445 W com.android.providers.media.module: type=1400 audit(0.0:163): avc: denied { getattr } for comm=4173796E635461736B202331 path="/data/local/tmp" dev="dm-5" ino=65538 scontext=u:r:mediaprovider_app:s0:c125,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.android.providers.media.module
+01-01 20:33:58.643   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:34:00.002   714   714 D KeyguardClockSwitch: Updating clock: 834
+01-01 20:34:00.191   298  2553 D goldfish-address-space: claimShared: Ask to claim region [0x3f5eb4000 0x3f6858000]
+01-01 20:34:00.201   162   162 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device manifest.
+01-01 20:34:00.202  2720  2720 I Gralloc4: mapper 4.x is not supported
+01-01 20:34:00.206  2720  2720 D HostConnection: createUnique: call
+01-01 20:34:00.206  2720  2720 D HostConnection: HostConnection::get() New Host Connection established 0x7291e1524fd0, tid 2720
+01-01 20:34:00.207  2720  2720 D goldfish-address-space: allocate: Ask for block of size 0x100
+01-01 20:34:00.207  2720  2720 D goldfish-address-space: allocate: ioctl allocate returned offset 0x3f3ffe000 size 0x2000
+01-01 20:34:00.216  2720  2720 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0
+01-01 20:34:00.873  1445  1961 I MediaProvider: Begin Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///data/local/tmp/kit-h20.png flg=0x1400010 cmp=com.android.providers.media.module/com.android.providers.media.MediaService }
+01-01 20:34:00.868  1445  1445 W com.android.providers.media.module: type=1400 audit(0.0:168): avc: denied { search } for comm=4173796E635461736B202331 name="tmp" dev="dm-5" ino=65538 scontext=u:r:mediaprovider_app:s0:c125,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.android.providers.media.module
+01-01 20:34:00.892  1445  1961 W ModernMediaScanner: Failed to visit /data/local/tmp/kit-h20.png: java.nio.file.AccessDeniedException: /data/local/tmp/kit-h20.png
+01-01 20:34:00.892  1445  1961 I MediaProvider: Scanned internal due to REASON_DEMAND, found 0 items in 14ms, 0 inserts 0 updates 0 deletes
+01-01 20:34:00.893  1445  1961 I MediaProvider: End Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///data/local/tmp/kit-h20.png flg=0x1400010 cmp=com.android.providers.media.module/com.android.providers.media.MediaService }
+01-01 20:34:00.876  1445  1445 W com.android.providers.media.module: type=1400 audit(0.0:169): avc: denied { getattr } for comm=4173796E635461736B202331 path="/data/local/tmp" dev="dm-5" ino=65538 scontext=u:r:mediaprovider_app:s0:c125,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.android.providers.media.module
+01-01 20:34:02.515   298  2553 D goldfish-address-space: claimShared: Ask to claim region [0x3f5eb4000 0x3f6858000]
+01-01 20:34:02.521   162   162 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device manifest.
+01-01 20:34:02.524  2728  2728 I Gralloc4: mapper 4.x is not supported
+01-01 20:34:02.529  2728  2728 D HostConnection: createUnique: call
+01-01 20:34:02.529  2728  2728 D HostConnection: HostConnection::get() New Host Connection established 0x7514dc9570d0, tid 2728
+01-01 20:34:02.530  2728  2728 D goldfish-address-space: allocate: Ask for block of size 0x100
+01-01 20:34:02.530  2728  2728 D goldfish-address-space: allocate: ioctl allocate returned offset 0x3f3ffe000 size 0x2000
+01-01 20:34:02.540  2728  2728 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0
+01-01 20:34:03.206  2733  2735 I cmd     : oneway function results will be dropped but finished with status OK and parcel size 4
+01-01 20:34:03.208  1445  1961 I MediaProvider: Begin Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///data/local/tmp/kit-h21.png flg=0x1400010 cmp=com.android.providers.media.module/com.android.providers.media.MediaService }
+01-01 20:34:03.204  1445  1445 W com.android.providers.media.module: type=1400 audit(0.0:174): avc: denied { search } for comm=4173796E635461736B202331 name="tmp" dev="dm-5" ino=65538 scontext=u:r:mediaprovider_app:s0:c125,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.android.providers.media.module
+01-01 20:34:03.225  1445  1961 W ModernMediaScanner: Failed to visit /data/local/tmp/kit-h21.png: java.nio.file.AccessDeniedException: /data/local/tmp/kit-h21.png
+01-01 20:34:03.226  1445  1961 I MediaProvider: Scanned internal due to REASON_DEMAND, found 0 items in 17ms, 0 inserts 0 updates 0 deletes
+01-01 20:34:03.226  1445  1961 I MediaProvider: End Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///data/local/tmp/kit-h21.png flg=0x1400010 cmp=com.android.providers.media.module/com.android.providers.media.MediaService }
+01-01 20:34:03.204  1445  1445 W com.android.providers.media.module: type=1400 audit(0.0:175): avc: denied { getattr } for comm=4173796E635461736B202331 path="/data/local/tmp" dev="dm-5" ino=65538 scontext=u:r:mediaprovider_app:s0:c125,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.android.providers.media.module
+01-01 20:34:04.860   298  2553 D goldfish-address-space: claimShared: Ask to claim region [0x3f5eb4000 0x3f6858000]
+01-01 20:34:04.864   162   162 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device manifest.
+01-01 20:34:04.864  2736  2736 I Gralloc4: mapper 4.x is not supported
+01-01 20:34:04.868  2736  2736 D HostConnection: createUnique: call
+01-01 20:34:04.872  2736  2736 D HostConnection: HostConnection::get() New Host Connection established 0x790f0829f210, tid 2736
+01-01 20:34:04.873  2736  2736 D goldfish-address-space: allocate: Ask for block of size 0x100
+01-01 20:34:04.873  2736  2736 D goldfish-address-space: allocate: ioctl allocate returned offset 0x3f3ffe000 size 0x2000
+01-01 20:34:04.884  2736  2736 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0
+01-01 20:34:05.511  2741  2743 I cmd     : oneway function results will be dropped but finished with status OK and parcel size 4
+01-01 20:34:05.512  1445  1961 I MediaProvider: Begin Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///data/local/tmp/kit-h22.png flg=0x1400010 cmp=com.android.providers.media.module/com.android.providers.media.MediaService }
+01-01 20:34:05.531  1445  1961 W ModernMediaScanner: Failed to visit /data/local/tmp/kit-h22.png: java.nio.file.AccessDeniedException: /data/local/tmp/kit-h22.png
+01-01 20:34:05.532  1445  1961 I MediaProvider: Scanned internal due to REASON_DEMAND, found 0 items in 12ms, 0 inserts 0 updates 0 deletes
+01-01 20:34:05.533  1445  1961 I MediaProvider: End Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///data/local/tmp/kit-h22.png flg=0x1400010 cmp=com.android.providers.media.module/com.android.providers.media.MediaService }
+01-01 20:34:05.508  1445  1445 W com.android.providers.media.module: type=1400 audit(0.0:180): avc: denied { search } for comm=4173796E635461736B202331 name="tmp" dev="dm-5" ino=65538 scontext=u:r:mediaprovider_app:s0:c125,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.android.providers.media.module
+01-01 20:34:05.516  1445  1445 W com.android.providers.media.module: type=1400 audit(0.0:181): avc: denied { getattr } for comm=4173796E635461736B202331 path="/data/local/tmp" dev="dm-5" ino=65538 scontext=u:r:mediaprovider_app:s0:c125,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.android.providers.media.module
+01-01 20:34:07.148   298  2553 D goldfish-address-space: claimShared: Ask to claim region [0x3f5eb4000 0x3f6858000]
+01-01 20:34:07.155   162   162 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device manifest.
+01-01 20:34:07.155  2744  2744 I Gralloc4: mapper 4.x is not supported
+01-01 20:34:07.160  2744  2744 D HostConnection: createUnique: call
+01-01 20:34:07.160  2744  2744 D HostConnection: HostConnection::get() New Host Connection established 0x7ec58d987850, tid 2744
+01-01 20:34:07.161  2744  2744 D goldfish-address-space: allocate: Ask for block of size 0x100
+01-01 20:34:07.161  2744  2744 D goldfish-address-space: allocate: ioctl allocate returned offset 0x3f3ffe000 size 0x2000
+01-01 20:34:07.173  2744  2744 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0
+01-01 20:34:07.832  2749  2751 I cmd     : oneway function results will be dropped but finished with status OK and parcel size 4
+01-01 20:34:07.833  1445  1961 I MediaProvider: Begin Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///data/local/tmp/kit-h23.png flg=0x1400010 cmp=com.android.providers.media.module/com.android.providers.media.MediaService }
+01-01 20:34:07.845  1445  1961 W ModernMediaScanner: Failed to visit /data/local/tmp/kit-h23.png: java.nio.file.AccessDeniedException: /data/local/tmp/kit-h23.png
+01-01 20:34:07.846  1445  1961 I MediaProvider: Scanned internal due to REASON_DEMAND, found 0 items in 12ms, 0 inserts 0 updates 0 deletes
+01-01 20:34:07.847  1445  1961 I MediaProvider: End Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///data/local/tmp/kit-h23.png flg=0x1400010 cmp=com.android.providers.media.module/com.android.providers.media.MediaService }
+01-01 20:34:07.828  1445  1445 W com.android.providers.media.module: type=1400 audit(0.0:186): avc: denied { search } for comm=4173796E635461736B202331 name="tmp" dev="dm-5" ino=65538 scontext=u:r:mediaprovider_app:s0:c125,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.android.providers.media.module
+01-01 20:34:07.832  1445  1445 I chatty  : uid=10125(com.android.providers.media.module) identical 1 line
+01-01 20:34:07.832  1445  1445 W com.android.providers.media.module: type=1400 audit(0.0:190): avc: denied { search } for comm=4173796E635461736B202331 name="tmp" dev="dm-5" ino=65538 scontext=u:r:mediaprovider_app:s0:c125,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.android.providers.media.module
+01-01 20:34:08.099  2459  2471 I prodrums.mobil: Background concurrent copying GC freed 3017(200KB) AllocSpace objects, 315(78MB) LOS objects, 19% free, 98MB/122MB, paused 13us total 152.632ms
+01-01 20:34:09.475   298  2553 D goldfish-address-space: claimShared: Ask to claim region [0x3f5eb4000 0x3f6858000]
+01-01 20:34:09.491   162   162 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device manifest.
+01-01 20:34:09.491  2752  2752 I Gralloc4: mapper 4.x is not supported
+01-01 20:34:09.497  2752  2752 D HostConnection: createUnique: call
+01-01 20:34:09.499  2752  2752 D HostConnection: HostConnection::get() New Host Connection established 0x73df750a2bd0, tid 2752
+01-01 20:34:09.499  2752  2752 D goldfish-address-space: allocate: Ask for block of size 0x100
+01-01 20:34:09.499  2752  2752 D goldfish-address-space: allocate: ioctl allocate returned offset 0x3f3ffe000 size 0x2000
+01-01 20:34:09.510  2752  2752 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0
+01-01 20:34:10.178  1445  1961 I MediaProvider: Begin Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///data/local/tmp/kit-h24.png flg=0x1400010 cmp=com.android.providers.media.module/com.android.providers.media.MediaService }
+01-01 20:34:10.192  1445  1961 W ModernMediaScanner: Failed to visit /data/local/tmp/kit-h24.png: java.nio.file.AccessDeniedException: /data/local/tmp/kit-h24.png
+01-01 20:34:10.193  1445  1961 I MediaProvider: Scanned internal due to REASON_DEMAND, found 0 items in 6ms, 0 inserts 0 updates 0 deletes
+01-01 20:34:10.195  1445  1961 I MediaProvider: End Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///data/local/tmp/kit-h24.png flg=0x1400010 cmp=com.android.providers.media.module/com.android.providers.media.MediaService }
+01-01 20:34:10.172  1445  1445 W com.android.providers.media.module: type=1400 audit(0.0:192): avc: denied { search } for comm=4173796E635461736B202331 name="tmp" dev="dm-5" ino=65538 scontext=u:r:mediaprovider_app:s0:c125,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.android.providers.media.module
+01-01 20:34:10.184  1445  1445 W com.android.providers.media.module: type=1400 audit(0.0:193): avc: denied { getattr } for comm=4173796E635461736B202331 path="/data/local/tmp" dev="dm-5" ino=65538 scontext=u:r:mediaprovider_app:s0:c125,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.android.providers.media.module
+01-01 20:34:10.506   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:34:11.809   298  2553 D goldfish-address-space: claimShared: Ask to claim region [0x3f5eb4000 0x3f6858000]
+01-01 20:34:11.815   162   162 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device manifest.
+01-01 20:34:11.815  2761  2761 I Gralloc4: mapper 4.x is not supported
+01-01 20:34:11.820  2761  2761 D HostConnection: createUnique: call
+01-01 20:34:11.821  2761  2761 D HostConnection: HostConnection::get() New Host Connection established 0x72774d345ed0, tid 2761
+01-01 20:34:11.821  2761  2761 D goldfish-address-space: allocate: Ask for block of size 0x100
+01-01 20:34:11.821  2761  2761 D goldfish-address-space: allocate: ioctl allocate returned offset 0x3f3ffe000 size 0x2000
+01-01 20:34:11.836  2761  2761 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0
+01-01 20:34:12.505  2766  2768 I cmd     : oneway function results will be dropped but finished with status OK and parcel size 4
+01-01 20:34:12.506  1445  1961 I MediaProvider: Begin Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///data/local/tmp/kit-h25.png flg=0x1400010 cmp=com.android.providers.media.module/com.android.providers.media.MediaService }
+01-01 20:34:12.500  1445  1445 W com.android.providers.media.module: type=1400 audit(0.0:198): avc: denied { search } for comm=4173796E635461736B202331 name="tmp" dev="dm-5" ino=65538 scontext=u:r:mediaprovider_app:s0:c125,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.android.providers.media.module
+01-01 20:34:12.512  1445  1445 W com.android.providers.media.module: type=1400 audit(0.0:199): avc: denied { getattr } for comm=4173796E635461736B202331 path="/data/local/tmp" dev="dm-5" ino=65538 scontext=u:r:mediaprovider_app:s0:c125,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.android.providers.media.module
+01-01 20:34:12.565  1445  1961 W ModernMediaScanner: Failed to visit /data/local/tmp/kit-h25.png: java.nio.file.AccessDeniedException: /data/local/tmp/kit-h25.png
+01-01 20:34:12.566  1445  1961 I MediaProvider: Scanned internal due to REASON_DEMAND, found 0 items in 51ms, 0 inserts 0 updates 0 deletes
+01-01 20:34:12.567  1445  1961 I MediaProvider: End Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///data/local/tmp/kit-h25.png flg=0x1400010 cmp=com.android.providers.media.module/com.android.providers.media.MediaService }
+01-01 20:34:14.151   298  2553 D goldfish-address-space: claimShared: Ask to claim region [0x3f5eb4000 0x3f6858000]
+01-01 20:34:14.158   162   162 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device manifest.
+01-01 20:34:14.158  2769  2769 I Gralloc4: mapper 4.x is not supported
+01-01 20:34:14.165  2769  2769 D HostConnection: createUnique: call
+01-01 20:34:14.165  2769  2769 D HostConnection: HostConnection::get() New Host Connection established 0x70369efca3d0, tid 2769
+01-01 20:34:14.165  2769  2769 D goldfish-address-space: allocate: Ask for block of size 0x100
+01-01 20:34:14.166  2769  2769 D goldfish-address-space: allocate: ioctl allocate returned offset 0x3f3ffe000 size 0x2000
+01-01 20:34:14.176  2769  2769 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0
+01-01 20:34:14.816  2775  2777 I cmd     : oneway function results will be dropped but finished with status OK and parcel size 4
+01-01 20:34:14.817  1445  1961 I MediaProvider: Begin Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///data/local/tmp/kit-h26.png flg=0x1400010 cmp=com.android.providers.media.module/com.android.providers.media.MediaService }
+01-01 20:34:14.812  1445  1445 W com.android.providers.media.module: type=1400 audit(0.0:204): avc: denied { search } for comm=4173796E635461736B202331 name="tmp" dev="dm-5" ino=65538 scontext=u:r:mediaprovider_app:s0:c125,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.android.providers.media.module
+01-01 20:34:14.838  1445  1961 W ModernMediaScanner: Failed to visit /data/local/tmp/kit-h26.png: java.nio.file.AccessDeniedException: /data/local/tmp/kit-h26.png
+01-01 20:34:14.839  1445  1961 I MediaProvider: Scanned internal due to REASON_DEMAND, found 0 items in 22ms, 0 inserts 0 updates 0 deletes
+01-01 20:34:14.839  1445  1961 I MediaProvider: End Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///data/local/tmp/kit-h26.png flg=0x1400010 cmp=com.android.providers.media.module/com.android.providers.media.MediaService }
+01-01 20:34:14.812  1445  1445 W com.android.providers.media.module: type=1400 audit(0.0:206): avc: denied { search } for comm=4173796E635461736B202331 name="tmp" dev="dm-5" ino=65538 scontext=u:r:mediaprovider_app:s0:c125,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.android.providers.media.module
+01-01 20:34:16.407   298  2553 D goldfish-address-space: claimShared: Ask to claim region [0x3f5eb4000 0x3f6858000]
+01-01 20:34:16.416   162   162 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device manifest.
+01-01 20:34:16.416  2778  2778 I Gralloc4: mapper 4.x is not supported
+01-01 20:34:16.421  2778  2778 D HostConnection: createUnique: call
+01-01 20:34:16.421  2778  2778 D HostConnection: HostConnection::get() New Host Connection established 0x725c74b3b690, tid 2778
+01-01 20:34:16.421  2778  2778 D goldfish-address-space: allocate: Ask for block of size 0x100
+01-01 20:34:16.421  2778  2778 D goldfish-address-space: allocate: ioctl allocate returned offset 0x3f3ffe000 size 0x2000
+01-01 20:34:16.432  2778  2778 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0
+01-01 20:34:16.508  1414  1908 I Dialer  : OmtpVvmCarrierCfgHlpr - OmtpEvent:CONFIG_STATUS_SMS_TIME_OUT
+01-01 20:34:16.509  1414  1414 I Dialer  : RetryPolicy - discarding deferred status: configuration_state=4
+01-01 20:34:16.510  1414  1414 I Dialer  : VvmTaskExecutor - no more tasks, stopping service if no task are added in 5000 millis
+01-01 20:34:16.511  1414  1414 I Dialer  : VvmTaskReceiver - task received
+01-01 20:34:16.511  1414  1414 I Dialer  : VvmTaskReceiver - TaskExecutor already running
+01-01 20:34:16.511  1414  1414 I Dialer  : Task.createTask - create task:com.android.voicemail.impl.ActivationTask
+01-01 20:34:16.511  1414  1414 I Dialer  : RetryPolicy - retry #2 for com.android.voicemail.impl.ActivationTask@adb827 queued, executing in 5000
+01-01 20:34:16.511  1414  1414 I Dialer  : VvmTaskExecutor - com.android.voicemail.impl.ActivationTask@adb827 added
+01-01 20:34:16.511  1414  1414 I Dialer  : VvmTaskExecutor - minimal wait time:4999
+01-01 20:34:16.511  1414  1414 I Dialer  : VvmTaskExecutor - sleep for 4999 millis
+01-01 20:34:17.336  2783  2785 I cmd     : oneway function results will be dropped but finished with status OK and parcel size 4
+01-01 20:34:17.332  1445  1445 W com.android.providers.media.module: type=1400 audit(0.0:210): avc: denied { search } for comm=4173796E635461736B202331 name="tmp" dev="dm-5" ino=65538 scontext=u:r:mediaprovider_app:s0:c125,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.android.providers.media.module
+01-01 20:34:17.338  1445  1961 I MediaProvider: Begin Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///data/local/tmp/kit-h27.png flg=0x1400010 cmp=com.android.providers.media.module/com.android.providers.media.MediaService }
+01-01 20:34:17.344  1445  1445 W com.android.providers.media.module: type=1400 audit(0.0:211): avc: denied { getattr } for comm=4173796E635461736B202331 path="/data/local/tmp" dev="dm-5" ino=65538 scontext=u:r:mediaprovider_app:s0:c125,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.android.providers.media.module
+01-01 20:34:17.396  1445  1961 W ModernMediaScanner: Failed to visit /data/local/tmp/kit-h27.png: java.nio.file.AccessDeniedException: /data/local/tmp/kit-h27.png
+01-01 20:34:17.397  1445  1961 I MediaProvider: Scanned internal due to REASON_DEMAND, found 0 items in 48ms, 0 inserts 0 updates 0 deletes
+01-01 20:34:17.398  1445  1961 I MediaProvider: End Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///data/local/tmp/kit-h27.png flg=0x1400010 cmp=com.android.providers.media.module/com.android.providers.media.MediaService }
+01-01 20:34:19.272   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:34:19.354   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:34:19.379   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(19)
+01-01 20:34:19.450   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(11)
+01-01 20:34:19.493   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:34:19.502   284  2494 I chatty  : uid=1041(audioserver) HwBinder:284_2 identical 1 line
+01-01 20:34:19.511   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:34:19.515   298  2553 D goldfish-address-space: claimShared: Ask to claim region [0x3f5eb4000 0x3f6858000]
+01-01 20:34:19.546   162   162 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device manifest.
+01-01 20:34:19.546  2786  2786 I Gralloc4: mapper 4.x is not supported
+01-01 20:34:19.626   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(17)
+01-01 20:34:19.630  2786  2786 D HostConnection: createUnique: call
+01-01 20:34:19.632  2786  2786 D HostConnection: HostConnection::get() New Host Connection established 0x7f60639fc5d0, tid 2786
+01-01 20:34:19.632  2786  2786 D goldfish-address-space: allocate: Ask for block of size 0x100
+01-01 20:34:19.632  2786  2786 D goldfish-address-space: allocate: ioctl allocate returned offset 0x3f3ffe000 size 0x2000
+01-01 20:34:19.653   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:34:19.676   284  2494 I chatty  : uid=1041(audioserver) HwBinder:284_2 identical 2 lines
+01-01 20:34:19.688   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:34:19.721  2786  2786 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0
+01-01 20:34:19.866   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(97)
+01-01 20:34:20.023   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(82)
+01-01 20:34:20.079   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(33)
+01-01 20:34:20.300   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(33)
+01-01 20:34:20.381   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(55)
+01-01 20:34:20.647   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(108)
+01-01 20:34:20.727   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(33)
+01-01 20:34:20.742   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:34:20.791   284  2494 I chatty  : uid=1041(audioserver) HwBinder:284_2 identical 5 lines
+01-01 20:34:20.802   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:34:20.943   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(51)
+01-01 20:34:21.104   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(22)
+01-01 20:34:21.211   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(21)
+01-01 20:34:21.237   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:34:21.260   284  2494 I chatty  : uid=1041(audioserver) HwBinder:284_2 identical 2 lines
+01-01 20:34:21.271   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:34:21.376  1445  1961 I MediaProvider: Begin Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///data/local/tmp/kit-maos.png flg=0x1400010 cmp=com.android.providers.media.module/com.android.providers.media.MediaService }
+01-01 20:34:21.409  1445  1961 W ModernMediaScanner: Failed to visit /data/local/tmp/kit-maos.png: java.nio.file.AccessDeniedException: /data/local/tmp/kit-maos.png
+01-01 20:34:21.410  1445  1961 I MediaProvider: Scanned internal due to REASON_DEMAND, found 0 items in 33ms, 0 inserts 0 updates 0 deletes
+01-01 20:34:21.411  1445  1961 I MediaProvider: End Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///data/local/tmp/kit-maos.png flg=0x1400010 cmp=com.android.providers.media.module/com.android.providers.media.MediaService }
+01-01 20:34:21.372  1445  1445 W com.android.providers.media.module: type=1400 audit(0.0:216): avc: denied { search } for comm=4173796E635461736B202331 name="tmp" dev="dm-5" ino=65538 scontext=u:r:mediaprovider_app:s0:c125,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.android.providers.media.module
+01-01 20:34:21.544   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:34:21.572   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:34:21.591  1414  1908 I Dialer  : VvmTaskExecutor - executing task com.android.voicemail.impl.ActivationTask@adb827
+01-01 20:34:21.591  1414  1908 I Dialer  : PreOMigrationHandler - ComponentInfo{com.android.phone/com.android.services.telephony.TelephonyConnectionService}, ***, UserHandle{0} already migrated
+01-01 20:34:21.591   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(295)
+01-01 20:34:21.604  1607  1651 I VoicemailNotifier: receivers for android.intent.action.PROVIDER_CHANGED :[]
+01-01 20:34:21.605  1414  1908 I Dialer  : VvmActivationTask - VVM content provider configured - vvm_type_cvvm
+01-01 20:34:21.605  1414  1908 I Dialer  : OmtpVvmCarrierCfgHlpr - OmtpEvent:CONFIG_ACTIVATING
+01-01 20:34:21.607  1607  1651 I VoicemailNotifier: receivers for android.intent.action.PROVIDER_CHANGED :[]
+01-01 20:34:21.754  1034  1326 D SmsNumberUtils: enter filterDestAddr. destAddr="[BajqU4K5_YhSYbs-7QUn0dOwcmI]"
+01-01 20:34:21.755  1034  1326 D SmsNumberUtils: destAddr is not formatted.
+01-01 20:34:21.755  1034  1326 D SmsNumberUtils: leave filterDestAddr, new destAddr="[BajqU4K5_YhSYbs-7QUn0dOwcmI]"
+01-01 20:34:22.053   298  2553 D goldfish-address-space: claimShared: Ask to claim region [0x3f5eb4000 0x3f6858000]
+01-01 20:34:22.188   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(33)
+01-01 20:34:22.225   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(11)
+01-01 20:34:22.231   162   162 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device manifest.
+01-01 20:34:22.231  2795  2795 I Gralloc4: mapper 4.x is not supported
+01-01 20:34:22.384   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:34:22.393  2795  2795 D HostConnection: createUnique: call
+01-01 20:34:22.393  2795  2795 D HostConnection: HostConnection::get() New Host Connection established 0x796847d0a9d0, tid 2795
+01-01 20:34:22.393  2795  2795 D goldfish-address-space: allocate: Ask for block of size 0x100
+01-01 20:34:22.394  2795  2795 D goldfish-address-space: allocate: ioctl allocate returned offset 0x3f3ffe000 size 0x2000
+01-01 20:34:22.427  2795  2795 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0
+01-01 20:34:22.613   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:34:22.634   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:34:22.634   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(269)
+01-01 20:34:23.098   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:34:23.140   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(15)
+01-01 20:34:23.339   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(26)
+01-01 20:34:23.453   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:34:23.479   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:34:23.711  1445  1961 I MediaProvider: Begin Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///data/local/tmp/kit-pe.png flg=0x1400010 cmp=com.android.providers.media.module/com.android.providers.media.MediaService }
+01-01 20:34:23.737  1445  1961 W ModernMediaScanner: Failed to visit /data/local/tmp/kit-pe.png: java.nio.file.AccessDeniedException: /data/local/tmp/kit-pe.png
+01-01 20:34:23.738  1445  1961 I MediaProvider: Scanned internal due to REASON_DEMAND, found 0 items in 8ms, 0 inserts 0 updates 0 deletes
+01-01 20:34:23.742  1445  1961 I MediaProvider: End Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///data/local/tmp/kit-pe.png flg=0x1400010 cmp=com.android.providers.media.module/com.android.providers.media.MediaService }
+01-01 20:34:23.708  1445  1445 W com.android.providers.media.module: type=1400 audit(0.0:222): avc: denied { search } for comm=4173796E635461736B202331 name="tmp" dev="dm-5" ino=65538 scontext=u:r:mediaprovider_app:s0:c125,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.android.providers.media.module
+01-01 20:34:23.720  1445  1445 W com.android.providers.media.module: type=1400 audit(0.0:223): avc: denied { getattr } for comm=4173796E635461736B202331 path="/data/local/tmp" dev="dm-5" ino=65538 scontext=u:r:mediaprovider_app:s0:c125,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.android.providers.media.module
+01-01 20:34:23.728  1445  1445 I chatty  : uid=10125(com.android.providers.media.module) identical 1 line
+01-01 20:34:23.728  1445  1445 W com.android.providers.media.module: type=1400 audit(0.0:226): avc: denied { search } for comm=4173796E635461736B202331 name="tmp" dev="dm-5" ino=65538 scontext=u:r:mediaprovider_app:s0:c125,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.android.providers.media.module
+01-01 20:34:24.092   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(80)
+01-01 20:34:24.637   358   440 W AudioFlinger: createTrack_l(): mismatch between requested flags (00000004) and output flags (00000002)
+01-01 20:34:24.647   358   440 D AF::TrackHandle: OpPlayAudio: track:57 usage:13 not muted
+01-01 20:34:24.650   508   663 D AudioTrack: createTrack_l(1663988594): AUDIO_OUTPUT_FLAG_FAST denied by server; frameCount 0 -> 4512
+01-01 20:34:24.672   508  1184 I system_server: oneway function results will be dropped but finished with status OK and parcel size 4
+01-01 20:34:24.778  2459  2471 I prodrums.mobil: Background young concurrent copying GC freed 260(64KB) AllocSpace objects, 16(3264KB) LOS objects, 0% free, 23MB/23MB, paused 13us total 108.372ms
+01-01 20:34:24.800   508  1184 I system_server: oneway function results will be dropped but finished with status OK and parcel size 4
+01-01 20:34:24.869  2459  2471 I prodrums.mobil: Background concurrent copying GC freed 1393(68KB) AllocSpace objects, 91(25MB) LOS objects, 17% free, 109MB/133MB, paused 5.269ms total 90.169ms
+01-01 20:34:24.882  2459  2470 I prodrums.mobil: JIT allocated 76KB for compiled code of void android.view.View.<init>(android.content.Context, android.util.AttributeSet, int, int)
+01-01 20:34:24.976   298  2553 D goldfish-address-space: claimShared: Ask to claim region [0x3f69a9000 0x3f707e000]
+01-01 20:34:24.977   298  2553 D goldfish-address-space: claimShared: Ask to claim region [0x3f5eb4000 0x3f6589000]
+01-01 20:34:24.978   298  2553 D goldfish-address-space: claimShared: Ask to claim region [0x3fa1df000 0x3fa8b4000]
+01-01 20:34:25.321   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(38)
+01-01 20:34:25.404   298  2553 D goldfish-address-space: claimShared: Ask to claim region [0x3f5eb4000 0x3f6589000]
+01-01 20:34:25.442   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(92)
+01-01 20:34:25.452   298  2553 D goldfish-address-space: claimShared: Ask to claim region [0x3fa8b4000 0x3faf89000]
+01-01 20:34:25.579   298  2553 D goldfish-address-space: claimShared: Ask to claim region [0x3f69a9000 0x3f707e000]
+01-01 20:34:25.799   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:34:25.928   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(3)
+01-01 20:34:26.132   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(44)
+01-01 20:34:26.194   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(41)
+01-01 20:34:26.444   298  2553 D goldfish-address-space: claimShared: Ask to claim region [0x3faf89000 0x3fb92d000]
+01-01 20:34:26.494   162   162 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device manifest.
+01-01 20:34:26.495  2805  2805 I Gralloc4: mapper 4.x is not supported
+01-01 20:34:26.499  2805  2805 D HostConnection: createUnique: call
+01-01 20:34:26.499  2805  2805 D HostConnection: HostConnection::get() New Host Connection established 0x7c5ada190010, tid 2805
+01-01 20:34:26.500  2805  2805 D goldfish-address-space: allocate: Ask for block of size 0x100
+01-01 20:34:26.500  2805  2805 D goldfish-address-space: allocate: ioctl allocate returned offset 0x3f3ffe000 size 0x2000
+01-01 20:34:26.510  2805  2805 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0
+01-01 20:34:26.754   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(22)
+01-01 20:34:26.834   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(40)
+01-01 20:34:26.860   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(10)
+01-01 20:34:26.991   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(14)
+01-01 20:34:27.061  1445  1961 I MediaProvider: Begin Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///data/local/tmp/kit-kits.png flg=0x1400010 cmp=com.android.providers.media.module/com.android.providers.media.MediaService }
+01-01 20:34:27.071   508   544 D EventSequenceValidator: Transition from INIT to INTENT_STARTED
+01-01 20:34:27.076   410   410 I perfetto: ing_service_impl.cc:758 Configured tracing session 6, #sources:1, duration:5000 ms, #buffers:1, total buffer size:4096 KB, total sessions:1, uid:1071 session name: ""
+01-01 20:34:27.076   400   400 I perfetto: probes_producer.cc:230  Ftrace setup (target_buf=6)
+01-01 20:34:27.056  1445  1445 W com.android.providers.media.module: type=1400 audit(0.0:228): avc: denied { search } for comm=4173796E635461736B202331 name="tmp" dev="dm-5" ino=65538 scontext=u:r:mediaprovider_app:s0:c125,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.android.providers.media.module
+01-01 20:34:27.079  1445  1961 W ModernMediaScanner: Failed to visit /data/local/tmp/kit-kits.png: java.nio.file.AccessDeniedException: /data/local/tmp/kit-kits.png
+01-01 20:34:27.080  1445  1961 I MediaProvider: Scanned internal due to REASON_DEMAND, found 0 items in 8ms, 0 inserts 0 updates 0 deletes
+01-01 20:34:27.081  1445  1961 I MediaProvider: End Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///data/local/tmp/kit-kits.png flg=0x1400010 cmp=com.android.providers.media.module/com.android.providers.media.MediaService }
+01-01 20:34:27.068  1445  1445 W com.android.providers.media.module: type=1400 audit(0.0:229): avc: denied { getattr } for comm=4173796E635461736B202331 path="/data/local/tmp" dev="dm-5" ino=65538 scontext=u:r:mediaprovider_app:s0:c125,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.android.providers.media.module
+01-01 20:34:27.099   400   400 I perfetto: ftrace_procfs.cc:176    enabled ftrace
+01-01 20:34:27.068  1445  1445 W com.android.providers.media.module: type=1400 audit(0.0:230): avc: denied { search } for comm=4173796E635461736B202331 name="tmp" dev="dm-5" ino=65538 scontext=u:r:mediaprovider_app:s0:c125,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.android.providers.media.module
+01-01 20:34:27.118   508   544 D EventSequenceValidator: Transition from INTENT_STARTED to ACTIVITY_LAUNCHED
+01-01 20:34:27.068  1445  1445 W com.android.providers.media.module: type=1400 audit(0.0:232): avc: denied { search } for comm=4173796E635461736B202331 name="tmp" dev="dm-5" ino=65538 scontext=u:r:mediaprovider_app:s0:c125,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.android.providers.media.module
+01-01 20:34:27.132  2459  2459 D AAudio  : AAudioStream_requestStop(s#2) called
+01-01 20:34:27.132  2459  2459 D AAudioStream: setState(s#2) from 4 to 9
+01-01 20:34:27.132  2459  2459 D AudioTrack: stop(16): called with 3507714 frames delivered
+01-01 20:34:27.132  2459  2459 D prodrums.mobil: PlayerBase::stop() from IPlayer
+01-01 20:34:27.132  2459  2459 D AAudio  : AAudioStream_close(s#2) called ---------------
+01-01 20:34:27.132  2459  2459 D AAudioStream: setState(s#2) from 9 to 11
+01-01 20:34:27.132  2459  2459 D AAudioStream: setState(s#2) from 11 to 12
+01-01 20:34:27.134  2459  2459 D AAudio  : AAudioStream_close(s#2) returned 0 ---------
+01-01 20:34:27.134  2459  2459 D LifecycleMonitor: Lifecycle status change: com.prodrums.mobile.MainActivity@636e9b5 in: PAUSED
+01-01 20:34:27.135  2459  2459 V ActivityScenario: Update currentActivityStage to PAUSED, currentActivity=com.prodrums.mobile.MainActivity@636e9b5
+01-01 20:34:27.140   508  2041 W InputReader: Device virtio_input_multi_touch_10 is associated with display ADISPLAY_ID_NONE.
+01-01 20:34:27.140   508  2041 W InputReader: Device virtio_input_multi_touch_7 is associated with display ADISPLAY_ID_NONE.
+01-01 20:34:27.140   508  2041 W InputReader: Device virtio_input_multi_touch_4 is associated with display ADISPLAY_ID_NONE.
+01-01 20:34:27.140   508  2041 W InputReader: Device virtio_input_multi_touch_5 is associated with display ADISPLAY_ID_NONE.
+01-01 20:34:27.140   508  2041 W InputReader: Device virtio_input_multi_touch_2 is associated with display ADISPLAY_ID_NONE.
+01-01 20:34:27.140   508  2041 W InputReader: Device virtio_input_multi_touch_6 is associated with display ADISPLAY_ID_NONE.
+01-01 20:34:27.140   508  2041 W InputReader: Device virtio_input_multi_touch_8 is associated with display ADISPLAY_ID_NONE.
+01-01 20:34:27.140   508  2041 W InputReader: Device virtio_input_multi_touch_9 is associated with display ADISPLAY_ID_NONE.
+01-01 20:34:27.140   508  2041 W InputReader: Device virtio_input_multi_touch_3 is associated with display ADISPLAY_ID_NONE.
+01-01 20:34:27.141   508  2041 W InputReader: Device virtio_input_multi_touch_11 is associated with display ADISPLAY_ID_NONE.
+01-01 20:34:27.141   508  2041 W InputReader: Device virtio_input_multi_touch_10 is associated with display ADISPLAY_ID_NONE.
+01-01 20:34:27.141   508  2041 W InputReader: Device virtio_input_multi_touch_7 is associated with display ADISPLAY_ID_NONE.
+01-01 20:34:27.141   508  2041 W InputReader: Device virtio_input_multi_touch_4 is associated with display ADISPLAY_ID_NONE.
+01-01 20:34:27.141   508  2041 W InputReader: Device virtio_input_multi_touch_5 is associated with display ADISPLAY_ID_NONE.
+01-01 20:34:27.141   508  2041 W InputReader: Device virtio_input_multi_touch_2 is associated with display ADISPLAY_ID_NONE.
+01-01 20:34:27.141   508  2041 W InputReader: Device virtio_input_multi_touch_6 is associated with display ADISPLAY_ID_NONE.
+01-01 20:34:27.141   508  2041 W InputReader: Device virtio_input_multi_touch_8 is associated with display ADISPLAY_ID_NONE.
+01-01 20:34:27.141   508  2041 W InputReader: Device virtio_input_multi_touch_9 is associated with display ADISPLAY_ID_NONE.
+01-01 20:34:27.141   508  2041 W InputReader: Device virtio_input_multi_touch_3 is associated with display ADISPLAY_ID_NONE.
+01-01 20:34:27.141   508  2041 W InputReader: Device virtio_input_multi_touch_11 is associated with display ADISPLAY_ID_NONE.
+01-01 20:34:27.191   298  2553 D goldfish-address-space: claimShared: Ask to claim region [0x3faf89000 0x3fb92d000]
+01-01 20:34:27.206   358   438 W APM::AudioPolicyEngine: getDevicesForStrategy() unknown strategy: -1
+01-01 20:34:27.206   358   438 W APM::AudioPolicyEngine: getDevicesForStrategy() unknown strategy: -1
+01-01 20:34:27.207   508  1086 I system_server: oneway function results will be dropped but finished with status OK and parcel size 4
+01-01 20:34:27.460   298  2553 D goldfish-address-space: claimShared: Ask to claim region [0x3f8000000 0x3f89a4000]
+01-01 20:34:27.498   298  2553 D goldfish-address-space: claimShared: Ask to claim region [0x3f89a4000 0x3f9348000]
+01-01 20:34:27.500   298  2553 D goldfish-address-space: claimShared: Ask to claim region [0x3feb6b000 0x3ff50f000]
+01-01 20:34:27.517   298  2553 D goldfish-address-space: claimShared: Ask to claim region [0x3ff50f000 0x3ffeb3000]
+01-01 20:34:27.651   508  1184 W InputReader: Device virtio_input_multi_touch_10 is associated with display ADISPLAY_ID_NONE.
+01-01 20:34:27.651   508  1184 W InputReader: Device virtio_input_multi_touch_7 is associated with display ADISPLAY_ID_NONE.
+01-01 20:34:27.651   508  1184 W InputReader: Device virtio_input_multi_touch_4 is associated with display ADISPLAY_ID_NONE.
+01-01 20:34:27.651   508  1184 W InputReader: Device virtio_input_multi_touch_5 is associated with display ADISPLAY_ID_NONE.
+01-01 20:34:27.651   508  1184 W InputReader: Device virtio_input_multi_touch_2 is associated with display ADISPLAY_ID_NONE.
+01-01 20:34:27.651   508  1184 W InputReader: Device virtio_input_multi_touch_6 is associated with display ADISPLAY_ID_NONE.
+01-01 20:34:27.651   508  1184 W InputReader: Device virtio_input_multi_touch_8 is associated with display ADISPLAY_ID_NONE.
+01-01 20:34:27.651   508  1184 W InputReader: Device virtio_input_multi_touch_9 is associated with display ADISPLAY_ID_NONE.
+01-01 20:34:27.651   508  1184 W InputReader: Device virtio_input_multi_touch_3 is associated with display ADISPLAY_ID_NONE.
+01-01 20:34:27.651   508  1184 W InputReader: Device virtio_input_multi_touch_11 is associated with display ADISPLAY_ID_NONE.
+01-01 20:34:27.708   298  2553 D goldfish-address-space: claimShared: Ask to claim region [0x3fc9a4000 0x3fd348000]
+01-01 20:34:27.817   508  1184 W ImageReader_JNI: Unable to acquire a buffer item, very likely client tried to acquire more than maxImages buffers
+01-01 20:34:27.968   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:34:27.973   508  1184 W InputReader: Device virtio_input_multi_touch_10 is associated with display ADISPLAY_ID_NONE.
+01-01 20:34:27.973   508  1184 W InputReader: Device virtio_input_multi_touch_7 is associated with display ADISPLAY_ID_NONE.
+01-01 20:34:27.973   508  1184 W InputReader: Device virtio_input_multi_touch_4 is associated with display ADISPLAY_ID_NONE.
+01-01 20:34:27.973   508  1184 W InputReader: Device virtio_input_multi_touch_5 is associated with display ADISPLAY_ID_NONE.
+01-01 20:34:27.973   508  1184 W InputReader: Device virtio_input_multi_touch_2 is associated with display ADISPLAY_ID_NONE.
+01-01 20:34:27.973   508  1184 W InputReader: Device virtio_input_multi_touch_6 is associated with display ADISPLAY_ID_NONE.
+01-01 20:34:27.973   508  1184 W InputReader: Device virtio_input_multi_touch_8 is associated with display ADISPLAY_ID_NONE.
+01-01 20:34:27.973   508  1184 W InputReader: Device virtio_input_multi_touch_9 is associated with display ADISPLAY_ID_NONE.
+01-01 20:34:27.973   508  1184 W InputReader: Device virtio_input_multi_touch_3 is associated with display ADISPLAY_ID_NONE.
+01-01 20:34:27.973   508  1184 W InputReader: Device virtio_input_multi_touch_11 is associated with display ADISPLAY_ID_NONE.
+01-01 20:34:28.020   508   544 W InputReader: Device virtio_input_multi_touch_10 is associated with display ADISPLAY_ID_NONE.
+01-01 20:34:28.020   508   544 W InputReader: Device virtio_input_multi_touch_7 is associated with display ADISPLAY_ID_NONE.
+01-01 20:34:28.020   508   544 W InputReader: Device virtio_input_multi_touch_4 is associated with display ADISPLAY_ID_NONE.
+01-01 20:34:28.020   508   544 W InputReader: Device virtio_input_multi_touch_5 is associated with display ADISPLAY_ID_NONE.
+01-01 20:34:28.020   508   544 W InputReader: Device virtio_input_multi_touch_2 is associated with display ADISPLAY_ID_NONE.
+01-01 20:34:28.020   508   544 W InputReader: Device virtio_input_multi_touch_6 is associated with display ADISPLAY_ID_NONE.
+01-01 20:34:28.020   508   544 W InputReader: Device virtio_input_multi_touch_8 is associated with display ADISPLAY_ID_NONE.
+01-01 20:34:28.020   508   544 W InputReader: Device virtio_input_multi_touch_9 is associated with display ADISPLAY_ID_NONE.
+01-01 20:34:28.020   508   544 W InputReader: Device virtio_input_multi_touch_3 is associated with display ADISPLAY_ID_NONE.
+01-01 20:34:28.020   508   544 W InputReader: Device virtio_input_multi_touch_11 is associated with display ADISPLAY_ID_NONE.
+01-01 20:34:28.021   508   545 W system_server: Long monitor contention with owner Binder:508_C (1184) at android.content.res.Configuration com.android.server.wm.ActivityTaskManagerService.getGlobalConfigurationForPid(int)(ActivityTaskManagerService.java:976) waiters=3 in void com.android.server.wm.InputMonitor$UpdateInputWindows.run() for 364ms
+01-01 20:34:28.044   508   544 I InputManager-JNI: Viewport [0] to add: local:8141241408256768, isActive: true
+01-01 20:34:28.047   508   598 I InputReader: Reconfiguring input devices, changes=DISPLAY_INFO |
+01-01 20:34:28.047   508   598 I InputReader: Touch device 'virtio_input_multi_touch_10' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+01-01 20:34:28.047   508   598 I InputReader: Touch device 'virtio_input_multi_touch_7' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+01-01 20:34:28.047   508   598 I InputReader: Touch device 'virtio_input_multi_touch_4' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+01-01 20:34:28.047   508   598 I InputReader: Touch device 'virtio_input_multi_touch_5' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+01-01 20:34:28.047   508   598 I InputReader: Touch device 'virtio_input_multi_touch_2' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+01-01 20:34:28.047   508   598 I InputReader: Device reconfigured: id=7, name='virtio_input_multi_touch_1', size 1080x2340, orientation 0, mode 1, display id 0
+01-01 20:34:28.047   508   598 I InputReader: Touch device 'virtio_input_multi_touch_6' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+01-01 20:34:28.047   508   598 I InputReader: Touch device 'virtio_input_multi_touch_8' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+01-01 20:34:28.047   508   598 I InputReader: Touch device 'virtio_input_multi_touch_9' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+01-01 20:34:28.047   508   598 I InputReader: Touch device 'virtio_input_multi_touch_3' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+01-01 20:34:28.047   508   598 I InputReader: Touch device 'virtio_input_multi_touch_11' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+01-01 20:34:28.049   508   544 D EventSequenceValidator: Transition from ACTIVITY_LAUNCHED to ACTIVITY_CANCELLED
+01-01 20:34:28.087   714   714 D StatusBar: disable<e i a s b h r c s > disable2<q i n >
+01-01 20:34:28.117   508  2554 D HostConnection: HostConnection::get() New Host Connection established 0x761aaf4d3dd0, tid 2554
+01-01 20:34:28.131   508  2554 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0
+01-01 20:34:28.161   508  2554 D EGL_emulation: eglCreateContext: 0x761a9f5625e0: maj 3 min 0 rcv 3
+01-01 20:34:28.162   508  2554 D EGL_emulation: eglMakeCurrent: 0x761a9f5625e0: ver 3 0 (tinfo 0x761a3f60ea90) (first time)
+01-01 20:34:28.172  2459  2459 D LifecycleMonitor: Lifecycle status change: com.prodrums.mobile.MainActivity@636e9b5 in: STOPPED
+01-01 20:34:28.173  2459  2459 V ActivityScenario: Update currentActivityStage to STOPPED, currentActivity=com.prodrums.mobile.MainActivity@636e9b5
+01-01 20:34:28.194  2459  2459 D LifecycleMonitor: Lifecycle status change: com.prodrums.mobile.MainActivity@636e9b5 in: DESTROYED
+01-01 20:34:28.200   298  2553 D goldfish-address-space: claimShared: Ask to claim region [0x3f5348000 0x3f53d4000]
+01-01 20:34:28.216  2459  2459 V ActivityScenario: Update currentActivityStage to DESTROYED, currentActivity=null
+01-01 20:34:28.242  2459  2479 I TestRunner: finished: fotografaCadaKit(com.prodrums.mobile.AppTest)

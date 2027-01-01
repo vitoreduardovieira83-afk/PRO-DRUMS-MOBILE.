@@ -1,0 +1,33 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuite name="com.prodrums.mobile.AppTest" tests="25" failures="0" errors="0" skipped="0" time="549.571" timestamp="2027-01-01T20:41:43" hostname="localhost">
+  <properties>
+    <property name="device" value="emulator-5554 - 11" />
+    <property name="flavor" value="" />
+    <property name="project" value=":app" />
+  </properties>
+  <testcase name="kitDeFotosToqueEmCadaPecaSoa" classname="com.prodrums.mobile.AppTest" time="33.897" />
+  <testcase name="fotografaCadaKit" classname="com.prodrums.mobile.AppTest" time="81.233" />
+  <testcase name="exportaMidi" classname="com.prodrums.mobile.AppTest" time="4.554" />
+  <testcase name="kitDeFotosTemTodosOsArquivos" classname="com.prodrums.mobile.AppTest" time="3.29" />
+  <testcase name="cadaPecaTemAreaDeToqueNaPaisagem" classname="com.prodrums.mobile.AppTest" time="5.272" />
+  <testcase name="cadaKitGuardaSuaPropriaMistura" classname="com.prodrums.mobile.AppTest" time="2.843" />
+  <testcase name="piseiroTemSinoEPedalExtras" classname="com.prodrums.mobile.AppTest" time="6.141" />
+  <testcase name="importaSampleProprio" classname="com.prodrums.mobile.AppTest" time="3.536" />
+  <testcase name="kitDeFotosCabeNaTelaEGuardaMistura" classname="com.prodrums.mobile.AppTest" time="4.046" />
+  <testcase name="todosOsKitsTemSomDiferente" classname="com.prodrums.mobile.AppTest" time="2.84" />
+  <testcase name="rajadaDeBatidasNaoDerruba" classname="com.prodrums.mobile.AppTest" time="4.077" />
+  <testcase name="sinoEPedalForamRetiradosDaTela" classname="com.prodrums.mobile.AppTest" time="2.844" />
+  <testcase name="botoesAbremSemErro" classname="com.prodrums.mobile.AppTest" time="10.046" />
+  <testcase name="multitouchTocaQuatroPecasJuntas" classname="com.prodrums.mobile.AppTest" time="10.663" />
+  <testcase name="cadaPecaRestanteSoaAoToque" classname="com.prodrums.mobile.AppTest" time="114.513" />
+  <testcase name="mostraATelaDeAbertura" classname="com.prodrums.mobile.AppTest" time="4.259" />
+  <testcase name="gravaEReproduz" classname="com.prodrums.mobile.AppTest" time="5.759" />
+  <testcase name="botoesVisiveisEPecasInteirasNaPaisagem" classname="com.prodrums.mobile.AppTest" time="5.529" />
+  <testcase name="abreEmPaisagemOcupandoALargura" classname="com.prodrums.mobile.AppTest" time="4.007" />
+  <testcase name="todosOsKitsSoamEmTodasAsPecas" classname="com.prodrums.mobile.AppTest" time="220.742" />
+  <testcase name="todasAsImagensDosKitsExistem" classname="com.prodrums.mobile.AppTest" time="3.855" />
+  <testcase name="posicaoEAjustesSaoSalvos" classname="com.prodrums.mobile.AppTest" time="3.017" />
+  <testcase name="notasMidiVaoParaAsPecasCertas" classname="com.prodrums.mobile.AppTest" time="2.903" />
+  <testcase name="metronomoSoa" classname="com.prodrums.mobile.AppTest" time="3.579" />
+  <testcase name="intensidadeMudaOVolume" classname="com.prodrums.mobile.AppTest" time="3.953" />
+</testsuite>

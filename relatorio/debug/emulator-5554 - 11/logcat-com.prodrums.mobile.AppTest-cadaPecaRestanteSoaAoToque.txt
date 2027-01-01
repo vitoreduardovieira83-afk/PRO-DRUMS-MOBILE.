@@ -1,0 +1,979 @@
+01-01 20:35:28.557  2459  2479 I TestRunner: started: cadaPecaRestanteSoaAoToque(com.prodrums.mobile.AppTest)
+01-01 20:35:28.609  2459  2479 W Settings: Setting always_finish_activities has moved from android.provider.Settings.System to android.provider.Settings.Global, returning read-only value.
+01-01 20:35:28.616   298   325 D goldfish-address-space: claimShared: Ask to claim region [0x3f0000000 0x3f09a4000]
+01-01 20:35:28.620   508   544 D EventSequenceValidator: Transition from ACTIVITY_FINISHED to INTENT_STARTED
+01-01 20:35:28.622   410   410 I perfetto: ing_service_impl.cc:758 Configured tracing session 21, #sources:1, duration:5000 ms, #buffers:1, total buffer size:4096 KB, total sessions:2, uid:1071 session name: ""
+01-01 20:35:28.622   400   400 I perfetto: probes_producer.cc:230  Ftrace setup (target_buf=21)
+01-01 20:35:28.683   298   325 D goldfish-address-space: claimShared: Ask to claim region [0x3efbb2000 0x3efbb9000]
+01-01 20:35:28.743   508   544 D EventSequenceValidator: Transition from INTENT_STARTED to ACTIVITY_LAUNCHED
+01-01 20:35:28.805   298   325 D goldfish-address-space: claimShared: Ask to claim region [0x3f09a4000 0x3f1348000]
+01-01 20:35:28.841   508  2041 W InputReader: Device virtio_input_multi_touch_10 is associated with display ADISPLAY_ID_NONE.
+01-01 20:35:28.841   508  2041 W InputReader: Device virtio_input_multi_touch_7 is associated with display ADISPLAY_ID_NONE.
+01-01 20:35:28.841   508  2041 W InputReader: Device virtio_input_multi_touch_4 is associated with display ADISPLAY_ID_NONE.
+01-01 20:35:28.841   508  2041 W InputReader: Device virtio_input_multi_touch_5 is associated with display ADISPLAY_ID_NONE.
+01-01 20:35:28.841   508  2041 W InputReader: Device virtio_input_multi_touch_2 is associated with display ADISPLAY_ID_NONE.
+01-01 20:35:28.841   508  2041 W InputReader: Device virtio_input_multi_touch_6 is associated with display ADISPLAY_ID_NONE.
+01-01 20:35:28.841   508  2041 W InputReader: Device virtio_input_multi_touch_8 is associated with display ADISPLAY_ID_NONE.
+01-01 20:35:28.841   508  2041 W InputReader: Device virtio_input_multi_touch_9 is associated with display ADISPLAY_ID_NONE.
+01-01 20:35:28.841   508  2041 W InputReader: Device virtio_input_multi_touch_3 is associated with display ADISPLAY_ID_NONE.
+01-01 20:35:28.841   508  2041 W InputReader: Device virtio_input_multi_touch_11 is associated with display ADISPLAY_ID_NONE.
+01-01 20:35:28.841   508  2041 W InputReader: Device virtio_input_multi_touch_10 is associated with display ADISPLAY_ID_NONE.
+01-01 20:35:28.841   508  2041 W InputReader: Device virtio_input_multi_touch_7 is associated with display ADISPLAY_ID_NONE.
+01-01 20:35:28.841   508  2041 W InputReader: Device virtio_input_multi_touch_4 is associated with display ADISPLAY_ID_NONE.
+01-01 20:35:28.841   508  2041 W InputReader: Device virtio_input_multi_touch_5 is associated with display ADISPLAY_ID_NONE.
+01-01 20:35:28.841   508  2041 W InputReader: Device virtio_input_multi_touch_2 is associated with display ADISPLAY_ID_NONE.
+01-01 20:35:28.841   508  2041 W InputReader: Device virtio_input_multi_touch_6 is associated with display ADISPLAY_ID_NONE.
+01-01 20:35:28.841   508  2041 W InputReader: Device virtio_input_multi_touch_8 is associated with display ADISPLAY_ID_NONE.
+01-01 20:35:28.841   508  2041 W InputReader: Device virtio_input_multi_touch_9 is associated with display ADISPLAY_ID_NONE.
+01-01 20:35:28.841   508  2041 W InputReader: Device virtio_input_multi_touch_3 is associated with display ADISPLAY_ID_NONE.
+01-01 20:35:28.841   508  2041 W InputReader: Device virtio_input_multi_touch_11 is associated with display ADISPLAY_ID_NONE.
+01-01 20:35:28.870  2459  2459 D LifecycleMonitor: Lifecycle status change: com.prodrums.mobile.MainActivity@fd5d636 in: PRE_ON_CREATE
+01-01 20:35:28.870  2459  2459 V ActivityScenario: Activity lifecycle changed event received but ignored because the reported transition was not ON_CREATE while the last known transition was PRE_ON_CREATE
+01-01 20:35:28.876   343   343 E Layer   : [Surface(name=d65cf03 NavigationBar0)/@0x102174f - animation-leash#0] No local sync point found
+01-01 20:35:28.896  2459  2459 D LifecycleMonitor: Lifecycle status change: com.prodrums.mobile.MainActivity@fd5d636 in: CREATED
+01-01 20:35:28.896  2459  2459 V ActivityScenario: Update currentActivityStage to CREATED, currentActivity=com.prodrums.mobile.MainActivity@fd5d636
+01-01 20:35:28.898   298   325 D goldfish-address-space: claimShared: Ask to claim region [0x3ee6b1000 0x3ef055000]
+01-01 20:35:28.899  2459  2459 D LifecycleMonitor: Lifecycle status change: com.prodrums.mobile.MainActivity@fd5d636 in: STARTED
+01-01 20:35:28.899  2459  2459 V ActivityScenario: Update currentActivityStage to STARTED, currentActivity=com.prodrums.mobile.MainActivity@fd5d636
+01-01 20:35:28.899  2459  2459 I AAudio  : AAudioStreamBuilder_openStream() called ----------------------------------------
+01-01 20:35:28.899  2459  2459 I AudioStreamBuilder: rate   =      0, channels  = 2, format   = 5, sharing = EX, dir = OUTPUT
+01-01 20:35:28.899  2459  2459 I AudioStreamBuilder: device =      0, sessionId = -1, perfMode = 12, callback: ON with frames = 0
+01-01 20:35:28.899  2459  2459 I AudioStreamBuilder: usage  =      0, contentType = 0, inputPreset = 0, allowedCapturePolicy = 0
+01-01 20:35:28.899  2459  2459 I AudioStreamBuilder: privacy sensitive = false
+01-01 20:35:28.899  2459  2459 D AudioStreamBuilder: build() EXCLUSIVE sharing mode not supported. Use SHARED.
+01-01 20:35:28.900  2459  2459 D prodrums.mobil: PlayerBase::PlayerBase()
+01-01 20:35:28.900  2459  2459 D AudioStreamTrack: open(), request notificationFrames = -8, frameCount = 0
+01-01 20:35:28.901   508   545 I Choreographer: Skipped 42 frames!  The application may be doing too much work on its main thread.
+01-01 20:35:28.904   298   325 D goldfish-address-space: claimShared: Ask to claim region [0x3efbb9000 0x3efbc0000]
+01-01 20:35:28.906   358   440 W AudioFlinger: createTrack_l(): mismatch between requested flags (00000104) and output flags (00000002)
+01-01 20:35:28.909   358   440 D AudioFlinger: Client defaulted notificationFrames to 882 for frameCount 1956
+01-01 20:35:28.933   358   440 D AF::TrackHandle: OpPlayAudio: track:70 usage:1 not muted
+01-01 20:35:28.939   298   325 D goldfish-address-space: claimShared: Ask to claim region [0x3efbc0000 0x3efbc7000]
+01-01 20:35:28.940  2459  2459 D AudioTrack: createTrack_l(16): AUDIO_OUTPUT_FLAG_FAST denied by server; frameCount 0 -> 1956
+01-01 20:35:28.958  2459  2459 W AudioStreamTrack: open() sampleRate changed from 0 to 44100
+01-01 20:35:28.959  2459  2459 D AAudioStream: setState(s#15) from 0 to 2
+01-01 20:35:28.960   298   325 D goldfish-address-space: claimShared: Ask to claim region [0x3f1348000 0x3f1cec000]
+01-01 20:35:29.002  2459  2459 W AudioStreamTrack: open() flags changed from 0x00000104 to 0x00000000
+01-01 20:35:29.002  2459  2459 W AudioStreamTrack: open() perfMode changed from 12 to 10
+01-01 20:35:29.004   508  2041 I system_server: oneway function results will be dropped but finished with status OK and parcel size 4
+01-01 20:35:29.004   508  2041 I system_server: oneway function results will be dropped but finished with status OK and parcel size 4
+01-01 20:35:29.005  2459  2459 I AAudio  : AAudioStreamBuilder_openStream() returns 0 = AAUDIO_OK for s#15 ----------------
+01-01 20:35:29.034  2459  2459 D AAudio  : AAudioStream_requestStart(s#15) called --------------
+01-01 20:35:29.034  2459  2459 D AAudioStream: setState(s#15) from 2 to 3
+01-01 20:35:29.035   358  2961 W APM::AudioPolicyEngine: getDevicesForStrategy() unknown strategy: -1
+01-01 20:35:29.035   358  2961 W APM::AudioPolicyEngine: getDevicesForStrategy() unknown strategy: -1
+01-01 20:35:29.035  2459  2459 D prodrums.mobil: PlayerBase::start() from IPlayer
+01-01 20:35:29.035  2459  2459 D AAudio  : AAudioStream_requestStart(s#15) returned 0 ---------
+01-01 20:35:29.048  2459  2476 D AudioStreamLegacy: onAudioDeviceUpdate() devId 2 => 2
+01-01 20:35:29.076   508  2039 I system_server: oneway function results will be dropped but finished with status OK and parcel size 4
+01-01 20:35:29.080  2459  3013 D AAudioStream: setState(s#15) from 3 to 4
+01-01 20:35:29.080   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(11)
+01-01 20:35:29.086  2459  2459 D LifecycleMonitor: Lifecycle status change: com.prodrums.mobile.MainActivity@fd5d636 in: RESUMED
+01-01 20:35:29.087  2459  2459 V ActivityScenario: Update currentActivityStage to RESUMED, currentActivity=com.prodrums.mobile.MainActivity@fd5d636
+01-01 20:35:29.168   298   325 D goldfish-address-space: claimShared: Ask to claim region [0x3f1cec000 0x3f2690000]
+01-01 20:35:29.231   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(77)
+01-01 20:35:29.262   508  2554 D HostConnection: HostConnection::get() New Host Connection established 0x761aaf4cd890, tid 2554
+01-01 20:35:29.270   298   325 D goldfish-address-space: claimShared: Ask to claim region [0x3efbc7000 0x3efc53000]
+01-01 20:35:29.272   298  2553 D goldfish-address-space: claimShared: Ask to claim region [0x3effff000 0x3f0000000]
+01-01 20:35:29.284   714  1161 I OpenGLRenderer: Davey! duration=1029ms; Flags=1, IntendedVsync=225588289325, Vsync=225754955985, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=225757885182, AnimationStart=225757885663, PerformTraversalsStart=225757917310, DrawStart=225766265606, SyncQueued=226561412982, SyncStart=226578185668, IssueDrawCommandsStart=226578321911, SwapBuffers=226614253133, FrameCompleted=226634796020, DequeueBufferDuration=17292089, QueueBufferDuration=95422, GpuCompleted=0,
+01-01 20:35:29.287   298  2553 D goldfish-address-space: claimShared: Ask to claim region [0x3eff6c000 0x3eff6d000]
+01-01 20:35:29.288   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(22)
+01-01 20:35:29.307   298  2553 D goldfish-address-space: claimShared: Ask to claim region [0x3eff6d000 0x3eff6e000]
+01-01 20:35:29.330   508  2554 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0
+01-01 20:35:29.331   508  2554 D EGL_emulation: eglCreateContext: 0x761a9f5840e0: maj 3 min 0 rcv 3
+01-01 20:35:29.332   508  2554 D EGL_emulation: eglMakeCurrent: 0x761a9f5840e0: ver 3 0 (tinfo 0x761a3f60ea90) (first time)
+01-01 20:35:29.339   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(22)
+01-01 20:35:29.348   714   714 D StatusBar: disable<e i a s b h r c s > disable2<q i n >
+01-01 20:35:29.369   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:35:29.399   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(19)
+01-01 20:35:29.475   714  1161 I OpenGLRenderer: Davey! duration=1148ms; Flags=1, IntendedVsync=225588289325, Vsync=225754955985, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=225757885182, AnimationStart=225757885663, PerformTraversalsStart=225757917310, DrawStart=226701507928, SyncQueued=226701615799, SyncStart=226702084487, IssueDrawCommandsStart=226702189863, SwapBuffers=226704018125, FrameCompleted=226736989551, DequeueBufferDuration=143443, QueueBufferDuration=368509, GpuCompleted=0,
+01-01 20:35:29.481   714   714 I Choreographer: Skipped 63 frames!  The application may be doing too much work on its main thread.
+01-01 20:35:29.505   298  2553 D goldfish-address-space: claimShared: Ask to claim region [0x3efbc7000 0x3efc53000]
+01-01 20:35:29.524  2459  2471 I prodrums.mobil: Background concurrent copying GC freed 27847(1646KB) AllocSpace objects, 345(129MB) LOS objects, 49% free, 3569KB/7138KB, paused 17us total 492.815ms
+01-01 20:35:29.529   298  2553 D goldfish-address-space: claimShared: Ask to claim region [0x3efc53000 0x3efcdf000]
+01-01 20:35:29.531   714  1161 I OpenGLRenderer: Davey! duration=1100ms; Flags=1, IntendedVsync=225771658983, Vsync=226821658941, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=226831805311, AnimationStart=226831805601, PerformTraversalsStart=226831813243, DrawStart=226861393061, SyncQueued=226861628261, SyncStart=226870171808, IssueDrawCommandsStart=226870266739, SwapBuffers=226871332275, FrameCompleted=226881188957, DequeueBufferDuration=7956463, QueueBufferDuration=244334, GpuCompleted=0,
+01-01 20:35:29.536   298  2553 D goldfish-address-space: claimShared: Ask to claim region [0x3efe0c000 0x3efebc000]
+01-01 20:35:29.556  2459  2473 W System  : A resource failed to call release.
+01-01 20:35:29.556  2459  2473 W System  : A resource failed to call dispose.
+01-01 20:35:29.571   298  2553 D goldfish-address-space: claimShared: Ask to claim region [0x3efcdf000 0x3efd8f000]
+01-01 20:35:29.578   714  1161 I OpenGLRenderer: Davey! duration=1152ms; Flags=1, IntendedVsync=225771658983, Vsync=226821658941, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=226831805311, AnimationStart=226831805601, PerformTraversalsStart=226831813243, DrawStart=226913368074, SyncQueued=226913513180, SyncStart=226917781093, IssueDrawCommandsStart=226917833601, SwapBuffers=226920958903, FrameCompleted=226928402763, DequeueBufferDuration=6725601, QueueBufferDuration=183523, GpuCompleted=0,
+01-01 20:35:29.578   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:35:29.583   508   544 W InputReader: Device virtio_input_multi_touch_10 is associated with display ADISPLAY_ID_NONE.
+01-01 20:35:29.583   508   544 W InputReader: Device virtio_input_multi_touch_7 is associated with display ADISPLAY_ID_NONE.
+01-01 20:35:29.583   508   544 W InputReader: Device virtio_input_multi_touch_4 is associated with display ADISPLAY_ID_NONE.
+01-01 20:35:29.583   508   544 W InputReader: Device virtio_input_multi_touch_5 is associated with display ADISPLAY_ID_NONE.
+01-01 20:35:29.583   508   544 W InputReader: Device virtio_input_multi_touch_2 is associated with display ADISPLAY_ID_NONE.
+01-01 20:35:29.583   508   544 W InputReader: Device virtio_input_multi_touch_6 is associated with display ADISPLAY_ID_NONE.
+01-01 20:35:29.583   508   544 W InputReader: Device virtio_input_multi_touch_8 is associated with display ADISPLAY_ID_NONE.
+01-01 20:35:29.583   508   544 W InputReader: Device virtio_input_multi_touch_9 is associated with display ADISPLAY_ID_NONE.
+01-01 20:35:29.583   508   544 W InputReader: Device virtio_input_multi_touch_3 is associated with display ADISPLAY_ID_NONE.
+01-01 20:35:29.583   508   544 W InputReader: Device virtio_input_multi_touch_11 is associated with display ADISPLAY_ID_NONE.
+01-01 20:35:29.602   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:35:29.625   508   544 I InputManager-JNI: Viewport [0] to add: local:8141241408256768, isActive: true
+01-01 20:35:29.627   508   598 I InputReader: Reconfiguring input devices, changes=DISPLAY_INFO |
+01-01 20:35:29.627   508   598 I InputReader: Touch device 'virtio_input_multi_touch_10' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+01-01 20:35:29.627   508   598 I InputReader: Touch device 'virtio_input_multi_touch_7' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+01-01 20:35:29.627   508   598 I InputReader: Touch device 'virtio_input_multi_touch_4' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+01-01 20:35:29.627   508   598 I InputReader: Touch device 'virtio_input_multi_touch_5' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+01-01 20:35:29.627   508   598 I InputReader: Touch device 'virtio_input_multi_touch_2' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+01-01 20:35:29.627   508   598 I InputReader: Device reconfigured: id=7, name='virtio_input_multi_touch_1', size 1080x2340, orientation 1, mode 1, display id 0
+01-01 20:35:29.627   508   598 I InputReader: Touch device 'virtio_input_multi_touch_6' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+01-01 20:35:29.627   508   598 I InputReader: Touch device 'virtio_input_multi_touch_8' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+01-01 20:35:29.627   508   598 I InputReader: Touch device 'virtio_input_multi_touch_9' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+01-01 20:35:29.627   508   598 I InputReader: Touch device 'virtio_input_multi_touch_3' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+01-01 20:35:29.627   508   598 I InputReader: Touch device 'virtio_input_multi_touch_11' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+01-01 20:35:29.628   508   544 D EventSequenceValidator: Transition from ACTIVITY_LAUNCHED to ACTIVITY_FINISHED
+01-01 20:35:29.631   714   730 I ndroid.systemu: NativeAlloc concurrent copying GC freed 16628(857KB) AllocSpace objects, 2(40KB) LOS objects, 49% free, 7811KB/15MB, paused 12us total 146.364ms
+01-01 20:35:29.634   508   549 D ArtManagerInternalImpl: /data/misc/iorapd/com.prodrums.mobile/43/com.prodrums.mobile.MainActivity/compiled_traces/compiled_trace.pb doesn't exist
+01-01 20:35:29.637   298  2553 D goldfish-address-space: claimShared: Ask to claim region [0x3efc53000 0x3efcdf000]
+01-01 20:35:29.635   508   549 I ActivityTaskManager: Displayed com.prodrums.mobile/.MainActivity: +999ms
+01-01 20:35:29.645   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:35:29.646   298  2553 D goldfish-address-space: claimShared: Ask to claim region [0x3ee6b1000 0x3ef055000]
+01-01 20:35:29.650   298   325 D goldfish-address-space: claimShared: Ask to claim region [0x3eff6e000 0x3eff75000]
+01-01 20:35:29.656   298   325 D goldfish-address-space: claimShared: Ask to claim region [0x3eff75000 0x3eff7c000]
+01-01 20:35:29.692   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:35:29.699   298  2553 D goldfish-address-space: claimShared: Ask to claim region [0x3ef055000 0x3ef9f9000]
+01-01 20:35:29.732   508   518 I system_server: NativeAlloc concurrent copying GC freed 41900(2180KB) AllocSpace objects, 9(372KB) LOS objects, 49% free, 9887KB/19MB, paused 24us total 249.887ms
+01-01 20:35:29.741   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(145)
+01-01 20:35:29.801   298  2553 D goldfish-address-space: claimShared: Ask to claim region [0x3eff7c000 0x3eff83000]
+01-01 20:35:29.819   298  2553 D goldfish-address-space: claimShared: Ask to claim region [0x3eff83000 0x3eff8a000]
+01-01 20:35:29.870   298  2553 D goldfish-address-space: claimShared: Ask to claim region [0x3ef9f9000 0x3efa85000]
+01-01 20:35:29.898   298  2553 D goldfish-address-space: claimShared: Ask to claim region [0x3ed348000 0x3ed494000]
+01-01 20:35:29.907   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(76)
+01-01 20:35:29.952   298  2553 D goldfish-address-space: claimShared: Ask to claim region [0x3ed494000 0x3ed5e0000]
+01-01 20:35:29.960   714   714 D StatusBar: disable<e i a s b h r c s > disable2<q i n >
+01-01 20:35:29.986   298  2553 D goldfish-address-space: claimShared: Ask to claim region [0x3efbc7000 0x3efc53000]
+01-01 20:35:29.993   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:35:30.087   298   325 D goldfish-address-space: claimShared: Ask to claim region [0x3ed5e0000 0x3edf84000]
+01-01 20:35:30.091   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:35:30.092   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(51)
+01-01 20:35:30.099   298   325 D goldfish-address-space: claimShared: Ask to claim region [0x3ec4db000 0x3ece7f000]
+01-01 20:35:30.192   298  2553 D goldfish-address-space: claimShared: Ask to claim region [0x3f2690000 0x3f3034000]
+01-01 20:35:30.199   298   325 D goldfish-address-space: claimShared: Ask to claim region [0x3efcdf000 0x3efd6b000]
+01-01 20:35:30.225   298   325 D goldfish-address-space: claimShared: Ask to claim region [0x3efd6b000 0x3efe1b000]
+01-01 20:35:30.266   298   325 D goldfish-address-space: claimShared: Ask to claim region [0x3ef9f9000 0x3efaa9000]
+01-01 20:35:30.306   714   714 D StatusBar: disable<e i a s b h r c s > disable2<q i n >
+01-01 20:35:30.312   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:35:30.312   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(128)
+01-01 20:35:30.321   298   325 D goldfish-address-space: claimShared: Ask to claim region [0x3ece7f000 0x3ecf2f000]
+01-01 20:35:30.348   298   325 D goldfish-address-space: claimShared: Ask to claim region [0x3efc53000 0x3efcdf000]
+01-01 20:35:30.489   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:35:31.462   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(33)
+01-01 20:35:31.880   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(106)
+01-01 20:35:32.041   508  2041 I system_server: oneway function results will be dropped but finished with status OK and parcel size 4
+01-01 20:35:32.168   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(110)
+01-01 20:35:32.347   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(3)
+01-01 20:35:32.473   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(11)
+01-01 20:35:32.507   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(11)
+01-01 20:35:32.544   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(8)
+01-01 20:35:32.658   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:35:32.700   400   400 I perfetto: probes_producer.cc:329  Producer stop (id=20)
+01-01 20:35:32.702   410   410 I perfetto: ng_service_impl.cc:1948 Tracing session 20 ended, total sessions:1
+01-01 20:35:32.965   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(94)
+01-01 20:35:33.234   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:35:33.256   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:35:33.623   400   400 I perfetto: probes_producer.cc:329  Producer stop (id=21)
+01-01 20:35:33.628   410   410 I perfetto: ng_service_impl.cc:1948 Tracing session 21 ended, total sessions:0
+01-01 20:35:33.628   400   400 I perfetto: ftrace_procfs.cc:183    disabled ftrace
+01-01 20:35:33.896  2522  2538 W System  : A resource failed to call dispose.
+01-01 20:35:33.896  2522  2538 W System  : A resource failed to call release.
+01-01 20:35:34.459   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(22)
+01-01 20:35:34.619   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(22)
+01-01 20:35:34.660   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(11)
+01-01 20:35:34.687   424  2996 D AudioAnalytics: gc(1700, 2000): log size:1700 item map size:17, item map items:1700
+01-01 20:35:34.777   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(33)
+01-01 20:35:35.044   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(35)
+01-01 20:35:35.323   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:35:35.334   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(209)
+01-01 20:35:35.379   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(22)
+01-01 20:35:35.394   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:35:35.428   284  2494 I chatty  : uid=1041(audioserver) HwBinder:284_2 identical 3 lines
+01-01 20:35:35.439   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:35:35.479   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(51)
+01-01 20:35:35.614   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(9)
+01-01 20:35:35.648   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(11)
+01-01 20:35:35.870   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(121)
+01-01 20:35:36.048   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(44)
+01-01 20:35:36.207   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(33)
+01-01 20:35:36.240   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(11)
+01-01 20:35:36.274   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(11)
+01-01 20:35:36.402   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(9)
+01-01 20:35:36.489   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:35:36.530   284  2494 I chatty  : uid=1041(audioserver) HwBinder:284_2 identical 2 lines
+01-01 20:35:36.549   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:35:36.614   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(18)
+01-01 20:35:36.808   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(77)
+01-01 20:35:36.931   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:35:37.112   284  2494 I chatty  : uid=1041(audioserver) HwBinder:284_2 identical 6 lines
+01-01 20:35:37.123   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:35:37.170   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(277)
+01-01 20:35:37.238   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:35:37.281   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(14)
+01-01 20:35:37.350   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:35:37.463   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(33)
+01-01 20:35:37.632   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(22)
+01-01 20:35:37.767   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(109)
+01-01 20:35:37.945   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(35)
+01-01 20:35:38.011   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:35:38.166   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(66)
+01-01 20:35:39.886   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(22)
+01-01 20:35:40.003   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(98)
+01-01 20:35:40.379   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(58)
+01-01 20:35:40.515   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:35:40.537   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:35:40.711   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(62)
+01-01 20:35:41.273   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(51)
+01-01 20:35:41.311   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:35:41.311   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(22)
+01-01 20:35:41.334   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:35:41.410   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:35:41.508   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(57)
+01-01 20:35:41.925   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(55)
+01-01 20:35:42.135   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(55)
+01-01 20:35:42.159   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(11)
+01-01 20:35:42.186   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:35:42.254   284  2494 I chatty  : uid=1041(audioserver) HwBinder:284_2 identical 6 lines
+01-01 20:35:42.266   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:35:42.415   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(86)
+01-01 20:35:42.658   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(154)
+01-01 20:35:42.773   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:35:42.794   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:35:42.924   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(14)
+01-01 20:35:43.177   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(22)
+01-01 20:35:43.515   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(22)
+01-01 20:35:43.540   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:35:43.552   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:35:43.676   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(118)
+01-01 20:35:44.210   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(23)
+01-01 20:35:44.366   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:35:44.577   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:35:44.713   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(22)
+01-01 20:35:45.068   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:35:45.096   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:35:45.116   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(230)
+01-01 20:35:45.141   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:35:45.426   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:35:45.536   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(71)
+01-01 20:35:45.682   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:35:45.858   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(21)
+01-01 20:35:46.018   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(33)
+01-01 20:35:46.171   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(66)
+01-01 20:35:46.259   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(21)
+01-01 20:35:46.292   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(11)
+01-01 20:35:46.502   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:35:46.534   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:35:46.554   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(189)
+01-01 20:35:47.190   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(33)
+01-01 20:35:47.319   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(22)
+01-01 20:35:47.346   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:35:47.416   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(38)
+01-01 20:35:47.450   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(11)
+01-01 20:35:47.599   424  2790 D AudioAnalytics: gc(1700, 2000): log size:1700 item map size:17, item map items:1700
+01-01 20:35:47.641   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:35:47.662   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(168)
+01-01 20:35:48.147   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(40)
+01-01 20:35:48.368   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(13)
+01-01 20:35:48.438   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:35:48.463   284  2494 I chatty  : uid=1041(audioserver) HwBinder:284_2 identical 1 line
+01-01 20:35:48.484   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:35:48.762   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(11)
+01-01 20:35:48.944   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(146)
+01-01 20:35:49.121   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(55)
+01-01 20:35:49.320   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(19)
+01-01 20:35:49.674   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(58)
+01-01 20:35:49.942   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:35:50.007   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(72)
+01-01 20:35:50.219   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:35:50.338   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(73)
+01-01 20:35:51.268   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(42)
+01-01 20:35:51.402   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(39)
+01-01 20:35:51.655   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(11)
+01-01 20:35:51.880   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:35:51.891   284  2494 I chatty  : uid=1041(audioserver) HwBinder:284_2 identical 1 line
+01-01 20:35:51.903   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:35:52.052   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(141)
+01-01 20:35:52.086   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(11)
+01-01 20:35:52.151   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:35:52.162   284  2494 I chatty  : uid=1041(audioserver) HwBinder:284_2 identical 1 line
+01-01 20:35:52.174   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:35:52.368   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(151)
+01-01 20:35:52.509   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(31)
+01-01 20:35:52.646   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(17)
+01-01 20:35:52.768   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(5)
+01-01 20:35:53.060   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(136)
+01-01 20:35:53.138   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(33)
+01-01 20:35:53.167   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:35:53.190   284  2494 I chatty  : uid=1041(audioserver) HwBinder:284_2 identical 2 lines
+01-01 20:35:53.201   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:35:53.271   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(54)
+01-01 20:35:53.480   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:35:53.506   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:35:53.525   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(222)
+01-01 20:35:53.903   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(44)
+01-01 20:35:54.211   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(109)
+01-01 20:35:54.348   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:35:54.500   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(104)
+01-01 20:35:54.657   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:35:54.679   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:35:54.887   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(11)
+01-01 20:35:55.023   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(20)
+01-01 20:35:55.190   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(11)
+01-01 20:35:55.317   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(88)
+01-01 20:35:55.454   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:35:55.477   284  2494 I chatty  : uid=1041(audioserver) HwBinder:284_2 identical 2 lines
+01-01 20:35:55.501   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:35:55.539   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(179)
+01-01 20:35:55.605   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(1)
+01-01 20:35:55.653   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:35:55.675   284  2494 I chatty  : uid=1041(audioserver) HwBinder:284_2 identical 1 line
+01-01 20:35:55.700   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:35:55.937   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(76)
+01-01 20:35:56.385   481   481 E wifi_forwarder: qemu_pipe_open_ns:62: Could not connect to the 'pipe:qemud:wififorward' service: Invalid argument
+01-01 20:35:56.385   481   481 E wifi_forwarder: RemoteConnection failed to initialize: RemoteConnection failed to open pipe
+01-01 20:35:56.402   477   477 E netmgr  : qemu_pipe_open_ns:62: Could not connect to the 'pipe:qemud:network' service: Invalid argument
+01-01 20:35:56.402   477   477 E netmgr  : Failed to open QEMU pipe 'qemud:network': Invalid argument
+01-01 20:35:56.447   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(202)
+01-01 20:35:56.807   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(110)
+01-01 20:35:56.836   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:35:56.845   284  2494 I chatty  : uid=1041(audioserver) HwBinder:284_2 identical 1 line
+01-01 20:35:56.857   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:35:56.921   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(75)
+01-01 20:35:56.936   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:35:57.572   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(28)
+01-01 20:35:57.686   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(84)
+01-01 20:35:58.018   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(55)
+01-01 20:35:58.281   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:35:58.282   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(22)
+01-01 20:35:58.423   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(55)
+01-01 20:35:58.813   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(182)
+01-01 20:35:58.881   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(33)
+01-01 20:35:59.036   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(46)
+01-01 20:35:59.414   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(22)
+01-01 20:35:59.443   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:35:59.459   284  2494 I chatty  : uid=1041(audioserver) HwBinder:284_2 identical 1 line
+01-01 20:35:59.521   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:35:59.522   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(33)
+01-01 20:35:59.538   424  3016 D AudioAnalytics: gc(1700, 2000): log size:1700 item map size:16, item map items:1700
+01-01 20:35:59.634   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(33)
+01-01 20:35:59.744   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(60)
+01-01 20:36:00.001   714   714 D KeyguardClockSwitch: Updating clock: 836
+01-01 20:36:00.054   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(92)
+01-01 20:36:00.204   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(22)
+01-01 20:36:00.359   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(6)
+01-01 20:36:00.383   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(11)
+01-01 20:36:00.505   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(5)
+01-01 20:36:00.674   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(131)
+01-01 20:36:01.077   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(72)
+01-01 20:36:01.277   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(154)
+01-01 20:36:01.363   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(63)
+01-01 20:36:01.561   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(46)
+01-01 20:36:01.865   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(55)
+01-01 20:36:01.935   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(54)
+01-01 20:36:02.075   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:36:02.115   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:36:02.134   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(40)
+01-01 20:36:02.577   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(59)
+01-01 20:36:02.948   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(42)
+01-01 20:36:03.078   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(33)
+01-01 20:36:03.115   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:36:03.207   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(19)
+01-01 20:36:03.240   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(11)
+01-01 20:36:03.396   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(79)
+01-01 20:36:03.453   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(33)
+01-01 20:36:03.496   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:36:03.519   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:36:03.553   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(54)
+01-01 20:36:03.822   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(19)
+01-01 20:36:04.011   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:36:04.110   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(151)
+01-01 20:36:04.157   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(22)
+01-01 20:36:04.237   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(65)
+01-01 20:36:04.746   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(214)
+01-01 20:36:04.804   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:36:04.839   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:36:04.856   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(23)
+01-01 20:36:05.078   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(71)
+01-01 20:36:05.188   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(18)
+01-01 20:36:05.808   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(232)
+01-01 20:36:06.206   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(2)
+01-01 20:36:06.322   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:36:06.400   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(11)
+01-01 20:36:06.516   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(22)
+01-01 20:36:06.782   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(76)
+01-01 20:36:07.082   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(33)
+01-01 20:36:07.117   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(11)
+01-01 20:36:07.225   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(34)
+01-01 20:36:07.424   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(49)
+01-01 20:36:07.779   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(22)
+01-01 20:36:07.804   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:36:07.827   284  2494 I chatty  : uid=1041(audioserver) HwBinder:284_2 identical 2 lines
+01-01 20:36:07.838   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:36:07.902   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(65)
+01-01 20:36:07.936   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(11)
+01-01 20:36:07.950   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:36:07.959   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:36:08.128   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(11)
+01-01 20:36:08.266   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(103)
+01-01 20:36:08.464   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(30)
+01-01 20:36:08.797   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(33)
+01-01 20:36:09.003   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(4)
+01-01 20:36:09.128   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(96)
+01-01 20:36:09.306   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(22)
+01-01 20:36:09.460   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(11)
+01-01 20:36:09.732   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(52)
+01-01 20:36:10.054   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:36:10.095   284  2494 I chatty  : uid=1041(audioserver) HwBinder:284_2 identical 3 lines
+01-01 20:36:10.106   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:36:10.214   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(346)
+01-01 20:36:10.543   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(22)
+01-01 20:36:10.844   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(11)
+01-01 20:36:11.005   424  2997 D AudioAnalytics: gc(1700, 2000): log size:1700 item map size:11, item map items:1700
+01-01 20:36:11.056   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:36:11.075   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(197)
+01-01 20:36:11.575   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(42)
+01-01 20:36:11.705   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(40)
+01-01 20:36:11.846   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(19)
+01-01 20:36:11.881   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(11)
+01-01 20:36:11.980   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(77)
+01-01 20:36:12.087   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(11)
+01-01 20:36:12.275   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(55)
+01-01 20:36:12.423   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(11)
+01-01 20:36:12.551   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(33)
+01-01 20:36:12.699   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(43)
+01-01 20:36:12.831   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(11)
+01-01 20:36:13.004   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:36:13.100   284  2494 I chatty  : uid=1041(audioserver) HwBinder:284_2 identical 6 lines
+01-01 20:36:13.112   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:36:13.276   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(292)
+01-01 20:36:13.422   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:36:13.475   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(131)
+01-01 20:36:13.552   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(11)
+01-01 20:36:13.723   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(22)
+01-01 20:36:13.897   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:36:13.934   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:36:13.976   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(205)
+01-01 20:36:14.397   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(144)
+01-01 20:36:14.570   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:36:14.670   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(32)
+01-01 20:36:14.729   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(44)
+01-01 20:36:15.045   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(22)
+01-01 20:36:15.190   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(11)
+01-01 20:36:15.282   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(18)
+01-01 20:36:15.327   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:36:15.462   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(11)
+01-01 20:36:15.661   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:36:15.767   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(225)
+01-01 20:36:16.153   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(57)
+01-01 20:36:16.298   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(91)
+01-01 20:36:16.526   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:36:16.552   284  2494 I chatty  : uid=1041(audioserver) HwBinder:284_2 identical 1 line
+01-01 20:36:16.567   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:36:16.586   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(34)
+01-01 20:36:17.029   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(22)
+01-01 20:36:17.250   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(164)
+01-01 20:36:17.604   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(99)
+01-01 20:36:18.167   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(58)
+01-01 20:36:18.290   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(90)
+01-01 20:36:18.879   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(33)
+01-01 20:36:18.939   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:36:18.950   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:36:19.010   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(67)
+01-01 20:36:19.187   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(77)
+01-01 20:36:19.338   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(2)
+01-01 20:36:19.395   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(33)
+01-01 20:36:19.507   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(56)
+01-01 20:36:19.906   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(33)
+01-01 20:36:20.039   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(105)
+01-01 20:36:20.415   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(67)
+01-01 20:36:20.769   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(89)
+01-01 20:36:21.013   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(70)
+01-01 20:36:21.427   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(17)
+01-01 20:36:21.486   424  2790 D AudioAnalytics: gc(1700, 2000): log size:1700 item map size:5, item map items:1700
+01-01 20:36:21.499   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(51)
+01-01 20:36:21.900   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(44)
+01-01 20:36:22.009   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(71)
+01-01 20:36:22.119   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(25)
+01-01 20:36:22.758   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(61)
+01-01 20:36:22.792   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(11)
+01-01 20:36:22.894   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(68)
+01-01 20:36:23.059   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(22)
+01-01 20:36:23.096   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(6)
+01-01 20:36:23.137   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(10)
+01-01 20:36:23.412   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:36:23.469   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(92)
+01-01 20:36:23.881   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(21)
+01-01 20:36:23.914   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(11)
+01-01 20:36:23.959   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(22)
+01-01 20:36:24.000   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(6)
+01-01 20:36:24.465   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(74)
+01-01 20:36:24.620   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(10)
+01-01 20:36:24.659   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(11)
+01-01 20:36:24.711   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:36:24.722   284  2494 I chatty  : uid=1041(audioserver) HwBinder:284_2 identical 1 line
+01-01 20:36:24.734   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:36:24.776   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(73)
+01-01 20:36:25.917   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(20)
+01-01 20:36:26.036   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(11)
+01-01 20:36:26.302   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(16)
+01-01 20:36:26.470   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(33)
+01-01 20:36:26.524   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(8)
+01-01 20:36:26.939   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:36:26.950   284  2494 I chatty  : uid=1041(audioserver) HwBinder:284_2 identical 1 line
+01-01 20:36:26.961   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:36:27.032   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(106)
+01-01 20:36:27.586   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(89)
+01-01 20:36:27.589  1414  1908 I Dialer  : OmtpVvmCarrierCfgHlpr - OmtpEvent:CONFIG_STATUS_SMS_TIME_OUT
+01-01 20:36:27.590  1414  1414 I Dialer  : RetryPolicy - discarding deferred status: configuration_state=4
+01-01 20:36:27.592  1414  1414 I Dialer  : VvmTaskExecutor - no more tasks, stopping service if no task are added in 5000 millis
+01-01 20:36:27.604  1414  1414 I Dialer  : VvmTaskReceiver - task received
+01-01 20:36:27.604  1414  1414 I Dialer  : VvmTaskReceiver - TaskExecutor already running
+01-01 20:36:27.605  1414  1414 I Dialer  : Task.createTask - create task:com.android.voicemail.impl.ActivationTask
+01-01 20:36:27.605  1414  1414 I Dialer  : RetryPolicy - retry #4 for com.android.voicemail.impl.ActivationTask@4b45635 queued, executing in 5000
+01-01 20:36:27.605  1414  1414 I Dialer  : VvmTaskExecutor - com.android.voicemail.impl.ActivationTask@4b45635 added
+01-01 20:36:27.605  1414  1414 I Dialer  : VvmTaskExecutor - minimal wait time:5000
+01-01 20:36:27.605  1414  1414 I Dialer  : VvmTaskExecutor - sleep for 5000 millis
+01-01 20:36:28.551   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(11)
+01-01 20:36:28.598   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(22)
+01-01 20:36:28.799   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(121)
+01-01 20:36:28.841   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:36:28.841   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(11)
+01-01 20:36:28.935   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(43)
+01-01 20:36:29.256   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(15)
+01-01 20:36:29.310   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(21)
+01-01 20:36:29.344   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(11)
+01-01 20:36:29.502   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(10)
+01-01 20:36:29.599   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(77)
+01-01 20:36:30.095   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(121)
+01-01 20:36:30.265   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(61)
+01-01 20:36:30.662   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(33)
+01-01 20:36:31.193   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(63)
+01-01 20:36:31.531   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(11)
+01-01 20:36:31.589   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(11)
+01-01 20:36:31.717   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(32)
+01-01 20:36:31.894   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(87)
+01-01 20:36:31.928   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(11)
+01-01 20:36:31.942   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:36:31.951   284  2494 I chatty  : uid=1041(audioserver) HwBinder:284_2 identical 1 line
+01-01 20:36:32.090   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:36:32.122   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(133)
+01-01 20:36:32.214   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:36:32.280   284  2494 I chatty  : uid=1041(audioserver) HwBinder:284_2 identical 3 lines
+01-01 20:36:32.479   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:36:32.539   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(33)
+01-01 20:36:32.554   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:36:32.581   284  2494 I chatty  : uid=1041(audioserver) HwBinder:284_2 identical 3 lines
+01-01 20:36:32.592   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:36:32.631   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(33)
+01-01 20:36:32.647  1414  1908 I Dialer  : VvmTaskExecutor - executing task com.android.voicemail.impl.ActivationTask@4b45635
+01-01 20:36:32.648  1414  1908 I Dialer  : PreOMigrationHandler - ComponentInfo{com.android.phone/com.android.services.telephony.TelephonyConnectionService}, ***, UserHandle{0} already migrated
+01-01 20:36:32.658  1607  1651 I VoicemailNotifier: receivers for android.intent.action.PROVIDER_CHANGED :[]
+01-01 20:36:32.659  1414  1908 I Dialer  : VvmActivationTask - VVM content provider configured - vvm_type_cvvm
+01-01 20:36:32.659  1414  1908 I Dialer  : OmtpVvmCarrierCfgHlpr - OmtpEvent:CONFIG_ACTIVATING
+01-01 20:36:32.677  1607  1651 I VoicemailNotifier: receivers for android.intent.action.PROVIDER_CHANGED :[]
+01-01 20:36:32.680  1034  1313 D SmsNumberUtils: enter filterDestAddr. destAddr="[BajqU4K5_YhSYbs-7QUn0dOwcmI]"
+01-01 20:36:32.681  1034  1313 D SmsNumberUtils: destAddr is not formatted.
+01-01 20:36:32.681  1034  1313 D SmsNumberUtils: leave filterDestAddr, new destAddr="[BajqU4K5_YhSYbs-7QUn0dOwcmI]"
+01-01 20:36:32.876   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(19)
+01-01 20:36:33.275   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(20)
+01-01 20:36:33.422   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:36:33.565   284  2494 I chatty  : uid=1041(audioserver) HwBinder:284_2 identical 1 line
+01-01 20:36:33.577   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:36:33.698   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(208)
+01-01 20:36:33.816   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:36:33.849   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(63)
+01-01 20:36:33.937   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(58)
+01-01 20:36:34.104   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:36:34.215   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(55)
+01-01 20:36:34.292   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(31)
+01-01 20:36:34.405   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:36:34.934   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(59)
+01-01 20:36:34.979   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(22)
+01-01 20:36:35.044   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(18)
+01-01 20:36:35.237   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:36:35.248   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:36:35.287   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(37)
+01-01 20:36:35.354   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(2)
+01-01 20:36:35.532   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(31)
+01-01 20:36:35.682   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(1)
+01-01 20:36:35.774   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(56)
+01-01 20:36:36.062   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(76)
+01-01 20:36:36.215   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(14)
+01-01 20:36:36.261   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(22)
+01-01 20:36:36.295   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(11)
+01-01 20:36:36.349   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(26)
+01-01 20:36:36.571   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(44)
+01-01 20:36:36.605   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(11)
+01-01 20:36:37.017   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(12)
+01-01 20:36:37.058   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(14)
+01-01 20:36:37.390   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(51)
+01-01 20:36:37.932   424  2790 D AudioAnalytics: gc(1700, 2000): log size:1700 item map size:3, item map items:1700
+01-01 20:36:38.041   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(55)
+01-01 20:36:38.116   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(11)
+01-01 20:36:38.209   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(57)
+01-01 20:36:38.275   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(5)
+01-01 20:36:38.474   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(62)
+01-01 20:36:39.259   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:36:39.296   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(42)
+01-01 20:36:39.492   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(41)
+01-01 20:36:39.807   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:36:40.002   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(52)
+01-01 20:36:40.603   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(11)
+01-01 20:36:40.830   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(143)
+01-01 20:36:40.864   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(11)
+01-01 20:36:40.879   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:36:40.888   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:36:40.997   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(79)
+01-01 20:36:41.610   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(143)
+01-01 20:36:41.647   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(11)
+01-01 20:36:41.772   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(32)
+01-01 20:36:41.983   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(33)
+01-01 20:36:42.018   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:36:42.613   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(77)
+01-01 20:36:42.914   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(79)
+01-01 20:36:42.990   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(47)
+01-01 20:36:43.369   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(11)
+01-01 20:36:43.623   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(8)
+01-01 20:36:43.772   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(125)
+01-01 20:36:43.941   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(14)
+01-01 20:36:44.228   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(50)
+01-01 20:36:44.307   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:36:44.395   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(10)
+01-01 20:36:44.465   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(11)
+01-01 20:36:44.543   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(11)
+01-01 20:36:44.570   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:36:44.581   284  2494 I chatty  : uid=1041(audioserver) HwBinder:284_2 identical 1 line
+01-01 20:36:44.592   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:36:44.693   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(122)
+01-01 20:36:45.126   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(20)
+01-01 20:36:45.269   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(104)
+01-01 20:36:45.471   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(35)
+01-01 20:36:45.852   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(55)
+01-01 20:36:46.002   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(6)
+01-01 20:36:46.352   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(11)
+01-01 20:36:46.386   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(11)
+01-01 20:36:46.530   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(77)
+01-01 20:36:46.691   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(22)
+01-01 20:36:46.783   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(22)
+01-01 20:36:47.185   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(222)
+01-01 20:36:47.219   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(11)
+01-01 20:36:47.233   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:36:47.289   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(27)
+01-01 20:36:47.621   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(6)
+01-01 20:36:47.814   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(22)
+01-01 20:36:47.860   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(14)
+01-01 20:36:48.223   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(22)
+01-01 20:36:48.345   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(93)
+01-01 20:36:48.634   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(54)
+01-01 20:36:48.730   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(11)
+01-01 20:36:48.867   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(66)
+01-01 20:36:48.895   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:36:48.904   284  2494 I chatty  : uid=1041(audioserver) HwBinder:284_2 identical 1 line
+01-01 20:36:48.917   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:36:49.009   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(105)
+01-01 20:36:49.210   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(43)
+01-01 20:36:49.540   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(70)
+01-01 20:36:50.230   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(66)
+01-01 20:36:50.250   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:36:50.292   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(4)
+01-01 20:36:50.524   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(11)
+01-01 20:36:50.821   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(43)
+01-01 20:36:50.942   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(66)
+01-01 20:36:51.132   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:36:51.190   284  2494 I chatty  : uid=1041(audioserver) HwBinder:284_2 identical 2 lines
+01-01 20:36:51.213   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:36:51.244   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(247)
+01-01 20:36:51.349   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:36:51.587   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(87)
+01-01 20:36:51.610   424  2997 D AudioAnalytics: gc(1700, 2000): log size:1700 item map size:1, item map items:1700
+01-01 20:36:51.750   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(44)
+01-01 20:36:51.907   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(66)
+01-01 20:36:52.029   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(55)
+01-01 20:36:52.076   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(22)
+01-01 20:36:52.284   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(155)
+01-01 20:36:52.575   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(11)
+01-01 20:36:52.718   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(22)
+01-01 20:36:52.765   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(22)
+01-01 20:36:52.979   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:36:53.258   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(160)
+01-01 20:36:53.736   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(44)
+01-01 20:36:53.762   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:36:53.899   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(56)
+01-01 20:36:53.975   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:36:53.988   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:36:54.033   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(92)
+01-01 20:36:54.321   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(55)
+01-01 20:36:54.389   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(1)
+01-01 20:36:55.762   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(44)
+01-01 20:36:55.798   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(11)
+01-01 20:36:55.914   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(97)
+01-01 20:36:56.246   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(6)
+01-01 20:36:56.469   477   477 E netmgr  : qemu_pipe_open_ns:62: Could not connect to the 'pipe:qemud:network' service: Invalid argument
+01-01 20:36:56.469   477   477 E netmgr  : Failed to open QEMU pipe 'qemud:network': Invalid argument
+01-01 20:36:56.469   481   481 E wifi_forwarder: qemu_pipe_open_ns:62: Could not connect to the 'pipe:qemud:wififorward' service: Invalid argument
+01-01 20:36:56.469   481   481 E wifi_forwarder: RemoteConnection failed to initialize: RemoteConnection failed to open pipe
+01-01 20:36:56.578   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(63)
+01-01 20:36:56.804   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(11)
+01-01 20:36:57.060   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(159)
+01-01 20:36:57.163   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(33)
+01-01 20:36:57.203   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(11)
+01-01 20:36:57.330   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(11)
+01-01 20:36:57.426   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(22)
+01-01 20:36:57.463   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:36:57.474   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:36:57.539   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(60)
+01-01 20:36:57.565   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:36:57.576   284  2494 I chatty  : uid=1041(audioserver) HwBinder:284_2 identical 1 line
+01-01 20:36:57.584   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:36:57.640   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(24)
+01-01 20:36:57.967   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(33)
+01-01 20:36:58.755   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(22)
+01-01 20:36:58.791   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(10)
+01-01 20:36:58.990   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(64)
+01-01 20:36:59.943   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(95)
+01-01 20:37:00.001   714   714 D KeyguardClockSwitch: Updating clock: 837
+01-01 20:37:00.025   714   714 D KeyguardClockSwitch: Updating clock: 837
+01-01 20:37:01.232   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:37:01.250   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:37:01.270   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(53)
+01-01 20:37:01.448   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(22)
+01-01 20:37:01.699   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(98)
+01-01 20:37:01.732   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(11)
+01-01 20:37:01.858   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(33)
+01-01 20:37:01.982   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(17)
+01-01 20:37:02.008   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:37:02.020   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:37:02.290   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(156)
+01-01 20:37:02.378   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(22)
+01-01 20:37:02.488   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(88)
+01-01 20:37:02.784   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(22)
+01-01 20:37:02.822   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:37:02.832   284  2494 I chatty  : uid=1041(audioserver) HwBinder:284_2 identical 1 line
+01-01 20:37:02.843   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:37:02.952   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(78)
+01-01 20:37:03.018   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(35)
+01-01 20:37:03.129   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(33)
+01-01 20:37:03.446   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(18)
+01-01 20:37:03.494   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(19)
+01-01 20:37:03.510   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:37:03.521   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:37:03.624   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(93)
+01-01 20:37:04.190   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(11)
+01-01 20:37:04.383   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(97)
+01-01 20:37:04.479   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(77)
+01-01 20:37:04.840   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(44)
+01-01 20:37:04.902   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:37:04.929   284  2494 I chatty  : uid=1041(audioserver) HwBinder:284_2 identical 2 lines
+01-01 20:37:04.950   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:37:04.978   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(46)
+01-01 20:37:05.111   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(26)
+01-01 20:37:05.175   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(11)
+01-01 20:37:05.284   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(88)
+01-01 20:37:05.408   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(14)
+01-01 20:37:05.691   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(11)
+01-01 20:37:05.724   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(11)
+01-01 20:37:05.817   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(17)
+01-01 20:37:05.961   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(119)
+01-01 20:37:06.183   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(23)
+01-01 20:37:06.575   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(11)
+01-01 20:37:06.689   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(41)
+01-01 20:37:06.762   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(35)
+01-01 20:37:06.825   424   576 D AudioAnalytics: gc(1700, 2000): log size:1700 item map size:1, item map items:1700
+01-01 20:37:06.847   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(46)
+01-01 20:37:07.321   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(121)
+01-01 20:37:07.559   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(138)
+01-01 20:37:07.621   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(44)
+01-01 20:37:07.666   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(11)
+01-01 20:37:08.573   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(102)
+01-01 20:37:08.858   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(33)
+01-01 20:37:09.198   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:37:09.211   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:37:09.327   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(291)
+01-01 20:37:09.552   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(5)
+01-01 20:37:10.098   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(142)
+01-01 20:37:10.143   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(22)
+01-01 20:37:10.259   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(58)
+01-01 20:37:10.280   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:37:10.289   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:37:10.344   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(13)
+01-01 20:37:10.476   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(43)
+01-01 20:37:10.878   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:37:11.251   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(44)
+01-01 20:37:11.825   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(11)
+01-01 20:37:11.979   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(22)
+01-01 20:37:12.155   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(68)
+01-01 20:37:12.217   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(11)
+01-01 20:37:12.315   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(77)
+01-01 20:37:12.350   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(11)
+01-01 20:37:12.511   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:37:12.522   284  2494 I chatty  : uid=1041(audioserver) HwBinder:284_2 identical 1 line
+01-01 20:37:12.539   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:37:12.557   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(136)
+01-01 20:37:12.866   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(126)
+01-01 20:37:13.265   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(33)
+01-01 20:37:13.533   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:37:13.548   284  2494 I chatty  : uid=1041(audioserver) HwBinder:284_2 identical 1 line
+01-01 20:37:13.558   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:37:13.597   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(34)
+01-01 20:37:13.794   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(11)
+01-01 20:37:13.998   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(77)
+01-01 20:37:14.084   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(20)
+01-01 20:37:14.129   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(22)
+01-01 20:37:14.217   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(27)
+01-01 20:37:14.283   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(24)
+01-01 20:37:14.770   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(153)
+01-01 20:37:14.949   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(60)
+01-01 20:37:15.563   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(22)
+01-01 20:37:15.601   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(11)
+01-01 20:37:15.839   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(97)
+01-01 20:37:16.229   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(141)
+01-01 20:37:16.290   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(4)
+01-01 20:37:16.318   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:37:16.340   284  2494 I chatty  : uid=1041(audioserver) HwBinder:284_2 identical 2 lines
+01-01 20:37:16.351   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:37:16.552   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(142)
+01-01 20:37:16.966   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(194)
+01-01 20:37:17.131   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(51)
+01-01 20:37:17.249   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(96)
+01-01 20:37:17.487   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(48)
+01-01 20:37:17.586   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(56)
+01-01 20:37:17.794   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(13)
+01-01 20:37:17.922   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(55)
+01-01 20:37:18.045   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(68)
+01-01 20:37:18.535   424   436 D AudioAnalytics: gc(1700, 2000): log size:1700 item map size:1, item map items:1700
+01-01 20:37:18.554   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(7)
+01-01 20:37:18.806   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(11)
+01-01 20:37:19.065   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(199)
+01-01 20:37:19.088   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:37:19.282   284  2494 I chatty  : uid=1041(audioserver) HwBinder:284_2 identical 3 lines
+01-01 20:37:19.293   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:37:19.350   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(46)
+01-01 20:37:19.385   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(10)
+01-01 20:37:19.400   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:37:19.420   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:37:19.875   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(50)
+01-01 20:37:19.904   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(5)
+01-01 20:37:20.273   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(11)
+01-01 20:37:20.308   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(11)
+01-01 20:37:20.458   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(127)
+01-01 20:37:20.705   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(11)
+01-01 20:37:20.790   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(60)
+01-01 20:37:21.254   358   442 D AudioFlinger: mixer(0x770ef98b8040) throttle end: throttle time(158)
+01-01 20:37:21.580   508   544 D EventSequenceValidator: Transition from ACTIVITY_FINISHED to INTENT_STARTED
+01-01 20:37:21.587   508   544 D EventSequenceValidator: Transition from INTENT_STARTED to ACTIVITY_LAUNCHED
+01-01 20:37:21.612  2459  2459 D AAudio  : AAudioStream_requestStop(s#15) called
+01-01 20:37:21.612  2459  2459 D AAudioStream: setState(s#15) from 4 to 9
+01-01 20:37:21.612  2459  2459 D AudioTrack: stop(30): called with 4732812 frames delivered
+01-01 20:37:21.612  2459  2459 D prodrums.mobil: PlayerBase::stop() from IPlayer
+01-01 20:37:21.612  2459  2459 D AAudio  : AAudioStream_close(s#15) called ---------------
+01-01 20:37:21.612  2459  2459 D AAudioStream: setState(s#15) from 9 to 11
+01-01 20:37:21.612  2459  2459 D AAudioStream: setState(s#15) from 11 to 12
+01-01 20:37:21.613  2459  2459 D AAudio  : AAudioStream_close(s#15) returned 0 ---------
+01-01 20:37:21.613  2459  2459 D LifecycleMonitor: Lifecycle status change: com.prodrums.mobile.MainActivity@fd5d636 in: PAUSED
+01-01 20:37:21.614  2459  2459 V ActivityScenario: Update currentActivityStage to PAUSED, currentActivity=com.prodrums.mobile.MainActivity@fd5d636
+01-01 20:37:21.615   508   993 W InputReader: Device virtio_input_multi_touch_10 is associated with display ADISPLAY_ID_NONE.
+01-01 20:37:21.615   508   993 W InputReader: Device virtio_input_multi_touch_7 is associated with display ADISPLAY_ID_NONE.
+01-01 20:37:21.615   508   993 W InputReader: Device virtio_input_multi_touch_4 is associated with display ADISPLAY_ID_NONE.
+01-01 20:37:21.615   508   993 W InputReader: Device virtio_input_multi_touch_5 is associated with display ADISPLAY_ID_NONE.
+01-01 20:37:21.615   508   993 W InputReader: Device virtio_input_multi_touch_2 is associated with display ADISPLAY_ID_NONE.
+01-01 20:37:21.615   508   993 W InputReader: Device virtio_input_multi_touch_6 is associated with display ADISPLAY_ID_NONE.
+01-01 20:37:21.615   508   993 W InputReader: Device virtio_input_multi_touch_8 is associated with display ADISPLAY_ID_NONE.
+01-01 20:37:21.615   508   993 W InputReader: Device virtio_input_multi_touch_9 is associated with display ADISPLAY_ID_NONE.
+01-01 20:37:21.615   508   993 W InputReader: Device virtio_input_multi_touch_3 is associated with display ADISPLAY_ID_NONE.
+01-01 20:37:21.615   508   993 W InputReader: Device virtio_input_multi_touch_11 is associated with display ADISPLAY_ID_NONE.
+01-01 20:37:21.615   508   993 W InputReader: Device virtio_input_multi_touch_10 is associated with display ADISPLAY_ID_NONE.
+01-01 20:37:21.615   508   993 W InputReader: Device virtio_input_multi_touch_7 is associated with display ADISPLAY_ID_NONE.
+01-01 20:37:21.615   508   993 W InputReader: Device virtio_input_multi_touch_4 is associated with display ADISPLAY_ID_NONE.
+01-01 20:37:21.615   508   993 W InputReader: Device virtio_input_multi_touch_5 is associated with display ADISPLAY_ID_NONE.
+01-01 20:37:21.615   508   993 W InputReader: Device virtio_input_multi_touch_2 is associated with display ADISPLAY_ID_NONE.
+01-01 20:37:21.615   508   993 W InputReader: Device virtio_input_multi_touch_6 is associated with display ADISPLAY_ID_NONE.
+01-01 20:37:21.615   508   993 W InputReader: Device virtio_input_multi_touch_8 is associated with display ADISPLAY_ID_NONE.
+01-01 20:37:21.615   508   993 W InputReader: Device virtio_input_multi_touch_9 is associated with display ADISPLAY_ID_NONE.
+01-01 20:37:21.615   508   993 W InputReader: Device virtio_input_multi_touch_3 is associated with display ADISPLAY_ID_NONE.
+01-01 20:37:21.615   508   993 W InputReader: Device virtio_input_multi_touch_11 is associated with display ADISPLAY_ID_NONE.
+01-01 20:37:21.654   358   438 W APM::AudioPolicyEngine: getDevicesForStrategy() unknown strategy: -1
+01-01 20:37:21.654   358   438 W APM::AudioPolicyEngine: getDevicesForStrategy() unknown strategy: -1
+01-01 20:37:21.654   508   692 I system_server: oneway function results will be dropped but finished with status OK and parcel size 4
+01-01 20:37:21.690   298   325 D goldfish-address-space: claimShared: Ask to claim region [0x3ecf2f000 0x3ed8d3000]
+01-01 20:37:21.721   298   325 D goldfish-address-space: claimShared: Ask to claim region [0x3ed8d3000 0x3ee277000]
+01-01 20:37:21.728   298   325 D goldfish-address-space: claimShared: Ask to claim region [0x3ee277000 0x3eec1b000]
+01-01 20:37:21.730   298   325 D goldfish-address-space: claimShared: Ask to claim region [0x3f3034000 0x3f39d8000]
+01-01 20:37:21.780   508   536 W InputReader: Device virtio_input_multi_touch_10 is associated with display ADISPLAY_ID_NONE.
+01-01 20:37:21.780   508   536 W InputReader: Device virtio_input_multi_touch_7 is associated with display ADISPLAY_ID_NONE.
+01-01 20:37:21.780   508   536 W InputReader: Device virtio_input_multi_touch_4 is associated with display ADISPLAY_ID_NONE.
+01-01 20:37:21.780   508   536 W InputReader: Device virtio_input_multi_touch_5 is associated with display ADISPLAY_ID_NONE.
+01-01 20:37:21.780   508   536 W InputReader: Device virtio_input_multi_touch_2 is associated with display ADISPLAY_ID_NONE.
+01-01 20:37:21.780   508   536 W InputReader: Device virtio_input_multi_touch_6 is associated with display ADISPLAY_ID_NONE.
+01-01 20:37:21.780   508   536 W InputReader: Device virtio_input_multi_touch_8 is associated with display ADISPLAY_ID_NONE.
+01-01 20:37:21.780   508   536 W InputReader: Device virtio_input_multi_touch_9 is associated with display ADISPLAY_ID_NONE.
+01-01 20:37:21.780   508   536 W InputReader: Device virtio_input_multi_touch_3 is associated with display ADISPLAY_ID_NONE.
+01-01 20:37:21.780   508   536 W InputReader: Device virtio_input_multi_touch_11 is associated with display ADISPLAY_ID_NONE.
+01-01 20:37:21.780   508   536 W InputReader: Device virtio_input_multi_touch_10 is associated with display ADISPLAY_ID_NONE.
+01-01 20:37:21.780   508   536 W InputReader: Device virtio_input_multi_touch_7 is associated with display ADISPLAY_ID_NONE.
+01-01 20:37:21.780   508   536 W InputReader: Device virtio_input_multi_touch_4 is associated with display ADISPLAY_ID_NONE.
+01-01 20:37:21.780   508   536 W InputReader: Device virtio_input_multi_touch_5 is associated with display ADISPLAY_ID_NONE.
+01-01 20:37:21.780   508   536 W InputReader: Device virtio_input_multi_touch_2 is associated with display ADISPLAY_ID_NONE.
+01-01 20:37:21.780   508   536 W InputReader: Device virtio_input_multi_touch_6 is associated with display ADISPLAY_ID_NONE.
+01-01 20:37:21.780   508   536 W InputReader: Device virtio_input_multi_touch_8 is associated with display ADISPLAY_ID_NONE.
+01-01 20:37:21.780   508   536 W InputReader: Device virtio_input_multi_touch_9 is associated with display ADISPLAY_ID_NONE.
+01-01 20:37:21.780   508   536 W InputReader: Device virtio_input_multi_touch_3 is associated with display ADISPLAY_ID_NONE.
+01-01 20:37:21.780   508   536 W InputReader: Device virtio_input_multi_touch_11 is associated with display ADISPLAY_ID_NONE.
+01-01 20:37:21.781   508   544 D EventSequenceValidator: Transition from ACTIVITY_LAUNCHED to ACTIVITY_CANCELLED
+01-01 20:37:21.899   298   325 D goldfish-address-space: claimShared: Ask to claim region [0x3f0000000 0x3f09a4000]
+01-01 20:37:22.063   298   325 D goldfish-address-space: claimShared: Ask to claim region [0x3ecf2f000 0x3ed8d3000]
+01-01 20:37:22.083   298   325 D goldfish-address-space: claimShared: Ask to claim region [0x3f09a4000 0x3f1348000]
+01-01 20:37:22.287   298   325 D goldfish-address-space: claimShared: Ask to claim region [0x3f1348000 0x3f1cec000]
+01-01 20:37:22.526   714   871 D EglHelper: createEglContext start
+01-01 20:37:22.540   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:37:22.555   284  2494 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+01-01 20:37:22.570   508   544 W InputReader: Device virtio_input_multi_touch_10 is associated with display ADISPLAY_ID_NONE.
+01-01 20:37:22.570   508   544 W InputReader: Device virtio_input_multi_touch_7 is associated with display ADISPLAY_ID_NONE.
+01-01 20:37:22.570   508   544 W InputReader: Device virtio_input_multi_touch_4 is associated with display ADISPLAY_ID_NONE.
+01-01 20:37:22.570   508   544 W InputReader: Device virtio_input_multi_touch_5 is associated with display ADISPLAY_ID_NONE.
+01-01 20:37:22.570   508   544 W InputReader: Device virtio_input_multi_touch_2 is associated with display ADISPLAY_ID_NONE.
+01-01 20:37:22.570   508   544 W InputReader: Device virtio_input_multi_touch_6 is associated with display ADISPLAY_ID_NONE.
+01-01 20:37:22.570   508   544 W InputReader: Device virtio_input_multi_touch_8 is associated with display ADISPLAY_ID_NONE.
+01-01 20:37:22.570   508   544 W InputReader: Device virtio_input_multi_touch_9 is associated with display ADISPLAY_ID_NONE.
+01-01 20:37:22.570   508   544 W InputReader: Device virtio_input_multi_touch_3 is associated with display ADISPLAY_ID_NONE.
+01-01 20:37:22.570   508   544 W InputReader: Device virtio_input_multi_touch_11 is associated with display ADISPLAY_ID_NONE.
+01-01 20:37:22.589   508   544 I InputManager-JNI: Viewport [0] to add: local:8141241408256768, isActive: true
+01-01 20:37:22.591   508   598 I InputReader: Reconfiguring input devices, changes=DISPLAY_INFO |
+01-01 20:37:22.591   508   598 I InputReader: Touch device 'virtio_input_multi_touch_10' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+01-01 20:37:22.591   508   598 I InputReader: Touch device 'virtio_input_multi_touch_7' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+01-01 20:37:22.591   508   598 I InputReader: Touch device 'virtio_input_multi_touch_4' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+01-01 20:37:22.591   508   598 I InputReader: Touch device 'virtio_input_multi_touch_5' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+01-01 20:37:22.591   508   598 I InputReader: Touch device 'virtio_input_multi_touch_2' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+01-01 20:37:22.591   508   598 I InputReader: Device reconfigured: id=7, name='virtio_input_multi_touch_1', size 1080x2340, orientation 0, mode 1, display id 0
+01-01 20:37:22.591   508   598 I InputReader: Touch device 'virtio_input_multi_touch_6' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+01-01 20:37:22.591   508   598 I InputReader: Touch device 'virtio_input_multi_touch_8' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+01-01 20:37:22.591   508   598 I InputReader: Touch device 'virtio_input_multi_touch_9' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+01-01 20:37:22.591   508   598 I InputReader: Touch device 'virtio_input_multi_touch_3' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+01-01 20:37:22.591   508   598 I InputReader: Touch device 'virtio_input_multi_touch_11' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+01-01 20:37:22.617   714   871 D EGL_emulation: eglCreateContext: 0x761a9f5816f0: maj 3 min 0 rcv 3
+01-01 20:37:22.617   714   871 D EglHelper: createEglContext done
+01-01 20:37:22.617   714   871 D EglHelper: createEglSurface start
+01-01 20:37:22.618   298   325 D goldfish-address-space: claimShared: Ask to claim region [0x3f39d8000 0x3f3eb3000]
+01-01 20:37:22.620   714   714 D StatusBar: disable<e i a s b h r c s > disable2<q i n >
+01-01 20:37:22.626   298   325 D goldfish-address-space: claimShared: Ask to claim region [0x3ecf2f000 0x3ed8d3000]
+01-01 20:37:22.655   714   871 D EglHelper: createEglSurface done
+01-01 20:37:22.701   298   325 D goldfish-address-space: claimShared: Ask to claim region [0x3efbc7000 0x3efc53000]
+01-01 20:37:22.780   298  2553 D goldfish-address-space: claimShared: Ask to claim region [0x3eff8a000 0x3eff91000]
+01-01 20:37:22.798   298   331 D goldfish-address-space: claimShared: Ask to claim region [0x3ed8d3000 0x3ee277000]
+01-01 20:37:22.936   714  1395 D HostConnection: HostConnection::get() New Host Connection established 0x761aaf510d90, tid 1395
+01-01 20:37:22.969   343   343 E Layer   : [Surface(name=Task=37)/@0xf34d49a - animation-leash#0] No local sync point found
+01-01 20:37:22.969   343   343 E Layer   : [Surface(name=Task=37)/@0xf34d49a - animation-leash#0] No local sync point found
+01-01 20:37:22.969   343   343 E Layer   : [Surface(name=Task=1)/@0x11f9293 - animation-leash#0] No local sync point found
+01-01 20:37:22.969   343   343 E Layer   : [Surface(name=Task=1)/@0x11f9293 - animation-leash#0] No local sync point found
+01-01 20:37:23.021   714  1395 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0
+01-01 20:37:23.031   298   331 D goldfish-address-space: claimShared: Ask to claim region [0x3ee277000 0x3eec1b000]
+01-01 20:37:23.059   714  1395 D EGL_emulation: eglCreateContext: 0x761a9f580460: maj 3 min 0 rcv 3
+01-01 20:37:23.067  2459  2459 D LifecycleMonitor: Lifecycle status change: com.prodrums.mobile.MainActivity@fd5d636 in: STOPPED
+01-01 20:37:23.067  2459  2459 V ActivityScenario: Update currentActivityStage to STOPPED, currentActivity=com.prodrums.mobile.MainActivity@fd5d636
+01-01 20:37:23.068  2459  2459 D LifecycleMonitor: Lifecycle status change: com.prodrums.mobile.MainActivity@fd5d636 in: DESTROYED
+01-01 20:37:23.068  2459  2459 V ActivityScenario: Update currentActivityStage to DESTROYED, currentActivity=null
+01-01 20:37:23.069   508  2554 D HostConnection: HostConnection::get() New Host Connection established 0x761aaf4d4190, tid 2554
+01-01 20:37:23.073   298   331 D goldfish-address-space: claimShared: Ask to claim region [0x3ee277000 0x3eec1b000]
+01-01 20:37:23.082   508  2554 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0
+01-01 20:37:23.102   298   331 D goldfish-address-space: claimShared: Ask to claim region [0x3f2690000 0x3f3034000]
+01-01 20:37:23.111   508  2554 D EGL_emulation: eglCreateContext: 0x761a9f561820: maj 3 min 0 rcv 3
+01-01 20:37:23.062   714  1395 D EGL_emulation: eglMakeCurrent: 0x761a9f580460: ver 3 0 (tinfo 0x761a3f53cee0) (first time)
+01-01 20:37:23.115  2459  2479 I TestRunner: finished: cadaPecaRestanteSoaAoToque(com.prodrums.mobile.AppTest)

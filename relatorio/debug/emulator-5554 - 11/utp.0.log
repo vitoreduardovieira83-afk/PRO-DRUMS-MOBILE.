@@ -1,0 +1,63 @@
+INFO: Constructing runner from config.
+INFO: Configuring Android Instrumentation driver: android_instrumentation_runtime {
+  instrumentation_info {
+    app_package: "com.prodrums.mobile"
+    test_package: "com.prodrums.mobile.test"
+    test_runner_class: "androidx.test.runner.AndroidJUnitRunner"
+  }
+  instrumentation_args {
+    args_map {
+      key: "additionalTestOutputDir"
+      value: "/sdcard/Android/media/com.prodrums.mobile/additional_test_output"
+    }
+  }
+}
+am_instrument_timeout: 31536000
+
+INFO: Configuring AndroidTestApkInstallerPlugin: apks_to_install {
+  apk_paths: "/home/runner/work/PRO-DRUMS-MOBILE./PRO-DRUMS-MOBILE./app/build/outputs/apk/debug/app-debug.apk"
+  install_options {
+  }
+  uninstall_after_test: true
+}
+apks_to_install {
+  apk_paths: "/home/runner/work/PRO-DRUMS-MOBILE./PRO-DRUMS-MOBILE./app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk"
+  install_options {
+  }
+  uninstall_after_test: true
+}
+
+INFO: No installables found in test fixture. Nothing to install.
+INFO: Installing [/home/runner/work/PRO-DRUMS-MOBILE./PRO-DRUMS-MOBILE./app/build/outputs/apk/debug/app-debug.apk] on device emulator-5554.
+INFO: Installing [/home/runner/work/PRO-DRUMS-MOBILE./PRO-DRUMS-MOBILE./app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk] on device emulator-5554.
+INFO: Start logcat streaming.
+INFO: Running Android Instrumentation driver.
+INFO: Copying files from device to host: /sdcard/Android/media/com.prodrums.mobile/additional_test_output to /home/runner/work/PRO-DRUMS-MOBILE./PRO-DRUMS-MOBILE./app/build/outputs/connected_android_test_additional_output/debugAndroidTest/connected/emulator-5554 - 11
+INFO: Stop logcat streaming.
+INFO: Uninstalling com.prodrums.mobile for device emulator-5554.
+INFO: Uninstalling com.prodrums.mobile.test for device emulator-5554.
+INFO: Execute com.prodrums.mobile.AppTest.kitDeFotosToqueEmCadaPecaSoa: PASSED
+INFO: Execute com.prodrums.mobile.AppTest.fotografaCadaKit: PASSED
+INFO: Execute com.prodrums.mobile.AppTest.exportaMidi: PASSED
+INFO: Execute com.prodrums.mobile.AppTest.kitDeFotosTemTodosOsArquivos: PASSED
+INFO: Execute com.prodrums.mobile.AppTest.cadaPecaTemAreaDeToqueNaPaisagem: PASSED
+INFO: Execute com.prodrums.mobile.AppTest.cadaKitGuardaSuaPropriaMistura: PASSED
+INFO: Execute com.prodrums.mobile.AppTest.piseiroTemSinoEPedalExtras: PASSED
+INFO: Execute com.prodrums.mobile.AppTest.importaSampleProprio: PASSED
+INFO: Execute com.prodrums.mobile.AppTest.kitDeFotosCabeNaTelaEGuardaMistura: PASSED
+INFO: Execute com.prodrums.mobile.AppTest.todosOsKitsTemSomDiferente: PASSED
+INFO: Execute com.prodrums.mobile.AppTest.rajadaDeBatidasNaoDerruba: PASSED
+INFO: Execute com.prodrums.mobile.AppTest.sinoEPedalForamRetiradosDaTela: PASSED
+INFO: Execute com.prodrums.mobile.AppTest.botoesAbremSemErro: PASSED
+INFO: Execute com.prodrums.mobile.AppTest.multitouchTocaQuatroPecasJuntas: PASSED
+INFO: Execute com.prodrums.mobile.AppTest.cadaPecaRestanteSoaAoToque: PASSED
+INFO: Execute com.prodrums.mobile.AppTest.mostraATelaDeAbertura: PASSED
+INFO: Execute com.prodrums.mobile.AppTest.gravaEReproduz: PASSED
+INFO: Execute com.prodrums.mobile.AppTest.botoesVisiveisEPecasInteirasNaPaisagem: PASSED
+INFO: Execute com.prodrums.mobile.AppTest.abreEmPaisagemOcupandoALargura: PASSED
+INFO: Execute com.prodrums.mobile.AppTest.todosOsKitsSoamEmTodasAsPecas: PASSED
+INFO: Execute com.prodrums.mobile.AppTest.todasAsImagensDosKitsExistem: PASSED
+INFO: Execute com.prodrums.mobile.AppTest.posicaoEAjustesSaoSalvos: PASSED
+INFO: Execute com.prodrums.mobile.AppTest.notasMidiVaoParaAsPecasCertas: PASSED
+INFO: Execute com.prodrums.mobile.AppTest.metronomoSoa: PASSED
+INFO: Execute com.prodrums.mobile.AppTest.intensidadeMudaOVolume: PASSED
