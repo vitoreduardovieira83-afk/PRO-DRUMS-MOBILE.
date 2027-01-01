@@ -530,7 +530,8 @@ public final class DrumView extends View {
             v = .8f;
         }
         Engine.trigger(slot, v);
-        if (pad != Pads.KICK) addTap(x, y);
+        if (pad == Pads.HH_PEDAL) addFoot(pos[pad][0], pos[pad][1] + pos[pad][2] * .30f, pos[pad][2] * .95f, 0);
+        else if (pad != Pads.KICK) addTap(x, y);
         hitAt[pad] = SystemClock.uptimeMillis();
         if (physicsIdle) { lastPhysics = hitAt[pad]; physicsIdle = false; }
         float hr = Math.max(1, g[1] * pos[pad][2]);
@@ -703,34 +704,132 @@ public final class DrumView extends View {
         c.restore();
     }
 
-    private static final int SKIN = 0xFFE3AA86, SKIN_LIGHT = 0xFFF2C6A5, SKIN_DARK = 0xFFB9805F, SLEEVE = 0xFF2B3140, SLEEVE_LIGHT = 0xFF414A5E;
-
-    /** Braço visto de cima: manga escura, antebraço afinando até o pulso e a mão fechada em volta da baqueta. */
-    private void arm(Canvas c, float hx, float hy, float ex, float ey, float H, int alpha) {
-        float dx = ex - hx, dy = ey - hy, n = (float) Math.hypot(dx, dy), ux = dx / n, uy = dy / n;
-        float deg = (float) Math.toDegrees(Math.atan2(dy, dx)) - 90;
-        float sx = hx + dx * .40f, sy = hy + dy * .40f;  // onde começa a manga
-        poly(c, hx, hy, sx, sy, H * .026f, H * .040f, SKIN_DARK, alpha);                       // antebraço (sombra)
-        poly(c, hx + H * .004f, hy, sx + H * .004f, sy, H * .019f, H * .033f, SKIN, alpha);    // antebraço
-        poly(c, hx + H * .006f, hy, sx + H * .006f, sy, H * .008f, H * .015f, SKIN_LIGHT, alpha);  // brilho
-        poly(c, sx, sy, ex, ey, H * .046f, H * .066f, SLEEVE, alpha);                          // manga
-        poly(c, sx, sy, ex, ey, H * .016f, H * .030f, SLEEVE_LIGHT, alpha / 2);
-        blob(c, sx, sy, H * .046f, H * .010f, deg + 90, SLEEVE_LIGHT, alpha);                  // boca da manga
-        // mão: palma, dedos fechados e polegar por cima
-        blob(c, hx, hy, H * .036f, H * .040f, deg, SKIN_DARK, alpha);
-        blob(c, hx, hy - H * .002f, H * .033f, H * .037f, deg, SKIN, alpha);
-        for (int f = 0; f < 4; f++) {
-            float off = (f - 1.5f) * H * .0165f;
-            blob(c, hx + off * (float) Math.cos(Math.toRadians(deg)) - uy * 0, hy + off * (float) Math.sin(Math.toRadians(deg)) - H * .030f,
-                    H * .0085f, H * .014f, deg, SKIN_LIGHT, alpha);
-        }
-        blob(c, hx + H * .017f * (ux < 0 ? -1 : 1) * 0 + H * .022f, hy - H * .012f, H * .010f, H * .020f, deg + 25, SKIN_LIGHT, alpha);
+    /** Cápsula arredondada de (x1,y1) a (x2,y2): dedos, braço, cadarços. */
+    private void capsule(Canvas c, float x1, float y1, float x2, float y2, float w1, float w2, int color, int alpha) {
+        poly(c, x1, y1, x2, y2, w1, w2, color, alpha);
+        blob(c, x1, y1, w1, w1, 0, color, alpha);
+        blob(c, x2, y2, w2, w2, 0, color, alpha);
     }
 
-    /** Mãos e baquetas: cada mão segue o último tambor tocado, desce na batida e fica no ar esperando a próxima. */
+    private static int shade(int color, float k) {
+        int r = Math.min(255, (int) (((color >> 16) & 255) * k)), g = Math.min(255, (int) (((color >> 8) & 255) * k)), b = Math.min(255, (int) ((color & 255) * k));
+        return 0xFF000000 | r << 16 | g << 8 | b;
+    }
+
+    private static final int SKIN = 0xFFDFA27E, SKIN_LIGHT = 0xFFF0BE9C, SKIN_DARK = 0xFFA96F52;
+
+    /** Baqueta levemente curva (flexiona na batida), mais grossa perto da mão. */
+    private void stickCurve(Canvas c, float x1, float y1, float x2, float y2, float bend, float w1, float w2, int alpha) {
+        float dx = x2 - x1, dy = y2 - y1, n = (float) Math.hypot(dx, dy);
+        if (n < 1) return;
+        float nx = -dy / n, ny = dx / n;
+        float px = x1, py = y1;
+        for (int i = 1; i <= 10; i++) {
+            float u = i / 10f, off = bend * 4 * u * (1 - u);
+            float qx = x1 + dx * u + nx * off, qy = y1 + dy * u + ny * off;
+            float w = w1 + (w2 - w1) * u;
+            poly(c, px, py, qx, qy, w, w, 0xFFC9975A, alpha);
+            poly(c, px, py, qx, qy, w * .35f, w * .35f, 0xFFF0D3A1, alpha);
+            px = qx; py = qy;
+        }
+        blob(c, px, py, w2 * 1.5f, w2 * 1.5f, 0, 0xFFA87A45, alpha);
+    }
+
+    /** Braço inteiro: o ombro fica fora da tela e o cotovelo dobra para fora; o braço todo acompanha a mão. */
+    private void fullArm(Canvas c, float sx, float sy, float hx, float hy, int dir, float H, int alpha) {
+        float A = H * .66f, B = H * .60f, dx = hx - sx, dy = hy - sy, d = (float) Math.hypot(dx, dy);
+        if (d > (A + B) * .985f) { float k = (A + B) * .985f / d; sx = hx - dx * k; sy = hy - dy * k; dx = hx - sx; dy = hy - sy; d = (A + B) * .985f; }
+        float cosA = Math.max(-1, Math.min(1, (A * A + d * d - B * B) / (2 * A * d))), ang = (float) Math.acos(cosA);
+        float base = (float) Math.atan2(dy, dx), sgn = dir;  // o cotovelo abre para o lado da mão
+        float ex = sx + A * (float) Math.cos(base + sgn * ang), ey = sy + A * (float) Math.sin(base + sgn * ang);
+        capsule(c, sx, sy, ex, ey, H * .050f, H * .040f, SKIN_DARK, alpha);                       // braço (sombra)
+        capsule(c, sx + H * .006f, sy, ex + H * .006f, ey, H * .036f, H * .028f, SKIN, alpha);
+        capsule(c, sx + H * .012f, sy, ex + H * .012f, ey, H * .012f, H * .010f, SKIN_LIGHT, alpha / 2);
+        capsule(c, ex, ey, hx, hy, H * .040f, H * .024f, SKIN_DARK, alpha);                       // antebraço afinando
+        capsule(c, ex + H * .004f, ey, hx + H * .003f, hy, H * .029f, H * .018f, SKIN, alpha);
+        capsule(c, ex + H * .010f, ey, hx + H * .006f, hy, H * .010f, H * .006f, SKIN_LIGHT, alpha / 2);
+        blob(c, ex, ey, H * .036f, H * .034f, 0, SKIN_DARK, alpha);                               // cotovelo
+        blob(c, ex, ey, H * .028f, H * .026f, 0, SKIN, alpha);
+    }
+
+    /** Mão fechada em volta da baqueta: palma, quatro dedos enrolados com juntas e o polegar por cima. */
+    private void gripHand(Canvas c, float hx, float hy, float tx, float ty, int dir, float H, int alpha) {
+        float deg = (float) Math.toDegrees(Math.atan2(ty - hy, tx - hx)) + 90;  // local: a baqueta aponta para -y
+        float u = H * .10f;
+        c.save();
+        c.translate(hx, hy);
+        c.rotate(deg);
+        blob(c, 0, u * .25f, u * .40f, u * .52f, 0, SKIN_DARK, alpha);                  // palma (sombra)
+        blob(c, 0, u * .22f, u * .36f, u * .48f, 0, SKIN, alpha);                       // palma
+        blob(c, -dir * u * .12f, u * .05f, u * .18f, u * .30f, 0, SKIN_LIGHT, alpha / 2);
+        for (int f = 0; f < 4; f++) {                                                  // dedos enrolados sobre a baqueta
+            float fy = -u * .26f + f * u * .17f, len = u * (f == 0 ? .30f : f == 3 ? .26f : .32f);
+            float x0 = -dir * u * .30f, x1 = dir * len;
+            capsule(c, x0, fy, x1, fy, u * .085f, u * .075f, SKIN_DARK, alpha);
+            capsule(c, x0, fy - u * .008f, x1, fy - u * .008f, u * .070f, u * .062f, SKIN, alpha);
+            blob(c, x0 + dir * u * .10f, fy - u * .03f, u * .045f, u * .035f, 0, SKIN_LIGHT, alpha);   // junta
+            blob(c, x1, fy, u * .050f, u * .060f, 0, 0xFFF3D2BB, alpha);                               // unha
+        }
+        capsule(c, dir * u * .22f, u * .30f, dir * u * .04f, -u * .42f, u * .095f, u * .070f, SKIN_DARK, alpha);   // polegar
+        capsule(c, dir * u * .22f, u * .28f, dir * u * .04f, -u * .42f, u * .080f, u * .058f, SKIN_LIGHT, alpha);
+        blob(c, dir * u * .04f, -u * .44f, u * .050f, u * .055f, 0, 0xFFF3D2BB, alpha);
+        c.restore();
+    }
+
+    /** Tênis visto de cima, com o bico para cima: sola, cabedal, biqueira, cadarço, língua e meia; e um pedaço da calça que some. */
+    private void sneaker(Canvas c, float fx, float fy, float r, float press, int side, int alpha) {
+        float sc = r * (1 - press * .04f);
+        c.save();
+        c.translate(fx, fy + press * r * .05f);
+        c.rotate(side == 0 ? -4 : 4);
+        c.scale(sc, sc);
+        // calça: só um pedaço, some para baixo
+        handPaint.setStyle(Paint.Style.FILL);
+        handPaint.setShader(new android.graphics.LinearGradient(0, .30f, 0, 1.25f, 0xFF39435A, 0x0039435A, android.graphics.Shader.TileMode.CLAMP));
+        handPaint.setAlpha(alpha);
+        rect.set(-.17f, .26f, .17f, 1.25f);
+        c.drawRoundRect(rect, .06f, .06f, handPaint);
+        handPaint.setShader(null);
+        // sombra no pedal
+        blob(c, .02f, .05f, .20f, .47f, 0, 0x66000000, alpha / 2);
+        // sola de borracha
+        handPath.reset();
+        handPath.moveTo(0, -.46f);
+        handPath.cubicTo(.17f, -.46f, .20f, -.24f, .17f, -.06f);
+        handPath.cubicTo(.15f, .14f, .16f, .30f, .13f, .42f);
+        handPath.cubicTo(.08f, .48f, -.08f, .48f, -.13f, .42f);
+        handPath.cubicTo(-.16f, .30f, -.15f, .14f, -.17f, -.06f);
+        handPath.cubicTo(-.20f, -.24f, -.17f, -.46f, 0, -.46f);
+        handPath.close();
+        handPaint.setColor(0xFFE9EBEE); handPaint.setAlpha(alpha);
+        c.drawPath(handPath, handPaint);
+        c.save();
+        c.scale(.90f, .93f);
+        c.translate(0, .005f);
+        handPaint.setColor(0xFFFAFAFC); handPaint.setAlpha(alpha);   // cabedal branco
+        c.drawPath(handPath, handPaint);
+        c.restore();
+        blob(c, 0, -.33f, .14f, .115f, 0, 0xFFE2E5EA, alpha);        // biqueira
+        blob(c, 0, -.30f, .12f, .085f, 0, 0xFFF4F6F8, alpha);
+        poly(c, -.15f, -.22f, .15f, -.22f, .010f, .010f, 0xFFD25B4A, alpha);   // detalhe colorido
+        for (int i = 0; i < 5; i++) {                                // cadarço
+            float ly = -.17f + i * .075f;
+            poly(c, -.085f, ly, .085f, ly + .010f, .012f, .012f, 0xFFEDEFF2, alpha);
+            poly(c, -.085f, ly + .016f, .085f, ly + .026f, .004f, .004f, 0xFFB9BEC7, alpha);
+        }
+        blob(c, 0, .08f, .075f, .20f, 0, 0x22000000, alpha);         // língua em relevo
+        blob(c, 0, .26f, .105f, .075f, 0, 0xFF2A2D35, alpha);        // boca do cano
+        blob(c, 0, .265f, .085f, .055f, 0, 0xFFF1F1F3, alpha);       // meia
+        poly(c, -.10f, .34f, .10f, .34f, .035f, .035f, 0xFFD25B4A, alpha);    // lingueta do calcanhar
+        poly(c, -.16f, .05f, -.14f, .32f, .004f, .004f, 0x33000000, alpha);
+        poly(c, .16f, .05f, .14f, .32f, .004f, .004f, 0x33000000, alpha);
+        c.restore();
+    }
+
+    /** Mãos, baquetas e pés: o braço inteiro acompanha cada batida; o pé e um pedaço da perna aparecem no bumbo e no pedal do chimbal. */
     private boolean drawHands(Canvas c, long now) {
         boolean any = false;
-        float H = getHeight();
+        float H = getHeight(), W = getWidth();
         for (int h = 0; h < 2; h++) {
             if (hHit[h] == 0) continue;
             long idle = freezeHands ? 0 : now - hHit[h];
@@ -739,19 +838,20 @@ public final class DrumView extends View {
             int alpha = (int) (255 * (idle < HAND_HOLD_MS ? 1f : 1 - (idle - HAND_HOLD_MS) / (float) HAND_FADE_MS));
             float age = freezeHands ? 40 : idle;
             float lift = age < 40 ? .5f * (1 - age / 40f) : age < 160 ? .6f * (age - 40) / 120f : .6f;
+            float flex = age < 90 ? (float) Math.sin(age / 90f * Math.PI) * (1 - age / 180f) : 0;   // a baqueta dobra na batida
             float tx = freezeHands ? hToX[h] : handTipX(h, now), ty = (freezeHands ? hToY[h] : handTipY(h, now)) - lift * H * .075f;
             int dir = h == 0 ? -1 : 1;
             float L = H * .36f;
-            float hx = tx + dir * L * .30f, hy = ty + L * .95f;
-            float ex = hx + dir * L * .16f, ey = hy + H * .60f;
-            poly(c, tx + H * .012f, ty + H * .02f, hx + H * .012f, hy + H * .02f, H * .006f, H * .011f, 0xFF000000, alpha / 4);
-            arm(c, hx, hy, ex, ey, H, alpha);
-            // baqueta por cima da mão: madeira, brilho e ponta
-            poly(c, hx - dir * H * .01f, hy - H * .01f, tx, ty, H * .0105f, H * .0055f, 0xFFCF9F62, alpha);
-            poly(c, hx - dir * H * .01f, hy - H * .01f, tx, ty, H * .0035f, H * .0018f, 0xFFF3D9AA, alpha);
-            blob(c, tx, ty, H * .0085f, H * .0085f, 0, 0xFFB98B55, alpha);
+            float swing = (tx / W - .5f) * H * .10f;                       // o pulso gira conforme o lado do kit
+            float hx = tx + dir * L * .20f - swing, hy = ty + L * .97f + lift * H * .02f;
+            float shx = W * (h == 0 ? .34f : .66f), shy = H * 1.32f;        // ombro fora da tela
+            // sombra da baqueta e do braço no instrumento
+            poly(c, tx + H * .014f, ty + H * .024f, hx + H * .014f, hy + H * .024f, H * .006f, H * .011f, 0xFF000000, alpha / 4);
+            fullArm(c, shx, shy, hx, hy, dir, H, alpha);
+            gripHandBack(c, hx, hy, H, alpha);
+            stickCurve(c, hx - (tx - hx) * .10f, hy - (ty - hy) * .10f, tx, ty, dir * flex * H * .022f, H * .0105f, H * .0052f, alpha);
+            gripHand(c, hx, hy, tx, ty, dir, H, alpha);
         }
-        // pés no bumbo
         for (int sd = 0; sd < 2; sd++) {
             if (fHit[sd] == 0) continue;
             long idle = freezeHands ? 0 : now - fHit[sd];
@@ -760,17 +860,12 @@ public final class DrumView extends View {
             int alpha = (int) (255 * (idle < HAND_HOLD_MS ? 1f : 1 - (idle - HAND_HOLD_MS) / (float) HAND_FADE_MS));
             float age = freezeHands ? 50 : idle;
             float press = age < 60 ? age / 60f : age < 220 ? 1 - (age - 60) / 160f : 0;
-            float r = fR[sd], fx = fX[sd], fy = fY[sd] + press * r * .10f;
-            float sc = 1 - press * .05f;
-            // perna (calça) vindo de baixo, com o tênis em cima da tábua do pedal
-            poly(c, fx, fy + r * .30f, fx + (sd == 0 ? -1 : 1) * r * .10f, fy + H, r * .16f, r * .22f, 0xFF2F3748, alpha);
-            poly(c, fx, fy + r * .30f, fx + (sd == 0 ? -1 : 1) * r * .10f, fy + H, r * .06f, r * .12f, 0xFF465069, alpha / 2);
-            blob(c, fx, fy + r * .10f, r * .20f * sc, r * .34f * sc, 0, 0xFF15171C, alpha);          // sola/sombra
-            blob(c, fx, fy + r * .06f, r * .18f * sc, r * .31f * sc, 0, 0xFF2A2E38, alpha);          // tênis
-            blob(c, fx, fy - r * .08f, r * .12f * sc, r * .14f * sc, 0, 0xFF3A4050, alpha);          // bico
-            poly(c, fx - r * .09f, fy + r * .02f, fx + r * .09f, fy + r * .02f, r * .012f, r * .012f, 0xFFE8ECF2, alpha);  // cadarço
-            poly(c, fx - r * .08f, fy + r * .10f, fx + r * .08f, fy + r * .10f, r * .012f, r * .012f, 0xFFE8ECF2, alpha);
+            sneaker(c, fX[sd], fY[sd], fR[sd] * 1.05f, press, sd, alpha);
         }
         return any;
+    }
+
+    private void gripHandBack(Canvas c, float hx, float hy, float H, int alpha) {
+        blob(c, hx, hy + H * .02f, H * .040f, H * .050f, 0, SKIN_DARK, alpha);   // pulso
     }
 }
